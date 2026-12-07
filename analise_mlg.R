@@ -36,17 +36,17 @@ for (p in c("figuras", "tabelas", "resultados")) dir.create(p, showWarnings = FA
 unlink(list.files("figuras", pattern = "\\.png$", full.names = TRUE))
 
 # ---- Paleta (validada para daltonismo nos três primeiros tons) ---------------
-ADOTA  <- "#257de0"   # azul: adota metas
-NAO    <- "#f47230"   # laranja: não adota
-TERC   <- "#00b894"   # água: terceira série / destaque positivo
+ADOTA  <- "#2e598f"   # azul-marinho: adota metas
+NAO    <- "#824717"   # marrom: não adota
+TERC   <- "#1c7b5a"   # verde: terceira série
 TINTA  <- "#191919"   # texto principal
 TINTA2 <- "#666666"   # texto secundário
 GRADE  <- "#e7e7e7"   # linhas de grade
 EIXO   <- "#c2c2c2"   # eixo / linhas de referência
 CINZA1 <- "#bdbdbd"
 CINZA2 <- "#e9e9e9"
-AZUL_ESC <- "#0f4a96"
-VERM   <- "#ec4647"
+AZUL_ESC <- "#14273f"
+VERM   <- "#a8322d"
 cores_grupo <- c("Não adota" = NAO, "Adota" = ADOTA)
 
 FONTE <- "Segoe UI"
@@ -158,7 +158,7 @@ marc <- adot[adot$iso3 %in% names(nomes_pt), ]
 marc$nome <- nomes_pt[marc$iso3]
 marc$n <- acum$n[match(marc$ano_adocao, acum$ano)]
 p_tempo <- ggplot(acum, aes(ano, n)) +
-  annotate("rect", xmin = 1990, xmax = 1997.99, ymin = -Inf, ymax = Inf, fill = "#e8f1fc") +
+  annotate("rect", xmin = 1990, xmax = 1997.99, ymin = -Inf, ymax = Inf, fill = "#e7edf4") +
   annotate("text", x = 1994, y = 39, label = "Janela dos preditores\n(médias de 1990–1997)",
            colour = AZUL_ESC, size = 3.9, family = FONTE, lineheight = 0.95) +
   geom_step(colour = ADOTA, linewidth = 1.1) +
@@ -194,7 +194,7 @@ lp <- data.frame(ajuste = fitted(lpm), ordem = rank(fitted(lpm), ties.method = "
 fora_lpm <- sum(lp$ajuste < 0 | lp$ajuste > 1)
 say("Modelo linear (MQO) regiao+pop+pib: ", fora_lpm, " previsoes fora de [0,1]; faixa ", fmt(min(lp$ajuste), 3), " a ", fmt(max(lp$ajuste), 3))
 p_lpm <- ggplot(lp, aes(ordem, ajuste)) +
-  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 1, fill = "#f3f6fb") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = 1, fill = "#f1f4f8") +
   geom_hline(yintercept = c(0, 1), colour = EIXO, linewidth = 0.5) +
   geom_point(aes(colour = ajuste < 0 | ajuste > 1), size = 2.3) +
   scale_colour_manual(values = c(`FALSE` = CINZA1, `TRUE` = VERM), labels = c("dentro de [0, 1]", "fora de [0, 1]")) +
@@ -301,7 +301,7 @@ curto <- c("log PIB pc", "log inflação", "Abertura", "Crédito", "Dívida", "G
 cdf$A <- factor(curto[cdf$a], curto); cdf$B <- factor(curto[cdf$b], rev(curto))
 p_cor <- ggplot(cdf, aes(B, A, fill = r)) + geom_tile(colour = "white", linewidth = 1.2) +
   geom_text(aes(label = sub("\\.", ",", sprintf("%.2f", r))), size = 4, colour = ifelse(abs(cdf$r) > 0.55, "white", TINTA)) +
-  scale_fill_gradient2(low = VERM, mid = "#efefef", high = "#1b64be", limits = c(-1, 1), name = "r de Pearson") +
+  scale_fill_gradient2(low = NAO, mid = "#efefef", high = ADOTA, limits = c(-1, 1), name = "r de Pearson") +
   scale_x_discrete(position = "top") +
   labs(x = NULL, y = NULL) + coord_fixed() +
   theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 30, hjust = 0, colour = TINTA),
@@ -707,7 +707,7 @@ salvar("fig17_roc_calibracao", p_roc + p_cal, 10, 5)
 cls <- data.frame(mu = mu, grupo = dados$grupo, nome = dados$nome_pt)
 cls$erro <- (cls$mu >= 0.5) != (y == 1)
 p_cls <- ggplot(cls, aes(mu, grupo, colour = grupo)) +
-  annotate("rect", xmin = 0.5, xmax = 1, ymin = -Inf, ymax = Inf, fill = "#f3f6fb") +
+  annotate("rect", xmin = 0.5, xmax = 1, ymin = -Inf, ymax = Inf, fill = "#f1f4f8") +
   geom_vline(xintercept = 0.5, colour = TINTA2) +
   geom_point(position = position_jitter(height = 0.18, seed = 4), size = 3, alpha = 0.85) +
   geom_text_repel(data = cls[cls$erro & (cls$mu < 0.15 | cls$mu > 0.8), ], aes(label = nome),
@@ -745,7 +745,7 @@ env <- envelope(mf, 500)
 fora <- sum(env$obs < env$mn | env$obs > env$mx); fora95 <- sum(env$obs < env$lo | env$obs > env$hi)
 say("Envelope: pontos fora (min-max) = ", fora, "; fora da banda 95% = ", fora95, " de ", n)
 p_env <- ggplot(env, aes(q)) +
-  geom_ribbon(aes(ymin = mn, ymax = mx), fill = "#e8f1fc") +
+  geom_ribbon(aes(ymin = mn, ymax = mx), fill = "#e7edf4") +
   geom_line(aes(y = med), colour = TINTA2, linewidth = 0.6) +
   geom_point(aes(y = obs), colour = ADOTA, size = 2.2) +
   labs(x = "Quantis teóricos meio-normais", y = "|resíduo deviance padronizado|", title = "Envelope simulado (500 réplicas)",
@@ -774,7 +774,7 @@ nb <- 10
 bins <- cut(mu, unique(quantile(mu, 0:nb / nb)), include.lowest = TRUE)
 bdf <- data.frame(pm = as.vector(tapply(mu, bins, mean)), r = as.vector(tapply(y - mu, bins, mean)),
                   se = as.vector(2 * sqrt(tapply(mu * (1 - mu), bins, mean) / tapply(mu, bins, length))))
-p_r3 <- ggplot(bdf, aes(pm, r)) + geom_ribbon(aes(ymin = -se, ymax = se), fill = "#f3f6fb") +
+p_r3 <- ggplot(bdf, aes(pm, r)) + geom_ribbon(aes(ymin = -se, ymax = se), fill = "#f1f4f8") +
   geom_hline(yintercept = 0, colour = TINTA2, linewidth = 0.4) + geom_point(colour = ADOTA, size = 3.2) +
   scale_x_continuous(labels = scales::percent) +
   labs(x = "Probabilidade prevista média (decil)", y = "Resíduo médio y \u2212 \u03bc\u0302", title = "Resíduos agrupados por decil",
@@ -824,7 +824,7 @@ p_i2 <- ggplot(ckd, aes(ck, pais)) + geom_vline(xintercept = corte_ck, colour = 
   geom_segment(aes(x = 0, xend = ck, yend = pais), colour = CINZA1, linewidth = 1.2) +
   geom_point(aes(colour = grupo), size = 3.4) + scale_colour_manual(values = cores_grupo, guide = "none") +
   annotate("text", x = corte_ck + 0.004, y = 1, label = "4/n", hjust = 0, colour = TINTA2, size = 3.5) +
-  labs(x = "Distância de Cook", y = NULL, title = "Os 12 maiores Cook", subtitle = "Todos muito abaixo de 1 · cor: azul = adota, laranja = não adota") +
+  labs(x = "Distância de Cook", y = NULL, title = "Os 12 maiores Cook", subtitle = "Todos muito abaixo de 1 · cor: azul = adota, marrom = não adota") +
   theme(axis.text.y = element_text(colour = TINTA))
 salvar("fig22_influencia", p_i1 + p_i2 + plot_layout(widths = c(1.6, 1)), 13, 5.6)
 

@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <style>
-:root{--ink:#0a1f3d;--ink2:#5b6577;--paper:#f1f3f5;--card:#ffffff;--hair:#c9ced6;--acc:#f47230;--aas:#257de0;--raz:#00a888;
+:root{--ink:#0a1f3d;--ink2:#5b6577;--paper:#f1f3f5;--card:#ffffff;--hair:#c9ced6;--acc:#824717;--aas:#2e598f;--raz:#1c7b5a;
 --serif:'Playfair Display','Noto Serif',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',Consolas,'Courier New',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#05101f;overflow:hidden;font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -59,7 +59,7 @@ b.acc-t,.acc-t{color:var(--acc)}
 .tb th{font:600 17px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:right;padding:12px 14px;border-bottom:1.5px solid var(--ink)}
 .tb td{padding:11px 14px;border-bottom:1px solid var(--hair);text-align:right}
 .tb th:first-child,.tb td:first-child{text-align:left;padding-left:0}
-.tb tr.hl td{background:rgba(244,114,48,.10);font-weight:600}
+.tb tr.hl td{background:rgba(130,71,23,.10);font-weight:600}
 .tb-s{font-size:22px}.tb-s td{padding:8px 12px}
 .tb-xs{font-size:20px}.tb-xs td{padding:7px 12px}.tb-xs th{font-size:15px}
 .tb-l{font-size:24px}
@@ -67,7 +67,7 @@ b.acc-t,.acc-t{color:var(--acc)}
 .slide .tb-s th:nth-child(2),.slide .tb-s th:nth-child(3){text-align:left}
 /* notes, why, cards */
 .note{font:400 23px/1.45 var(--sans);padding:18px 22px;border-top:2px solid var(--ink);background:rgba(255,255,255,.55)}
-.note.acc-b{border-top-color:var(--acc);background:rgba(244,114,48,.08)}
+.note.acc-b{border-top-color:var(--acc);background:rgba(130,71,23,.08)}
 .why{border-top:1px solid var(--hair);padding-top:14px}
 .why h4,.card h4,.concl h4{font:600 19px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
 .why p,.card p{font:400 23px/1.45 var(--sans)}
@@ -129,8 +129,8 @@ b.acc-t,.acc-t{color:var(--acc)}
 .ic-true span{position:absolute;top:-6px;left:10px;white-space:nowrap;font:600 20px var(--mono);background:var(--paper);padding:0 6px}
 .ic-lab{position:absolute;top:22px;transform:translateX(-50%);font:600 20px var(--mono);white-space:nowrap;display:none}
 .verdict{font:500 28px/1.4 var(--sans);padding:16px 24px}
-.verdict.ok{background:rgba(0,168,136,.12);border-left:4px solid var(--raz)}
-.verdict.bad{background:rgba(244,114,48,.12);border-left:4px solid var(--acc)}
+.verdict.ok{background:rgba(28,123,90,.12);border-left:4px solid var(--raz)}
+.verdict.bad{background:rgba(130,71,23,.12);border-left:4px solid var(--acc)}
 .legend{display:flex;gap:40px;font:500 22px var(--sans);color:var(--ink2)}.legend i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px;vertical-align:-1px}
 /* chrome */
 #bar{position:fixed;left:0;bottom:0;height:4px;background:var(--acc);transition:width .3s;z-index:20}
@@ -151,7 +151,7 @@ body.overview .cell{position:relative;overflow:hidden}
  #bar,#notes,#hint{display:none!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ===== TEMA: Suíço / Internacional (guizang-ppt-skill, estilo B) — azul Klein, sem serifa ===== */
-:root{--ink:#0d0d0d;--ink2:#5c5c5c;--paper:#ffffff;--card:#f3f3f1;--hair:#d4d4d4;--acc:#002FA7;--ac1s:#f47230;
+:root{--ink:#0d0d0d;--ink2:#5c5c5c;--paper:#ffffff;--card:#f3f3f1;--hair:#d4d4d4;--acc:#2e598f;--ac1s:#824717;
 --serif:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;--sans:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
 html,body{background:#111}
 .slide.dark{background:var(--acc);color:#fff}
@@ -176,10 +176,10 @@ html,body{background:#111}
 .qs{color:rgba(255,255,255,.88)}.qs li:before{color:#fff}
 .cover-meta{border-top-color:rgba(255,255,255,.4)}.cover-meta div{border-bottom-color:rgba(255,255,255,.4);color:#fff}.cover-meta span{color:rgba(255,255,255,.7)}
 .concl{border-top-color:rgba(255,255,255,.4)}.concl p{color:rgba(255,255,255,.9)}.c-n,.concl h4{color:#fff}
-.tb th{border-bottom-color:var(--ink)}.tb tr.hl td{background:rgba(0,47,167,.08)}
-.note{background:var(--card);border-top-color:var(--ink)}.note.acc-b{border-top-color:var(--acc);background:rgba(0,47,167,.07)}
+.tb th{border-bottom-color:var(--ink)}.tb tr.hl td{background:rgba(46,89,143,.08)}
+.note{background:var(--card);border-top-color:var(--ink)}.note.acc-b{border-top-color:var(--acc);background:rgba(46,89,143,.07)}
 .lbox{background:var(--card);border-color:var(--card)}.lbox.on{background:var(--ac1s);border-color:var(--ac1s)}.lb-l{font-weight:200;font-size:76px}
-.code{background:var(--ink)}.code-h{border-bottom-color:#333;color:#8fb0ff}.code b{color:#8fb0ff}
+.code{background:var(--ink)}.code-h{border-bottom-color:#333;color:#a9bfdc}.code b{color:#a9bfdc}
 .verdict.bad{border-left-color:var(--ac1s)}
 #notes{background:rgba(13,13,13,.95)}
 b.acc-t,.acc-t{color:var(--ac1s)}
@@ -199,22 +199,22 @@ sup{font-size:.62em;vertical-align:.55em;line-height:0}
 .notes3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .notes2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .note b{font-weight:600}
-.note.ok-b{border-top-color:#00a888;background:rgba(0,168,136,.08)}
-.note.or-b{border-top-color:#f47230;background:rgba(244,114,48,.08)}
+.note.ok-b{border-top-color:#1c7b5a;background:rgba(28,123,90,.08)}
+.note.or-b{border-top-color:#824717;background:rgba(130,71,23,.08)}
 .tb-m{font-size:22px}.tb-m td{padding:8px 12px}.tb-m th{font-size:15px;padding:10px 12px}
 .tb td.esq,.tb th.esq{text-align:left}
 .tb td.c,.tb th.c{text-align:center}
-.tb tr.fim td{background:rgba(0,168,136,.12);font-weight:600}
+.tb tr.fim td{background:rgba(28,123,90,.12);font-weight:600}
 .trilha{display:flex;gap:8px;flex-wrap:wrap;margin-top:-6px}
 .trilha span{font:600 14px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;background:var(--card);color:#9a9a9a}
-.trilha span.ok{background:rgba(0,47,167,.10);color:var(--acc)}
+.trilha span.ok{background:rgba(46,89,143,.10);color:var(--acc)}
 .trilha span.on{background:var(--acc);color:#fff}
 .katex{font-size:1.08em}
 .formula .katex-display{margin:.35em 0}
 .formula.f-sm .katex{font-size:.95em}
 .formula .lab{margin:4px 0 2px}
 .etq{font:600 17px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
-.pos{color:var(--acc);font-weight:600}.neg{color:#c4511b;font-weight:600}
+.pos{color:var(--acc);font-weight:600}.neg{color:#824717;font-weight:600}
 .small{font:400 22px/1.45 var(--sans)}
 .mini{font:400 19px/1.4 var(--sans);color:var(--ink2)}
 .cards .card ul{font:400 22px/1.45 var(--sans);padding-left:22px;display:flex;flex-direction:column;gap:6px}
@@ -225,6 +225,11 @@ sup{font-size:.62em;vertical-align:.55em;line-height:0}
 .code pre{font-size:20px}
 .formula{font-size:30px}.formula.f-sm{font-size:26px}.formula.inline{font-size:26px}
 .formula .lab{font-size:17px}
+
+/* azul-marinho: fundo escuro separado do acento */
+:root{--escuro:#14273f;--paper:#f7f8fa;--card:#eef1f5}
+html,body{background:#0b1626}
+.slide.dark{background:var(--escuro)}
 </style></head>
 <body><div id="stage">
 <!-- ================================================= CAPA -->
@@ -399,7 +404,7 @@ sup{font-size:.62em;vertical-align:.55em;line-height:0}
 
 <section class="slide" data-sec="Etapa 1 · AED">
 <div class="q"><span class="q-tag">Etapa 1 · d)</span><p>Os preditores carregam informação redundante?</p></div>
-<h2 class="title">PIB e governança andam juntos; não há colinearidade grave</h2>
+<h2 class="title">PIB e governança andam juntos, sem colinearidade grave</h2>
 <img class="chart" src="figuras/fig08_correlacao.png" alt="Correlação e VIF">
 <div class="notes3">
   <div class="note or-b">PIB e governança: <b>r = 0,79</b>. Tendem a competir pelo mesmo papel no modelo.</div>
