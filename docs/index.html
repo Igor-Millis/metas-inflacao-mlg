@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metas de Inflação · MLG</title>
+<meta name="description" content="Determinantes da adoção do regime de metas de inflação: modelagem com MLG binomial (logístico).">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --marinho: #18186C;
+  --verde: #67A29E;
+  --verde-claro: #E3F0EE;
+  --vermelho: #D1495B;
+  --cinza: #5A5A6E;
+  --fundo: #FBFBFD;
+  --r-main-font: 'Inter', system-ui, sans-serif;
+  --r-heading-font: 'Inter', system-ui, sans-serif;
+  --r-code-font: 'JetBrains Mono', monospace;
+  --r-main-color: #1E1E2E;
+  --r-heading-color: var(--marinho);
+  --r-link-color: var(--verde);
+  --r-main-font-size: 30px;
+}
+.reveal-viewport { background: var(--fundo); }
+.reveal { font-weight: 400; }
+.reveal h1, .reveal h2, .reveal h3 { text-transform: none; letter-spacing: -0.02em; font-weight: 800; }
+.reveal h2 { font-size: 1.45em; margin-bottom: 0.45em; }
+.reveal h3 { font-size: 1.0em; font-weight: 700; color: var(--verde); margin-bottom: 0.3em; }
+.reveal .slides section { text-align: left; }
+.reveal .slides section.center, .reveal .slides section .center { text-align: center; }
+.reveal p, .reveal li { line-height: 1.38; }
+.reveal ul { margin-left: 1em; }
+.reveal li { margin: 0.22em 0; }
+.reveal li::marker { color: var(--verde); }
+.reveal strong { color: var(--marinho); font-weight: 700; }
+.reveal code { font-size: 0.82em; background: #EEF0F7; padding: 0.05em 0.3em; border-radius: 4px; color: var(--marinho); }
+.reveal img { margin: 0.2em auto; display: block; max-height: 560px; }
+.reveal small, .nota { font-size: 0.6em; color: var(--cinza); }
+
+.kicker { font-size: 0.48em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.2em; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; align-items: start; }
+.duas.l60 { grid-template-columns: 1.5fr 1fr; }
+.duas.l40 { grid-template-columns: 1fr 1.5fr; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9em; }
+.quatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7em; }
+
+.card { background: #fff; border: 1px solid #E4E6EF; border-radius: 14px; padding: 0.55em 0.75em; box-shadow: 0 2px 10px rgba(24,24,108,0.05); }
+.card h3 { margin-top: 0; }
+.card p, .card li { font-size: 0.72em; }
+.card.destaque { border-left: 6px solid var(--verde); }
+.card.alerta { border-left: 6px solid var(--vermelho); }
+.card.azul { border-left: 6px solid var(--marinho); }
+
+.kpi { text-align: center; }
+.kpi .v { font-size: 1.7em; font-weight: 800; color: var(--marinho); line-height: 1.1; }
+.kpi .l { font-size: 0.5em; color: var(--cinza); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.tab { border-collapse: collapse; margin: 0.3em auto; font-size: 0.56em; font-variant-numeric: tabular-nums; }
+.tab th { background: var(--marinho); color: #fff; font-weight: 600; padding: 0.35em 0.7em; border: none; }
+.tab td { padding: 0.28em 0.7em; border-bottom: 1px solid #E4E6EF; text-align: right; }
+.tab td:first-child, .tab th:first-child { text-align: left; }
+.tab tr.sel td { background: var(--verde-claro); font-weight: 600; }
+.tab tr.fade td { color: #9a9aa8; }
+.tab code { font-size: 0.95em; background: none; padding: 0; }
+
+.passo { display: inline-block; background: var(--marinho); color: #fff; font-weight: 700; border-radius: 999px;
+  padding: 0.05em 0.65em; font-size: 0.5em; margin-bottom: 0.4em; letter-spacing: 0.04em; }
+.passo.novo { background: var(--verde); }
+.comentario { background: var(--verde-claro); border-radius: 12px; padding: 0.5em 0.8em; font-size: 0.66em; margin-top: 0.5em; }
+.comentario b { color: var(--marinho); }
+.formula { background: #fff; border: 1px solid #E4E6EF; border-radius: 12px; padding: 0.2em 0.6em; margin: 0.3em 0; }
+.formula .katex-display { margin: 0.35em 0; }
+.small { font-size: 0.75em; }
+.xs { font-size: 0.62em; }
+
+/* capa */
+.capa { background: linear-gradient(135deg, #18186C 0%, #2B2B8F 55%, #67A29E 140%); }
+.reveal .capa-wrap h1 { color: #fff; font-size: 2.05em; line-height: 1.08; }
+.reveal .capa-wrap p { color: #DDE3F5; }
+.reveal .capa-wrap .kicker { color: #9FD3CC; }
+.capa-wrap .linha { width: 120px; height: 5px; background: var(--verde); border-radius: 3px; margin: 0.6em 0; }
+.capa-wrap a { color: #9FD3CC !important; }
+
+/* trilha do percurso */
+.trilha { display: flex; gap: 0.35em; flex-wrap: wrap; margin: 0.3em 0 0.6em; }
+.trilha span { font-size: 0.42em; padding: 0.25em 0.6em; border-radius: 999px; background: #EEF0F7; color: var(--cinza); font-weight: 600; }
+.trilha span.on { background: var(--marinho); color: #fff; }
+.trilha span.ok { background: var(--verde-claro); color: var(--marinho); }
+
+.secao { background: var(--marinho); }
+.reveal .secao-wrap h2 { color: #fff; font-size: 2em; }
+.reveal .secao-wrap p { color: #C9CFEA; }
+.secao-wrap .num { font-size: 3.2em; font-weight: 800; color: var(--verde); line-height: 1; }
+
+.reveal .progress { color: var(--verde); height: 5px; }
+.reveal .slide-number { background: transparent; color: var(--cinza); font-size: 14px; }
+.rodape { position: fixed; bottom: 12px; left: 22px; font-size: 13px; color: #9a9aa8; z-index: 10; }
+</style>
+</head>
+<body>
+<div class="rodape">Metas de inflação · Modelos Lineares Generalizados</div>
+<div class="reveal">
+<div class="slides">
+
+<!-- ======================================================= CAPA -->
+<section data-background-gradient="linear-gradient(135deg, #18186C 0%, #2B2B8F 55%, #67A29E 140%)">
+  <div class="capa-wrap">
+    <div class="kicker">Modelos Lineares Generalizados · Trabalho final</div>
+    <h1>O que leva um país a adotar metas de inflação?</h1>
+    <div class="linha"></div>
+    <p>Regressão binomial (logística) com 101 países, do percurso de seleção ao diagnóstico do modelo final</p>
+    <p class="small" style="margin-top:1.4em">
+      <a href="relatorio.pdf">Relatório completo (PDF)</a> ·
+      <a href="https://github.com/Igor-Millis/metas-inflacao-mlg">Código e dados no GitHub</a>
+    </p>
+  </div>
+</section>
+
+<!-- ======================================================= ROTEIRO -->
+<section>
+  <div class="kicker">Roteiro</div>
+  <h2>Como a apresentação está organizada</h2>
+  <div class="tres">
+    <div class="card azul"><h3>1 · Problema e dados</h3><p>Pergunta, fontes, amostra, variáveis e análise descritiva.</p></div>
+    <div class="card azul"><h3>2 · O MLG binomial</h3><p>Família exponencial, ligações, IRLS, deviance, testes e critérios.</p></div>
+    <div class="card azul"><h3>3 · O percurso</h3><p>Passo a passo do script original: univariados, pares, TRV, ligação e linearidade.</p></div>
+    <div class="card destaque"><h3>4 · Continuação</h3><p>Forma funcional, agrupamento de regiões, termos omitidos, interações e ligação.</p></div>
+    <div class="card destaque"><h3>5 · Modelo final</h3><p>Estimativas, razões de chances, efeitos e qualidade do ajuste.</p></div>
+    <div class="card destaque"><h3>6 · Diagnóstico</h3><p>Resíduos, envelope, influência, sensibilidade e conclusões.</p></div>
+  </div>
+  <p class="nota" style="margin-top:0.8em">Navegação: setas ← → entre seções e ↑ ↓ dentro de cada seção · <b>Esc</b> mostra a visão geral.</p>
+</section>
+
+<!-- ======================================================= 1. PROBLEMA E DADOS -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">01</div><h2>Problema e dados</h2><p>De 156 países a uma amostra de 101</p></div>
+</section>
+
+<section>
+  <div class="kicker">Motivação</div>
+  <h2>O regime de metas de inflação</h2>
+  <div class="duas l60">
+    <div>
+      <ul class="small">
+        <li>O banco central anuncia uma <strong>meta numérica</strong> para a inflação e responde por ela.</li>
+        <li>O primeiro foi a Nova Zelândia (1990). Hoje dezenas de países usam o regime.</li>
+        <li>Grandes economias como <strong>EUA</strong>, <strong>China</strong> e <strong>Suíça</strong> nunca o adotaram formalmente.</li>
+      </ul>
+      <div class="comentario" style="font-size:0.75em"><b>Pergunta:</b> que características <em>anteriores à adoção</em> distinguem os países que adotaram metas dos que não adotaram?</div>
+    </div>
+    <div class="card destaque">
+      <h3>Por que um MLG?</h3>
+      <p>A resposta é binária, \(Y_i \in \{0,1\}\). O modelo linear clássico:</p>
+      <ul><li>prevê probabilidades fora de \([0,1]\);</li><li>assume variância constante, mas \(\operatorname{Var}(Y_i)=\pi_i(1-\pi_i)\) depende da média.</li></ul>
+      <p>Usamos o <b>MLG binomial</b> com ligação logit.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Dados</div>
+  <h2>Fontes e construção da amostra</h2>
+  <div class="duas">
+    <div class="small">
+      <ul>
+        <li><strong>Resposta:</strong> classificação do FMI (AREAER), compilada por <em>Zhang (2025)</em>, mais 5 adotantes pequenos citados no artigo.</li>
+        <li><strong>Preditores:</strong> médias de <strong>1990–1997</strong> (Banco Mundial WDI/WGI; FMI, <em>Historical Public Debt</em>).</li>
+        <li>A janela fica <em>antes</em> da maioria das adoções, para evitar causalidade reversa.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="quatro" style="grid-template-columns: repeat(2,1fr)">
+        <div class="card kpi"><div class="v">156</div><div class="l">países na base</div></div>
+        <div class="card kpi"><div class="v" style="color:var(--vermelho)">−61</div><div class="l">sem política monetária própria</div></div>
+        <div class="card kpi"><div class="v">101</div><div class="l">com todos os preditores</div></div>
+        <div class="card kpi"><div class="v" style="color:var(--verde)">42</div><div class="l">adotantes (41,6%)</div></div>
+      </div>
+      <p class="nota">Excluídos: zona do euro, UEMOA/CEMAC/ECCU, dolarizados e conselhos da moeda. Esses países <em>não podem</em> adotar metas.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Dados</div>
+  <h2>Variáveis</h2>
+  <table class="tab" style="font-size:0.6em">
+    <tr><th>Variável</th><th style="text-align:left">Descrição</th><th>Sinal esperado</th></tr>
+    <tr><td><code>metas</code></td><td style="text-align:left">1 se adota o regime de metas (até 2024)</td><td>resposta</td></tr>
+    <tr><td><code>log_pib_pc</code></td><td style="text-align:left">log do PIB per capita (US$ de 2015)</td><td>+</td></tr>
+    <tr><td><code>log_inflacao</code></td><td style="text-align:left">log(1 + inflação média)</td><td>+</td></tr>
+    <tr><td><code>abertura</code></td><td style="text-align:left">Comércio exterior, % do PIB</td><td>−</td></tr>
+    <tr><td><code>credito_privado</code></td><td style="text-align:left">Crédito bancário ao setor privado, % do PIB</td><td>+</td></tr>
+    <tr><td><code>divida_publica</code></td><td style="text-align:left">Dívida pública bruta, % do PIB</td><td>−</td></tr>
+    <tr><td><code>governanca</code></td><td style="text-align:left">Efetividade do governo (WGI, 1996–98)</td><td>+</td></tr>
+    <tr><td><code>log_populacao</code></td><td style="text-align:left">log da população</td><td>+</td></tr>
+    <tr><td><code>regiao</code></td><td style="text-align:left">Região do Banco Mundial (7 categorias)</td><td>—</td></tr>
+  </table>
+  <p class="nota center">Com 42 eventos, a regra de ~10 eventos por parâmetro sugere no máximo 4 a 5 coeficientes além do intercepto.</p>
+</section>
+
+<section>
+  <div class="kicker">Análise descritiva</div>
+  <h2>Adotantes e não adotantes antes de 1998</h2>
+  <img src="figuras/fig02_boxplots.png" style="max-height:470px">
+  <p class="nota center">Adotantes: <b>renda maior</b> (p = 0,007), <b>dívida menor</b> (p = 0,003), <b>população maior</b> (p = 0,012), <b>governança melhor</b> (p = 0,014). Teste de Wilcoxon.</p>
+</section>
+
+<section>
+  <div class="kicker">Análise descritiva</div>
+  <h2>Resumo por grupo</h2>
+  <table class="tab">
+    <tr><th>Variável</th><th>Não adota: mediana (IIQ)</th><th>Adota: mediana (IIQ)</th><th>p (Wilcoxon)</th></tr>
+    <tr><td>log PIB per capita</td><td>7,53 (1,75)</td><td>8,39 (1,77)</td><td>0,007</td></tr>
+    <tr><td>log(1 + inflação)</td><td>0,10 (0,18)</td><td>0,16 (0,45)</td><td>0,049</td></tr>
+    <tr class="fade"><td>Abertura (% PIB)</td><td>66,0 (43,1)</td><td>57,2 (35,8)</td><td>0,182</td></tr>
+    <tr class="fade"><td>Crédito privado (% PIB)</td><td>19,7 (25,5)</td><td>24,9 (37,9)</td><td>0,076</td></tr>
+    <tr><td>Dívida pública (% PIB)</td><td>69,7 (65,0)</td><td>43,8 (27,4)</td><td>0,003</td></tr>
+    <tr><td>Governança</td><td>−0,51 (1,29)</td><td>−0,15 (1,41)</td><td>0,014</td></tr>
+    <tr><td>log população</td><td>15,79 (2,32)</td><td>16,65 (2,29)</td><td>0,012</td></tr>
+  </table>
+  <div class="comentario">A inflação pré-adoção é <b>maior</b> entre os adotantes, o que é compatível com o regime ter sido uma resposta a episódios inflacionários. Abertura e crédito não diferem a 5%.</div>
+</section>
+
+<section>
+  <div class="kicker">Análise descritiva</div>
+  <h2>A região importa, e muito</h2>
+  <div class="duas l60">
+    <img src="figuras/fig01_regioes.png">
+    <div class="small">
+      <ul>
+        <li>Teste exato de Fisher: <strong>p &lt; 0,001</strong>.</li>
+        <li><strong>Oriente Médio e Norte da África (MENA):</strong> só 1 adotante em 17 (Israel).</li>
+        <li>Europa e Ásia Central: 15 de 21.</li>
+        <li>América do Norte tem só <b>2 países</b>, e o Sul da Ásia tem 5. Essas categorias geram coeficientes instáveis.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Análise descritiva</div>
+  <h2>Correlação e forma funcional</h2>
+  <div class="duas">
+    <div><img src="figuras/fig03_correlacao.png" style="max-height:420px">
+      <p class="nota">Bloco “desenvolvimento”: PIB × governança <b>0,79</b>; crédito × governança 0,67; PIB × crédito 0,58.</p></div>
+    <div><img src="figuras/fig04_logit_empirico.png" style="max-height:330px">
+      <p class="nota">Logit empírico \(\log\frac{y+0{,}5}{m-y+0{,}5}\) por quintis. O do <b>PIB</b> sobe e depois cai no último quintil, um primeiro sinal de não linearidade.</p></div>
+  </div>
+</section>
+</section>
+
+<!-- ======================================================= 2. TEORIA -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">02</div><h2>O MLG binomial</h2><p>Os três componentes, a estimação e as ferramentas de inferência</p></div>
+</section>
+
+<section>
+  <div class="kicker">Teoria</div>
+  <h2>Três componentes de um MLG</h2>
+  <div class="tres">
+    <div class="card azul"><h3>Aleatório</h3>
+      <p>\(Y_i\) independentes na família exponencial:</p>
+      <p>\[f(y;\theta,\phi)=\exp\!\Big\{\tfrac{y\theta-b(\theta)}{a(\phi)}+c(y,\phi)\Big\}\]</p></div>
+    <div class="card azul"><h3>Sistemático</h3>
+      <p>Preditor linear</p><p>\[\eta_i=\boldsymbol x_i^\top\boldsymbol\beta=\beta_0+\beta_1x_{i1}+\dots\]</p></div>
+    <div class="card azul"><h3>Ligação</h3>
+      <p>Uma função monótona liga a média ao preditor:</p><p>\[g(\mu_i)=\eta_i\]</p></div>
+  </div>
+  <div class="formula small">
+  \[ Y_i\sim\text{Bernoulli}(\pi_i):\quad f(y_i)=\pi_i^{y_i}(1-\pi_i)^{1-y_i}=\exp\Big\{y_i\underbrace{\log\tfrac{\pi_i}{1-\pi_i}}_{\theta_i}+\log(1-\pi_i)\Big\} \]
+  \[ b(\theta)=\log(1+e^{\theta}),\qquad \mathbb E(Y_i)=b'(\theta_i)=\pi_i,\qquad \operatorname{Var}(Y_i)=b''(\theta_i)=\pi_i(1-\pi_i),\qquad \phi=1 \]
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Teoria</div>
+  <h2>Funções de ligação para dados binários</h2>
+  <div class="duas">
+    <div>
+      <table class="tab" style="font-size:0.62em">
+        <tr><th>Ligação</th><th style="text-align:left">\(g(\pi)\)</th></tr>
+        <tr class="sel"><td>logit (canônica)</td><td style="text-align:left">\(\log\frac{\pi}{1-\pi}\)</td></tr>
+        <tr><td>probit</td><td style="text-align:left">\(\Phi^{-1}(\pi)\)</td></tr>
+        <tr><td>complemento log-log</td><td style="text-align:left">\(\log\{-\log(1-\pi)\}\)</td></tr>
+        <tr><td>Cauchy</td><td style="text-align:left">\(\tan\{\pi(\pi_i-\tfrac12)\}\)</td></tr>
+      </table>
+    </div>
+    <div class="card destaque">
+      <h3>Por que a logit</h3>
+      <p>Na ligação canônica, \(\theta_i=\eta_i\), e \(e^{\beta_j}\) é a <b>razão de chances</b>:</p>
+      <p>\[\frac{\pi/(1-\pi)\,|\,x_j+1}{\pi/(1-\pi)\,|\,x_j}=e^{\beta_j}\]</p>
+      <p>Logit e probit só diferem nas caudas. A complemento log-log é assimétrica.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Teoria</div>
+  <h2>Estimação por máxima verossimilhança (IRLS)</h2>
+  <div class="formula">
+  \[\ell(\boldsymbol\beta)=\sum_{i=1}^n\big\{y_i\log\pi_i+(1-y_i)\log(1-\pi_i)\big\}\]
+  </div>
+  <p class="small">Escore de Fisher = <strong>mínimos quadrados ponderados iterados</strong>:</p>
+  <div class="formula">
+  \[\boldsymbol\beta^{(m+1)}=(\boldsymbol X^\top\boldsymbol W^{(m)}\boldsymbol X)^{-1}\boldsymbol X^\top\boldsymbol W^{(m)}\boldsymbol z^{(m)},\qquad
+  z_i=\eta_i+\frac{y_i-\pi_i}{\pi_i(1-\pi_i)},\qquad w_i=\pi_i(1-\pi_i)\]
+  </div>
+  <div class="formula">\[\widehat{\operatorname{Var}}(\hat{\boldsymbol\beta})=(\boldsymbol X^\top\hat{\boldsymbol W}\boldsymbol X)^{-1}\]</div>
+  <p class="nota">O modelo final convergiu em 5 iterações.</p>
+</section>
+
+<section>
+  <div class="kicker">Teoria</div>
+  <h2>Deviance, testes e critérios</h2>
+  <div class="duas">
+    <div>
+      <div class="formula small">\[D=2\sum_{i}\Big\{y_i\log\frac{y_i}{\hat\pi_i}+(1-y_i)\log\frac{1-y_i}{1-\hat\pi_i}\Big\}=-2\ell(\hat{\boldsymbol\beta})\]</div>
+      <div class="card alerta"><p><b>Atenção:</b> com dados binários não agrupados, \(D\) <b>não</b> segue \(\chi^2_{n-p}\), porque o modelo saturado cresce com \(n\). A diferença entre modelos encaixados continua válida.</p></div>
+    </div>
+    <div>
+      <div class="formula small">\[\text{TRV}=D_0-D_1\ \overset{a}{\sim}\ \chi^2_{q}\]</div>
+      <div class="formula small">\[\text{Wald: } z_j=\hat\beta_j/\widehat{\text{EP}}(\hat\beta_j)\ \overset{a}{\sim}\ N(0,1)\]</div>
+      <div class="formula small">\[\text{AIC}=-2\ell+2p\qquad \text{BIC}=-2\ell+p\log n\]</div>
+      <p class="nota">Os intervalos de confiança são de <b>perfil de verossimilhança</b>, mais confiáveis que os de Wald em amostras pequenas.</p>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- ======================================================= 3. PERCURSO -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">03</div><h2>O percurso de modelagem</h2><p>Reprodução comentada do script <code style="background:none;color:#9FD3CC">mlgtrabalho.R</code></p></div>
+</section>
+
+<section>
+  <div class="trilha"><span class="on">1 · univariados</span><span>2 · pares</span><span>3 · TRV dívida</span><span>4 · 3ª variável</span><span>5 · 4ª variável</span><span>6 · sai dívida</span><span>7 · regiões</span><span>8 · ligação</span><span>9 · linearidade</span></div>
+  <div class="passo">PASSO 1</div>
+  <h2>Modelos com uma variável</h2>
+  <div class="duas l60">
+    <table class="tab">
+      <tr><th>Modelo</th><th>p</th><th>Deviance</th><th>AIC</th><th>BIC</th></tr>
+      <tr class="sel"><td><code>regiao</code></td><td>7</td><td>113,76</td><td>127,76</td><td>146,06</td></tr>
+      <tr class="sel"><td><code>divida_publica</code></td><td>2</td><td>123,86</td><td>127,86</td><td>133,09</td></tr>
+      <tr><td><code>log_populacao</code></td><td>2</td><td>130,58</td><td>134,58</td><td>139,81</td></tr>
+      <tr><td><code>governanca</code></td><td>2</td><td>130,60</td><td>134,60</td><td>139,83</td></tr>
+      <tr><td><code>log_pib_pc</code></td><td>2</td><td>131,44</td><td>135,44</td><td>140,67</td></tr>
+      <tr><td><code>credito_privado</code></td><td>2</td><td>133,95</td><td>137,95</td><td>143,18</td></tr>
+      <tr><td><code>abertura</code></td><td>2</td><td>134,05</td><td>138,05</td><td>143,28</td></tr>
+      <tr><td><code>log_inflacao</code></td><td>2</td><td>135,59</td><td>139,59</td><td>144,82</td></tr>
+    </table>
+    <div class="comentario">Modelo nulo: \(D=137{,}14\) (100 gl).<br><br>
+      <b>Região</b> derruba mais a deviance, mas gasta 6 gl. <b>Dívida</b> chega ao mesmo AIC com 1 parâmetro e tem o menor BIC (\(\Delta D=13{,}28\), \(p&lt;0{,}001\)).<br><br>As duas seguem adiante.</div>
+  </div>
+</section>
+
+<section>
+  <div class="trilha"><span class="ok">1 · univariados</span><span class="on">2 · pares</span><span>3 · TRV dívida</span><span>4 · 3ª variável</span><span>5 · 4ª variável</span><span>6 · sai dívida</span><span>7 · regiões</span><span>8 · ligação</span><span>9 · linearidade</span></div>
+  <div class="passo">PASSO 2</div>
+  <h2>Juntando duas a duas</h2>
+  <div class="duas">
+    <div>
+      <h3>Com a dívida pública</h3>
+      <table class="tab">
+        <tr><th>+ variável</th><th>p</th><th>D</th><th>AIC</th><th>BIC</th></tr>
+        <tr class="sel"><td><code>regiao</code></td><td>8</td><td>107,63</td><td>123,63</td><td>144,55</td></tr>
+        <tr><td><code>log_populacao</code></td><td>3</td><td>117,58</td><td>123,58</td><td>131,43</td></tr>
+        <tr><td><code>abertura</code></td><td>3</td><td>119,38</td><td>125,38</td><td>133,22</td></tr>
+        <tr><td><code>governanca</code></td><td>3</td><td>120,41</td><td>126,41</td><td>134,25</td></tr>
+        <tr><td><code>log_inflacao</code></td><td>3</td><td>121,92</td><td>127,92</td><td>135,77</td></tr>
+        <tr><td><code>log_pib_pc</code></td><td>3</td><td>121,98</td><td>127,98</td><td>135,82</td></tr>
+        <tr><td><code>credito_privado</code></td><td>3</td><td>122,60</td><td>128,60</td><td>136,45</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Com a região</h3>
+      <table class="tab">
+        <tr><th>+ variável</th><th>p</th><th>D</th><th>AIC</th></tr>
+        <tr class="sel"><td><code>log_populacao</code></td><td>8</td><td>106,84</td><td>122,84</td></tr>
+        <tr><td><code>abertura</code></td><td>8</td><td>108,82</td><td>124,82</td></tr>
+        <tr><td><code>log_pib_pc</code></td><td>8</td><td>108,97</td><td>124,97</td></tr>
+        <tr><td><code>governanca</code></td><td>8</td><td>109,56</td><td>125,56</td></tr>
+        <tr><td><code>credito_privado</code></td><td>8</td><td>111,86</td><td>127,86</td></tr>
+        <tr><td><code>log_inflacao</code></td><td>8</td><td>113,76</td><td>129,76</td></tr>
+      </table>
+      <div class="comentario"><b>dívida + região</b> é a melhor junção em deviance e AIC. A <b>log população</b> aparece forte nos dois blocos e entra no passo 4.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="on">3 · TRV dívida</span><span>4 · 3ª variável</span><span>5 · 4ª variável</span><span>6 · sai dívida</span><span>7 · regiões</span><span>8 · ligação</span><span>9 · linearidade</span></div>
+  <div class="passo">PASSO 3</div>
+  <h2>Teste da razão de verossimilhanças: a dívida entra?</h2>
+  <div class="formula">
+  \[H_0:\ \beta_{\text{dívida}}=0\quad\text{em}\quad \underbrace{\texttt{regiao}}_{M_0}\ \subset\ \underbrace{\texttt{divida + regiao}}_{M_1}\]
+  \[\text{TRV}=D(M_0)-D(M_1)=113{,}76-107{,}63=6{,}12\ \sim\ \chi^2_1\qquad\Rightarrow\qquad p=0{,}013\]
+  </div>
+  <div class="comentario" style="font-size:0.8em">A queda de deviance é grande demais para ser atribuída ao acaso: <b>a dívida pública fica</b> no modelo.</div>
+  <pre style="font-size:0.42em;width:100%;box-shadow:none"><code class="language-r">modelo_dp_r &lt;- glm(metas ~ divida_publica + regiao, data = dados, family = binomial)
+modelo_r    &lt;- glm(metas ~ regiao, data = dados, family = binomial)
+anova(modelo_r, modelo_dp_r, test = "Chisq")</code></pre>
+</section>
+
+<section>
+  <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="ok">3 · TRV dívida</span><span class="on">4 · 3ª variável</span><span class="on">5 · 4ª variável</span><span>6 · sai dívida</span><span>7 · regiões</span><span>8 · ligação</span><span>9 · linearidade</span></div>
+  <div class="passo">PASSOS 4 E 5</div>
+  <h2>Terceira e quarta variáveis</h2>
+  <div class="duas">
+    <div>
+      <h3>dívida + região + …</h3>
+      <table class="tab">
+        <tr><th>+ variável</th><th>D</th><th>AIC</th></tr>
+        <tr class="sel"><td><code>log_populacao</code></td><td>101,47</td><td>119,47</td></tr>
+        <tr><td><code>abertura</code></td><td>103,24</td><td>121,24</td></tr>
+        <tr><td><code>governanca</code></td><td>104,79</td><td>122,79</td></tr>
+        <tr><td><code>log_pib_pc</code></td><td>104,96</td><td>122,96</td></tr>
+        <tr><td><code>credito_privado</code></td><td>106,45</td><td>124,45</td></tr>
+        <tr><td><code>log_inflacao</code></td><td>107,52</td><td>125,52</td></tr>
+      </table>
+      <p class="nota">TRV para a população: 6,16 com 1 gl, p = 0,013.</p>
+    </div>
+    <div>
+      <h3>dívida + região + log pop. + …</h3>
+      <table class="tab">
+        <tr><th>+ variável</th><th>D</th><th>AIC</th></tr>
+        <tr class="sel"><td><code>log_pib_pc</code></td><td>96,31</td><td>116,31</td></tr>
+        <tr class="sel"><td><code>governanca</code></td><td>96,60</td><td>116,60</td></tr>
+        <tr><td><code>abertura</code></td><td>100,64</td><td>120,64</td></tr>
+        <tr><td><code>credito_privado</code></td><td>100,91</td><td>120,91</td></tr>
+        <tr><td><code>log_inflacao</code></td><td>101,38</td><td>121,38</td></tr>
+      </table>
+      <div class="comentario">PIB e governança <b>empatam</b> porque \(r=0{,}79\): carregam a mesma informação. Fica o <b>PIB</b>, medido em 1990–97 (a governança só existe a partir de 1996).</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="ok">3 · TRV dívida</span><span class="ok">4 · 3ª variável</span><span class="ok">5 · 4ª variável</span><span class="on">6 · sai dívida</span><span>7 · regiões</span><span>8 · ligação</span><span>9 · linearidade</span></div>
+  <div class="passo">PASSO 6</div>
+  <h2>Com a renda no modelo, a dívida perde significância</h2>
+  <table class="tab" style="font-size:0.62em">
+    <tr><th>Teste (TRV)</th><th>\(\Delta D\)</th><th>gl</th><th>valor-p</th></tr>
+    <tr><td>nulo → + dívida</td><td>13,28</td><td>1</td><td>&lt; 0,001</td></tr>
+    <tr><td>região → + dívida</td><td>6,12</td><td>1</td><td>0,013</td></tr>
+    <tr><td>dív. + reg. → + log pop.</td><td>6,16</td><td>1</td><td>0,013</td></tr>
+    <tr><td>dív. + reg. + pop. → + log PIB</td><td>5,16</td><td>1</td><td>0,023</td></tr>
+    <tr class="sel"><td>dívida, dados reg. + pop. + PIB</td><td>2,54</td><td>1</td><td>0,111</td></tr>
+    <tr class="sel"><td>dívida, dados reg. + pop. + governança</td><td>3,31</td><td>1</td><td>0,069</td></tr>
+  </table>
+  <div class="comentario">O efeito marginal da dívida era, em boa parte, <b>efeito do nível de desenvolvimento</b>. Retirando a dívida, o modelo passa a ser
+  \(\;\texttt{metas} \sim \texttt{regiao} + \texttt{log\_populacao} + \texttt{log\_pib\_pc}\;\) com \(D = 98{,}84\) e AIC \(= 116{,}84\).</div>
+</section>
+
+<section>
+  <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="ok">3 · TRV dívida</span><span class="ok">4 · 3ª variável</span><span class="ok">5 · 4ª variável</span><span class="ok">6 · sai dívida</span><span class="on">7 · regiões</span><span class="on">8 · ligação</span><span>9 · linearidade</span></div>
+  <div class="passo">PASSOS 7 E 8</div>
+  <h2>Agrupar regiões e escolher a ligação</h2>
+  <div class="duas">
+    <div class="card azul">
+      <h3>Agrupamento do script (4 grupos)</h3>
+      <p>Europa + Am. Norte · América Latina · Ásia · Or. Médio + África</p>
+      <p>Contra as 7 regiões: \(\Delta D = 9{,}59\) com 3 gl, <b>\(p = 0{,}022\)</b>. O agrupamento junta o MENA (6% de adotantes) com a África Subsaariana (24%), que se comportam de forma diferente.</p>
+      <p>Na seção 04 o agrupamento é refeito a partir dos coeficientes estimados.</p>
+    </div>
+    <div>
+      <h3>Função de ligação</h3>
+      <table class="tab" style="font-size:0.62em">
+        <tr><th>Ligação</th><th>Deviance</th><th>AIC</th></tr>
+        <tr class="sel"><td>logit</td><td>98,84</td><td>116,84</td></tr>
+        <tr><td>probit</td><td>98,89</td><td>116,89</td></tr>
+        <tr><td>complemento log-log</td><td>101,50</td><td>119,50</td></tr>
+      </table>
+      <div class="comentario">Logit ≈ probit, e a complemento log-log é pior. Fica a <b>logit</b>, canônica e interpretável como razão de chances.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="ok">3 · TRV dívida</span><span class="ok">4 · 3ª variável</span><span class="ok">5 · 4ª variável</span><span class="ok">6 · sai dívida</span><span class="ok">7 · regiões</span><span class="ok">8 · ligação</span><span class="on">9 · linearidade</span></div>
+  <div class="passo">PASSO 9</div>
+  <h2>A linearidade no logit, onde o script parou</h2>
+  <div class="duas l60">
+    <img src="figuras/fig06_percurso.png">
+    <div class="small">
+      <p>O script acrescenta \((\log\text{PIB})^2\):</p>
+      <div class="formula">\[\Delta D = 98{,}84-92{,}81 = 6{,}03,\ \ p=0{,}014\]</div>
+      <p class="xs">Comentário final do script: <em>“parei no meio do processo de entendimento sobre a linearidade (ou não) no logit”</em>.</p>
+      <div class="comentario"><b>A próxima seção continua daqui.</b></div>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- ======================================================= 4. CONTINUAÇÃO -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">04</div><h2>Continuação da modelagem</h2><p>Forma funcional · regiões · termos omitidos · ligação</p></div>
+</section>
+
+<section>
+  <div class="passo novo">FORMA FUNCIONAL</div>
+  <h2>A renda entra de forma quadrática</h2>
+  <div class="duas">
+    <div>
+      <img src="figuras/fig05_residuos_parciais.png" style="max-height:250px">
+      <p class="nota">Resíduos parciais \(r^W_i+\hat\beta_j x_{ij}\): a curva <em>lowess</em> se afasta da reta no PIB, mas não na população.</p>
+      <div class="card small"><p><b>Centralização:</b> \(x_c=\log\text{PIB}-8{,}154\). A correlação entre \(x\) e \(x^2\) cai de <b>0,997</b> para <b>0,399</b>, o que estabiliza os erros-padrão. O ajuste é o mesmo.</p></div>
+    </div>
+    <div>
+      <table class="tab" style="font-size:0.56em">
+        <tr><th>Teste</th><th>\(\Delta D\)</th><th>gl</th><th>p</th></tr>
+        <tr class="sel"><td>PIB²  vs. linear</td><td>6,03</td><td>1</td><td>0,014</td></tr>
+        <tr><td>Spline natural (3 gl) vs. linear</td><td>6,02</td><td>2</td><td>0,049</td></tr>
+        <tr><td>(log pop.)² dado PIB²</td><td>1,61</td><td>1</td><td>0,205</td></tr>
+        <tr><td>Box–Tidwell: log PIB</td><td>—</td><td>1</td><td>0,023</td></tr>
+        <tr><td>Box–Tidwell: log população</td><td>—</td><td>1</td><td>0,236</td></tr>
+      </table>
+      <div class="formula xs">\[\text{Box–Tidwell: } \eta=\dots+\beta x+\gamma\,x\log x,\quad H_0:\gamma=0\]</div>
+      <div class="comentario">A spline chega à mesma deviance do quadrático com 1 gl a mais (AIC 114,8 contra 112,8). <b>Uma parábola basta</b>. A população é linear.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="passo novo">REGIÕES</div>
+  <h2>Quais regiões realmente diferem?</h2>
+  <div class="duas l40">
+    <div>
+      <p class="xs">Coeficientes no modelo com 7 regiões e PIB² (referência: Leste Asiático):</p>
+      <table class="tab" style="font-size:0.54em">
+        <tr><th>Região</th><th>\(\hat\beta\)</th><th>EP</th></tr>
+        <tr><td>Europa e Ásia Central</td><td>1,38</td><td>0,84</td></tr>
+        <tr><td>Sul da Ásia</td><td>1,32</td><td>1,36</td></tr>
+        <tr><td>África Subsaariana</td><td>0,51</td><td>0,93</td></tr>
+        <tr><td>América Latina</td><td>0,19</td><td>0,84</td></tr>
+        <tr><td>América do Norte (n = 2)</td><td>−1,43</td><td>1,70</td></tr>
+        <tr class="sel"><td>Oriente Médio e N. África</td><td>−2,88</td><td>1,20</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="tab" style="font-size:0.5em">
+        <tr><th>Agrupamento</th><th>p</th><th>D</th><th>AIC</th><th>BIC</th><th>vs 7: \(\Delta D\) (gl)</th><th>valor-p</th></tr>
+        <tr><td>7 regiões</td><td>10</td><td>92,81</td><td>112,81</td><td>138,96</td><td>—</td><td>—</td></tr>
+        <tr><td>4 grupos (script)</td><td>7</td><td>104,32</td><td>118,32</td><td>136,62</td><td>11,51 (3)</td><td>0,009</td></tr>
+        <tr><td>3: MENA / Europa+AmN / demais</td><td>6</td><td>96,15</td><td>108,15</td><td>123,84</td><td>3,33 (4)</td><td>0,504</td></tr>
+        <tr class="sel"><td>2: MENA / demais</td><td>5</td><td>98,40</td><td>108,40</td><td>121,48</td><td>5,59 (5)</td><td>0,348</td></tr>
+        <tr class="fade"><td>sem região</td><td>4</td><td>117,32</td><td>125,32</td><td>135,78</td><td>24,50 (6)</td><td>&lt; 0,001</td></tr>
+      </table>
+      <div class="comentario">3 grupos → 2 grupos: \(\Delta D=2{,}26\), \(p=0{,}133\). Mesmo critério de todo o percurso (TRV a 5%): fica <b>MENA × resto do mundo</b>, com 5 parâmetros a menos e o menor BIC.<br><span class="xs">Ressalva: o agrupamento foi guiado pelos dados, então os valores-p seguintes são um pouco otimistas.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="passo novo">TERMOS OMITIDOS E INTERAÇÕES</div>
+  <h2>Nada mais precisa entrar</h2>
+  <div class="duas">
+    <table class="tab" style="font-size:0.54em">
+      <tr><th>Termo acrescentado</th><th>\(\Delta D\)</th><th>AIC</th><th>p</th></tr>
+      <tr><td>+ dívida pública</td><td>2,20</td><td>108,20</td><td>0,138</td></tr>
+      <tr><td>+ governança</td><td>0,16</td><td>110,25</td><td>0,693</td></tr>
+      <tr><td>+ abertura</td><td>1,82</td><td>108,59</td><td>0,178</td></tr>
+      <tr><td>+ crédito privado</td><td>1,37</td><td>109,04</td><td>0,243</td></tr>
+      <tr><td>+ log inflação</td><td>0,32</td><td>110,08</td><td>0,571</td></tr>
+      <tr><td>+ dummy Europa e Ásia Central</td><td>3,69</td><td>106,71</td><td>0,055</td></tr>
+      <tr><td>MENA × log pop.</td><td>0,38</td><td>110,03</td><td>0,538</td></tr>
+      <tr><td>MENA × PIB</td><td>2,35</td><td>108,06</td><td>0,126</td></tr>
+      <tr><td>log pop. × PIB</td><td>0,66</td><td>109,75</td><td>0,418</td></tr>
+      <tr><td>+ (log pop.)²</td><td>1,95</td><td>108,46</td><td>0,163</td></tr>
+      <tr><td>+ PIB³</td><td>0,66</td><td>109,74</td><td>0,416</td></tr>
+    </table>
+    <div>
+      <div class="comentario">Cada termo foi acrescentado ao modelo final, um de cada vez (TRV com 1 gl). AIC do modelo final: <b>108,40</b>. Nenhum é significativo a 5%.</div>
+      <h3 style="margin-top:0.6em">Ligação no modelo final</h3>
+      <table class="tab" style="font-size:0.56em">
+        <tr><th>Ligação</th><th>D</th><th>AIC</th></tr>
+        <tr class="sel"><td>logit</td><td>98,40</td><td>108,40</td></tr>
+        <tr><td>probit</td><td>98,60</td><td>108,60</td></tr>
+        <tr><td>compl. log-log</td><td>99,37</td><td>109,37</td></tr>
+        <tr><td>Cauchy</td><td>97,30</td><td>107,30</td></tr>
+      </table>
+      <p class="nota">ΔAIC entre Cauchy e logit = 1,1 &lt; 2. Teste de Pregibon (\(\hat\eta^2\)): p = 0,650. Mantém-se a logit.</p>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- ======================================================= 5. MODELO FINAL -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">05</div><h2>Modelo final</h2><p>Estimativas, interpretação e qualidade do ajuste</p></div>
+</section>
+
+<section>
+  <div class="kicker">Modelo final</div>
+  <h2>Quatro termos, todos significativos</h2>
+  <div class="formula">
+  \[\operatorname{logit}(\hat\pi_i)=-6{,}457\;-\;3{,}325\,\text{MENA}_i\;+\;0{,}441\,\log\text{pop}_i\;+\;0{,}870\,x_{c,i}\;-\;0{,}343\,x_{c,i}^2,\qquad x_c=\log\text{PIB}-8{,}154\]
+  </div>
+  <table class="tab" style="font-size:0.56em">
+    <tr><th>Termo</th><th>\(\hat\beta\)</th><th>EP</th><th>\(z\)</th><th>p (Wald)</th><th>p (TRV)</th><th>RC</th><th>IC 95% (perfil)</th></tr>
+    <tr><td>Intercepto</td><td>−6,457</td><td>2,373</td><td>−2,72</td><td>0,007</td><td>—</td><td>0,002</td><td>[0,000; 0,132]</td></tr>
+    <tr><td>MENA</td><td>−3,325</td><td>1,083</td><td>−3,07</td><td>0,002</td><td>&lt; 0,001</td><td>0,036</td><td>[0,002; 0,203]</td></tr>
+    <tr><td>log população</td><td>0,441</td><td>0,150</td><td>2,95</td><td>0,003</td><td>0,002</td><td>1,555</td><td>[1,177; 2,131]</td></tr>
+    <tr><td>log PIB (centralizado)</td><td>0,870</td><td>0,234</td><td>3,71</td><td>&lt; 0,001</td><td>&lt; 0,001</td><td>2,386</td><td>[1,557; 3,940]</td></tr>
+    <tr><td>log PIB (centralizado)²</td><td>−0,343</td><td>0,141</td><td>−2,43</td><td>0,015</td><td>0,011</td><td>0,710</td><td>[0,530; 0,926]</td></tr>
+  </table>
+  <div class="quatro" style="margin-top:0.4em">
+    <div class="card kpi"><div class="v">38,7</div><div class="l">TRV global (4 gl), p &lt; 10⁻⁷</div></div>
+    <div class="card kpi"><div class="v">108,4</div><div class="l">AIC (116,8 no fim do script)</div></div>
+    <div class="card kpi"><div class="v">121,5</div><div class="l">BIC (140,4 no fim do script)</div></div>
+    <div class="card kpi"><div class="v">≤ 1,5</div><div class="l">GVIF: sem colinearidade</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Interpretação</div>
+  <h2>O que os coeficientes dizem</h2>
+  <div class="duas l40">
+    <div>
+      <div class="card alerta"><h3>MENA</h3><p>Com renda e tamanho fixos, a chance de adotar metas é <b>96% menor</b> (RC = 0,036). O IC é largo porque a região tem um único adotante.</p></div>
+      <div class="card azul" style="margin-top:0.4em"><h3>População</h3><p>Dobrar a população multiplica a chance por \(2^{0,441}=\) <b>1,36</b>. Economias maiores têm escala para um banco central técnico.</p></div>
+    </div>
+    <div>
+      <div class="card destaque"><h3>Renda: um U invertido</h3>
+      <p>\[\frac{\partial\eta}{\partial\log\text{PIB}}=0{,}870-2(0{,}343)\,x_c\ =\ 0\ \Rightarrow\ \log\text{PIB}^*=9{,}42\approx\textbf{US\$ 12,4 mil}\]</p>
+      <table class="tab" style="font-size:0.85em">
+        <tr><th>PIB per capita (US$)</th><th>1.100</th><th>3.000</th><th>8.100</th><th>22.000</th><th>60.000</th></tr>
+        <tr><td>RC para PIB +10%</td><td>1,17</td><td>1,10</td><td>1,03</td><td>0,96</td><td>0,90</td></tr>
+      </table>
+      <p>Países muito ricos, com bancos centrais já críveis (EUA, Suíça) ou com outra âncora, como câmbio fixo no Golfo e na Dinamarca, tiveram menos incentivo para adotar uma meta formal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Efeitos</div>
+  <h2>Probabilidades previstas</h2>
+  <img src="figuras/fig08_efeitos.png" style="max-height:430px">
+  <p class="nota center">Faixas: IC 95% calculados na escala do preditor linear, \(\hat\eta\pm1{,}96\,\widehat{\text{EP}}(\hat\eta)\), e transformados por \(\operatorname{logit}^{-1}\). A linha pontilhada marca o vértice da parábola.</p>
+</section>
+
+<section>
+  <div class="kicker">Efeitos</div>
+  <h2>Razões de chances</h2>
+  <img src="figuras/fig07_razoes_chances.png" style="max-height:330px">
+  <div class="tres" style="margin-top:0.4em">
+    <div class="card"><p><b>Brasil</b> (adota): \(\hat\pi=0{,}91\)</p></div>
+    <div class="card"><p><b>Chile</b> (adota): \(\hat\pi=0{,}77\)</p></div>
+    <div class="card"><p><b>Arábia Saudita</b> (não): \(\hat\pi=0{,}10\)</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Qualidade do ajuste</div>
+  <h2>Ajuste e discriminação</h2>
+  <div class="duas l40">
+    <div>
+      <table class="tab" style="font-size:0.55em">
+        <tr><th>Medida</th><th>Valor</th></tr>
+        <tr><td>Deviance (gl)</td><td>98,40 (96)</td></tr>
+        <tr><td>\(X^2\) Pearson / gl</td><td>1,062</td></tr>
+        <tr class="sel"><td>Hosmer–Lemeshow</td><td>\(\hat C=10{,}36\); 8 gl; p = 0,241</td></tr>
+        <tr><td>\(R^2\) McFadden / Nagelkerke</td><td>0,282 / 0,429</td></tr>
+        <tr class="sel"><td>AUC (IC 95%)</td><td>0,840 (0,760–0,920)</td></tr>
+        <tr><td>AUC leave-one-out</td><td>0,799</td></tr>
+        <tr><td>Brier (nulo 0,243) / LOO</td><td>0,158 / 0,176</td></tr>
+        <tr><td>Acurácia corte 0,5 / LOO</td><td>0,792 / 0,762</td></tr>
+        <tr><td>Sensibilidade / especificidade</td><td>0,714 / 0,847</td></tr>
+      </table>
+      <div class="formula xs">\[\hat C=\sum_{k=1}^{10}\frac{(O_k-E_k)^2}{E_k(1-E_k/m_k)}\ \overset{a}{\sim}\ \chi^2_{8}\]</div>
+    </div>
+    <div>
+      <img src="figuras/fig09_roc_calibracao.png" style="max-height:300px">
+      <div class="comentario">HL não rejeita a adequação. A calibração segue a diagonal. A AUC cai pouco fora da amostra (0,84 → 0,80): <b>sem sinal de sobreajuste</b>.</div>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- ======================================================= 6. DIAGNÓSTICO -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">06</div><h2>Diagnóstico</h2><p>Resíduos · envelope · alavancagem · influência · sensibilidade</p></div>
+</section>
+
+<section>
+  <div class="kicker">Resíduos</div>
+  <h2>Que resíduos usar com resposta binária</h2>
+  <div class="duas">
+    <div>
+      <div class="formula small">\[r_{P,i}=\frac{y_i-\hat\pi_i}{\sqrt{\hat\pi_i(1-\hat\pi_i)}}\qquad r_{D,i}=\operatorname{sinal}(y_i-\hat\pi_i)\sqrt{d_i}\]</div>
+      <div class="formula small">\[r^*_{D,i}=\frac{r_{D,i}}{\sqrt{1-h_{ii}}},\qquad \boldsymbol H=\hat{\boldsymbol W}^{1/2}\boldsymbol X(\boldsymbol X^\top\hat{\boldsymbol W}\boldsymbol X)^{-1}\boldsymbol X^\top\hat{\boldsymbol W}^{1/2}\]</div>
+    </div>
+    <div>
+      <div class="card destaque"><h3>Resíduo quantílico aleatorizado</h3>
+      <p>Dunn e Smyth (1996):</p>
+      <p>\[u_i\sim U\big(F(y_i-1;\hat\pi_i),\,F(y_i;\hat\pi_i)\big),\qquad r_{Q,i}=\Phi^{-1}(u_i)\]</p>
+      <p>Se o modelo está correto, \(r_{Q,i}\sim N(0,1)\) <b>exatamente</b>, mesmo com \(y\in\{0,1\}\).</p></div>
+      <div class="card" style="margin-top:0.4em"><h3>Envelope simulado</h3><p>Atkinson (1985): gera 500 amostras \(y^*\sim\text{Bernoulli}(\hat\pi)\), reajusta o modelo e compara \(|r^*_D|\) ordenados com as bandas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Resíduos</div>
+  <h2>Envelope e normalidade dos resíduos quantílicos</h2>
+  <img src="figuras/fig10_envelope_qq.png" style="max-height:420px">
+  <div class="comentario center"><b>0 de 101</b> pontos fora do envelope · Shapiro–Wilk nos resíduos quantílicos: W = 0,978, <b>p = 0,088</b></div>
+</section>
+
+<section>
+  <div class="kicker">Resíduos</div>
+  <h2>Resíduos contra o ajuste</h2>
+  <div class="duas l60">
+    <img src="figuras/fig11_residuos.png" style="max-height:540px">
+    <div class="small">
+      <ul>
+        <li>As duas faixas são <b>inerentes</b> à resposta binária.</li>
+        <li>Resíduo quantílico × \(\hat\eta\): a <em>lowess</em> fica em torno de 0.</li>
+        <li>Resíduos agrupados: 10 de 10 dentro de ±2 EP.</li>
+        <li>\(|r^*_D|&gt;2\): <b>Israel</b> (2,39), <b>Uganda</b> (2,30) e <b>EUA</b> (−2,20). São 3% da amostra, perto dos ~5% esperados.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Resíduos</div>
+  <h2>Resíduos contra as covariáveis</h2>
+  <img src="figuras/fig12_residuos_covariaveis.png" style="max-height:440px">
+  <p class="nota center">Não há padrão nem nas variáveis do modelo nem nas excluídas: a forma funcional está adequada e as variáveis omitidas não deixam estrutura para trás.</p>
+</section>
+
+<section>
+  <div class="kicker">Influência</div>
+  <h2>Alavancagem e distância de Cook</h2>
+  <div class="duas l60">
+    <img src="figuras/fig13_influencia.png" style="max-height:540px">
+    <div class="small">
+      <div class="formula xs">\[D_i=\frac{r_{P,i}^2\,h_{ii}}{p\,(1-h_{ii})^2}\]</div>
+      <table class="tab" style="font-size:0.7em">
+        <tr><th>País</th><th>Adota</th><th>\(\hat\pi\)</th><th>\(h_{ii}\)</th><th>Cook</th></tr>
+        <tr><td>Israel</td><td>sim</td><td>0,07</td><td>0,08</td><td>0,24</td></tr>
+        <tr><td>EUA</td><td>não</td><td>0,90</td><td>0,07</td><td>0,13</td></tr>
+        <tr><td>Uganda</td><td>sim</td><td>0,08</td><td>0,05</td><td>0,12</td></tr>
+        <tr><td>China</td><td>não</td><td>0,84</td><td>0,08</td><td>0,10</td></tr>
+        <tr><td>Suíça</td><td>não</td><td>0,51</td><td>0,20</td><td>0,07</td></tr>
+      </table>
+      <p class="xs">Todos muito abaixo de 1 (e da mediana da \(F_{5,96}\approx0{,}88\)): <b>nenhum ponto domina o ajuste</b>. Alavancagem alta (\(h&gt;2p/n=0{,}099\)) aparece em países com renda ou tamanho extremos, e eles têm resíduo pequeno.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Influência</div>
+  <h2>DFBETAS</h2>
+  <img src="figuras/fig14_dfbetas.png" style="max-height:300px">
+  <div class="comentario">O maior DFBETAS é o de <b>Israel no coeficiente do MENA (0,65)</b>, o que era de esperar: é o único adotante da região. Também se destacam China na população (0,53), Suíça no PIB² (0,47) e Uganda no PIB (0,44). O próximo slide testa se esses pontos mudam as conclusões.</div>
+</section>
+
+<section>
+  <div class="kicker">Sensibilidade</div>
+  <h2>As conclusões resistem?</h2>
+  <table class="tab" style="font-size:0.56em">
+    <tr><th>Ajuste</th><th>n</th><th>MENA</th><th>log pop.</th><th>log PIB (c)</th><th>log PIB (c)²</th></tr>
+    <tr class="sel"><td>Modelo final</td><td>101</td><td>−3,33</td><td>0,441</td><td>0,870</td><td>−0,343</td></tr>
+    <tr><td>Sem os pioneiros (AUS, CAN, NZL, SWE, GBR)</td><td>96</td><td>−3,16</td><td>0,411</td><td>0,754</td><td>−0,387</td></tr>
+    <tr><td>Firth (verossimilhança penalizada)</td><td>101</td><td>−2,88</td><td>0,412</td><td>0,815</td><td>−0,322</td></tr>
+    <tr><td>Probit (coeficientes × 1,6)</td><td>101</td><td>−3,04</td><td>0,408</td><td>0,822</td><td>−0,318</td></tr>
+    <tr><td>3 grupos de região</td><td>101</td><td>—</td><td>0,442</td><td>0,797</td><td>−0,368</td></tr>
+    <tr><td>Sem Israel</td><td>100</td><td style="color:var(--vermelho)">−19,0 †</td><td>0,456</td><td>0,841</td><td>−0,369</td></tr>
+    <tr><td>Sem os 3 de maior Cook</td><td>98</td><td style="color:var(--vermelho)">−19,2 †</td><td>0,565</td><td>1,120</td><td>−0,444</td></tr>
+  </table>
+  <div class="duas" style="margin-top:0.3em">
+    <div class="comentario"><b>População e U invertido na renda</b> se mantêm em todos os cenários.</div>
+    <div class="card alerta"><p>† Sem Israel, o MENA tem 0 adotantes: <b>separação completa</b>, e \(\hat\beta\to-\infty\). O efeito do MENA é real na amostra, mas sua magnitude depende de um país.</p></div>
+  </div>
+</section>
+</section>
+
+<!-- ======================================================= CONCLUSÃO -->
+<section>
+<section data-background-color="#18186C">
+  <div class="secao-wrap"><div class="num">✓</div><h2>Conclusões</h2></div>
+</section>
+
+<section>
+  <div class="kicker">Conclusões</div>
+  <h2>O que aprendemos</h2>
+  <div class="duas">
+    <div>
+      <div class="card destaque"><h3>Resultados</h3>
+        <ul>
+          <li><b>Tamanho:</b> países maiores adotam mais.</li>
+          <li><b>Renda em U invertido:</b> a probabilidade cresce até ~US$ 12 mil per capita e depois cai.</li>
+          <li><b>MENA:</b> adotou muito menos, mesmo com renda e tamanho fixos.</li>
+          <li>Dívida, governança, inflação, abertura e crédito <b>não acrescentam</b> informação depois desses controles.</li>
+        </ul></div>
+    </div>
+    <div>
+      <div class="card azul"><h3>Modelagem</h3>
+        <ul>
+          <li>Percurso: nulo → dívida → + região → + pop. → + PIB → − dívida → + PIB² → 2 grupos.</li>
+          <li>De 9 para 5 parâmetros; AIC de 116,8 para <b>108,4</b>; BIC de 140,4 para <b>121,5</b>.</li>
+          <li>Diagnóstico limpo: envelope, resíduos quantílicos, HL e LOO.</li>
+        </ul></div>
+      <div class="card alerta" style="margin-top:0.4em"><h3>Limitações</h3>
+        <ul>
+          <li>Corte transversal: mostra associação, não causalidade nem o momento da adoção.</li>
+          <li>42 eventos: poder limitado.</li>
+          <li>O efeito do MENA depende de Israel.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Referências e material</div>
+  <h2>Referências</h2>
+  <ul class="xs">
+    <li>Atkinson, A. C. (1985). <em>Plots, Transformations and Regression</em>. Clarendon Press.</li>
+    <li>Dunn, P. K.; Smyth, G. K. (1996). Randomized quantile residuals. <em>JCGS</em>, 5(3), 236–244.</li>
+    <li>Firth, D. (1993). Bias reduction of maximum likelihood estimates. <em>Biometrika</em>, 80(1), 27–38.</li>
+    <li>Hosmer, D. W.; Lemeshow, S.; Sturdivant, R. X. (2013). <em>Applied Logistic Regression</em>. 3ª ed. Wiley.</li>
+    <li>McCullagh, P.; Nelder, J. A. (1989). <em>Generalized Linear Models</em>. 2ª ed. Chapman &amp; Hall.</li>
+    <li>Nelder, J. A.; Wedderburn, R. W. M. (1972). Generalized linear models. <em>JRSS A</em>, 135(3), 370–384.</li>
+    <li>Paula, G. A. (2013). <em>Modelos de Regressão com Apoio Computacional</em>. IME-USP.</li>
+    <li>Zhang, Z. (2025). Inflation targets, bands, and track records: a dataset of inflation targeting countries. <em>Data in Brief</em>, 61, 111753.</li>
+  </ul>
+  <div class="tres" style="margin-top:0.6em">
+    <div class="card"><p><a href="relatorio.pdf">📄 Relatório completo (PDF)</a></p></div>
+    <div class="card"><p><a href="https://github.com/Igor-Millis/metas-inflacao-mlg">💻 Repositório (código e dados)</a></p></div>
+    <div class="card"><p><code>source("analise_mlg.R", encoding = "UTF-8")</code></p></div>
+  </div>
+</section>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    width: 1280,
+    height: 720,
+    margin: 0.05,
+    slideNumber: 'c/t',
+    controls: true,
+    progress: true,
+    center: false,
+    transition: 'slide',
+    backgroundTransition: 'fade',
+    katex: { version: '0.16.9', delimiters: [
+      { left: '\\[', right: '\\]', display: true },
+      { left: '\\(', right: '\\)', display: false }
+    ], ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre'] },
+    plugins: [ RevealMath.KaTeX, RevealHighlight ]
+  });
+</script>
+</body>
+</html>

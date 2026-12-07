@@ -1,0 +1,157 @@
+iso3,pais,regiao,renda_atual,metas,ano_adocao,ultimo_ano_metas,fonte_classificacao,adotou_ate_1997,caso_fronteira,log_pib_pc,log_inflacao,abertura,credito_privado,divida_publica,governanca,log_populacao,pib_pc,inflacao_media,inflacao_fonte,populacao,pequeno_pop_1mi
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Low income,0,,,,0,,,,,,,-2.397,16.5404,,,,15254834.0,0
+ALB,Albania,Europe & Central Asia,Upper middle income,1,2008.0,2024.0,Zhang (2025),0,,7.262,0.498,55.8992,3.5583,79.6875,-1.0264,14.9841,1425.0774,64.5457,IPC,3217411.5,0
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,0,,,,0,,8.1212,0.2009,50.6168,17.1563,81.9512,-0.7941,17.1308,3365.0279,22.2486,IPC,27529896.125,0
+ASM,American Samoa,East Asia & Pacific,High income,0,,,,0,,,,,,,,10.8322,,,,50625.125,1
+AGO,Angola,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.6807,2.7025,,4.3775,162.7233,-1.0159,16.387,2166.1223,1391.7639,IPC,13085208.0,0
+ARG,Argentina,Latin America & Caribbean,Upper middle income,0,,,,0,Adotou metas em 2016 e abandonou em 2018; FMI nao classifica,9.182,1.334,17.8058,17.7905,38.33,0.1677,17.3528,9720.2008,279.6035,deflator,34372191.75,0
+ARM,Armenia,Europe & Central Asia,Upper middle income,1,2006.0,2024.0,Zhang (2025),0,,6.9717,2.2982,93.4466,13.1356,36.258,-0.5064,15.0462,1066.0229,895.5882,IPC,3423564.125,0
+ABW,Aruba,Latin America & Caribbean,High income,0,,,,0,,10.1622,0.0445,171.8294,43.3821,,,11.222,25906.3492,4.5474,IPC,74757.625,1
+AUS,Australia,East Asia & Pacific,High income,1,1993.0,2024.0,Zhang (2025),1,,10.5535,0.028,35.3442,66.0504,27.4,1.6046,16.6913,38309.5323,2.8392,IPC,17740095.125,0
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,0,,,,0,,7.4776,1.8497,93.5511,4.7583,13.776,-1.5139,15.8338,1768.0382,535.8024,IPC,7525750.0,0
+BHS,"Bahamas, The",Latin America & Caribbean,High income,0,,,,0,,10.2599,0.0315,101.9399,43.911,24.6129,1.1078,12.5901,28562.6581,3.2043,IPC,293635.5,1
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,0,,,,0,,10.0164,0.0119,149.1647,34.9858,9.86,0.3873,13.2018,22390.2684,1.1951,IPC,541335.5,1
+BGD,Bangladesh,South Asia,Lower middle income,0,,,,0,,6.2491,0.0517,23.0486,17.2357,47.6237,-0.7683,18.5973,517.5358,5.3034,IPC,119313646.875,0
+BRB,Barbados,Latin America & Caribbean,High income,0,,,,0,,9.8527,0.0351,,39.5705,58.1612,0.718,12.4721,19010.0095,3.574,IPC,260948.0,1
+BLR,Belarus,Europe & Central Asia,Upper middle income,0,,,,0,,7.7617,2.2486,113.2519,9.5769,17.92,-0.9317,16.1371,2348.7827,847.4483,IPC,10192088.25,0
+BLZ,Belize,Latin America & Caribbean,Upper middle income,0,,,,0,,8.4806,0.025,79.739,27.0786,44.555,-0.3204,12.1979,4820.3552,2.5329,IPC,198375.0,1
+BMU,Bermuda,North America,High income,0,,,,0,,11.3924,0.0723,,,,0.718,10.9842,88643.4316,7.5001,deflator,58934.5,1
+BTN,Bhutan,South Asia,Lower middle income,0,,,,0,,6.8608,0.0967,79.1913,7.3963,45.9957,0.1988,13.2471,954.16,10.1567,IPC,566435.625,1
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,0,,,,0,,7.4979,0.1115,48.8314,42.9535,84.7688,-0.1953,15.8504,1804.1674,11.7944,IPC,7651449.5,0
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,0,,,,0,,8.3735,0.1106,95.3376,11.9773,19.3888,0.1721,14.1796,4330.9605,11.6898,IPC,1439258.0,0
+BRA,Brazil,Latin America & Caribbean,Upper middle income,1,1999.0,2024.0,Zhang (2025),0,,8.7568,2.445,17.3089,61.8598,57.7975,-0.1498,18.8779,6353.5063,1053.0553,IPC,157975177.75,0
+VGB,British Virgin Islands,Latin America & Caribbean,High income,0,,,,0,,,,,,,,9.7538,,,,17220.25,1
+BDI,Burundi,Sub-Saharan Africa,Low income,0,,,,0,,5.823,0.1389,,11.8643,97.3412,-1.8778,15.5808,337.9771,14.8958,IPC,5843359.625,0
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,0,,,,0,,6.9953,0.067,77.7125,15.754,63.6062,,12.9123,1091.4898,6.9291,IPC,405263.125,1
+KHM,Cambodia,East Asia & Pacific,Lower middle income,0,,,,0,,6.5195,0.0466,67.811,4.0182,30.865,-1.2541,16.0323,678.2321,4.7707,IPC,9177622.125,0
+CAN,Canada,North America,High income,1,1991.0,2024.0,Zhang (2025),1,,10.3707,0.0238,61.0321,76.123,91.8288,1.8223,17.1768,31911.1484,2.4085,IPC,28825465.75,0
+CYM,Cayman Islands,Latin America & Caribbean,High income,0,,,,0,,,,,,,1.7563,10.3323,,,,30708.875,1
+CHI,Channel Islands,Europe & Central Asia,High income,0,,,,0,,,,,,,,11.8839,,,,144907.75,1
+CHL,Chile,Latin America & Caribbean,High income,1,1999.0,2024.0,Zhang (2025),0,,8.7998,0.1279,55.3359,45.8746,46.4562,0.9686,16.4687,6633.07,13.6429,IPC,14199579.625,0
+CHN,China,East Asia & Pacific,Upper middle income,0,,,,0,,7.2018,0.095,31.7118,87.4092,11.9212,-0.3887,20.8923,1341.875,9.9651,IPC,1184211250.0,0
+COL,Colombia,Latin America & Caribbean,Upper middle income,1,2000.0,2024.0,Zhang (2025),0,,8.2891,0.2151,35.1441,29.9157,30.11,-0.2231,17.3646,3980.1312,23.9998,IPC,34782056.375,0
+COM,Comoros,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.0818,0.0339,35.7572,6.9337,85.3925,-1.8778,13.0759,1190.1314,3.4525,deflator,477319.875,1
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,0,,,,0,,6.3499,3.7541,47.1979,0.9843,132.6588,-1.8914,17.5439,572.4491,4169.7258,IPC,41610216.5,0
+CRI,Costa Rica,Latin America & Caribbean,High income,1,2017.0,2024.0,Zhang (2025),0,,8.7983,0.1685,78.9519,13.3415,43.6312,-0.0132,15.0423,6622.9004,18.3499,IPC,3410324.5,0
+CUB,Cuba,Latin America & Caribbean,Upper middle income,0,,,,0,,8.2429,0.0646,38.5796,,,-0.9835,16.1991,3800.67,6.6701,deflator,10843449.75,0
+CUW,Curacao,Latin America & Caribbean,High income,0,,,,0,,,,,,,,11.8854,,,,145130.625,1
+CZE,Czechia,Europe & Central Asia,High income,1,1998.0,2024.0,Zhang (2025),0,,9.3221,0.1078,76.5548,63.2844,15.016,0.5702,16.1497,11182.3963,11.3807,IPC,10321390.375,0
+DNK,Denmark,Europe & Central Asia,High income,0,,,,0,,10.6433,0.0208,68.1662,35.9129,64.4914,1.8379,15.4652,41911.1134,2.0968,IPC,5205356.625,0
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,1,,,"Zhang (2025), economia pequena fora da base",0,,8.0546,0.1629,76.0861,19.8899,39.145,-0.7424,15.8523,3148.1634,17.6929,IPC,7666230.75,0
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,0,,,,0,,7.6207,0.1155,52.8207,28.8108,105.2888,-0.0722,17.967,2039.9181,12.2427,IPC,63527494.375,0
+ERI,Eritrea,Sub-Saharan Africa,Low income,0,,,,0,,6.6675,0.0617,101.1123,27.4886,44.41,-1.3587,14.4978,786.3955,6.3662,deflator,1978355.375,0
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.628,0.0967,,16.5533,13.192,-0.3204,13.7686,2054.835,10.1521,IPC,954184.0,1
+ETH,Ethiopia,Sub-Saharan Africa,Low income,0,,,,0,,5.4719,0.0798,,5.8268,114.5862,-1.4934,17.8158,237.9096,8.3091,IPC,54613826.0,0
+FRO,Faroe Islands,Europe & Central Asia,High income,0,,,,0,,,,83.2432,,,,10.7281,,,,45621.0,1
+FJI,Fiji,East Asia & Pacific,Upper middle income,0,,,,0,,8.19,0.0418,117.1623,38.037,48.4,0.1988,13.5827,3604.8145,4.2724,IPC,792266.5,1
+PYF,French Polynesia,East Asia & Pacific,High income,0,,,,0,,10.08,0.0313,27.2564,,,,12.2864,23860.7954,3.1804,deflator,216720.5,1
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,0,,,,0,,6.4483,0.0598,67.0158,5.4538,111.6788,-0.6223,14.0,631.6447,6.1665,IPC,1202555.0,0
+GEO,Georgia,Europe & Central Asia,Upper middle income,1,2009.0,2024.0,Zhang (2025),0,,7.4248,0.529,87.9316,4.4204,48.5933,-1.3587,15.3673,1677.0743,69.7208,IPC,4719738.75,0
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,1,2008.0,2024.0,Zhang (2025),0,,6.818,0.2711,58.1163,5.3612,57.1786,-0.2908,16.6369,914.1462,31.1356,IPC,16799733.0,0
+GIB,Gibraltar,Europe & Central Asia,High income,0,,,,0,,,,,,,,10.2116,,,,27216.375,1
+GRL,Greenland,Europe & Central Asia,High income,0,,,,0,,10.1725,0.0185,,,,,10.9259,26173.5281,1.8633,deflator,55600.0,1
+GUM,Guam,East Asia & Pacific,High income,0,,,,0,,,,,,,,11.8957,,,,146629.5,1
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,1,,,"Zhang (2025), economia pequena fora da base",0,,7.965,0.1568,42.942,15.7839,38.705,-0.8406,16.1105,2878.5575,16.9763,IPC,9924672.25,0
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,0,,,,0,,6.3253,0.0957,35.2518,2.9087,94.8363,-1.1559,15.7926,558.5452,10.0439,deflator,7221730.5,0
+GUY,Guyana,Latin America & Caribbean,High income,0,,,,0,,8.0217,0.0734,217.4492,26.6349,544.3762,-0.0888,13.5341,3046.3067,7.6203,IPC,754701.5,1
+HTI,Haiti,Latin America & Caribbean,Lower middle income,0,,,,0,,7.2566,0.217,39.2014,11.6813,101.5938,-1.4304,15.8104,1417.4019,24.2304,IPC,7351101.875,0
+HND,Honduras,Latin America & Caribbean,Lower middle income,0,,,,0,,6.7315,0.1948,104.9987,23.0485,99.4288,-1.1422,15.5224,838.3666,21.5044,IPC,5511655.875,0
+HUN,Hungary,Europe & Central Asia,High income,1,2008.0,2024.0,Zhang (2025),0,,8.9553,0.2214,68.4434,29.0893,97.1,0.7824,16.1519,7748.7772,24.7822,IPC,10343537.0,0
+ISL,Iceland,Europe & Central Asia,High income,1,2001.0,2024.0,Zhang (2025),0,,10.5073,0.0459,63.3328,45.8893,49.7463,1.4402,12.4832,36582.3516,4.6987,IPC,263867.25,1
+IND,India,South Asia,Lower middle income,1,2014.0,2024.0,Zhang (2025),0,,6.3788,0.0925,19.7591,23.798,69.3725,-0.384,20.6526,589.2199,9.6963,IPC,931781538.625,0
+IDN,Indonesia,East Asia & Pacific,Upper middle income,1,2005.0,2024.0,Zhang (2025),0,,7.4762,0.0799,53.7221,52.8028,35.745,-0.5094,19.0884,1765.6042,8.3232,IPC,194981072.0,0
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,0,,,,0,,8.1657,0.2223,39.0422,19.7023,32.2062,-0.506,17.9329,3518.1058,24.8945,IPC,61400331.5,0
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,0,,,,0,,7.6578,1.0573,15.9649,,,-2.055,16.7955,2117.046,187.8596,IPC,19686760.0,0
+IMN,Isle of Man,Europe & Central Asia,High income,0,,,,0,,10.3162,0.0398,,,,,11.1695,30218.1152,4.0642,deflator,70935.75,1
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",High income,1,2002.0,2024.0,Zhang (2025),0,,10.1161,0.1199,58.337,54.2664,113.965,1.4369,15.4847,24737.0864,12.7393,IPC,5308125.0,0
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,1,2017.0,2024.0,Zhang (2025),0,,8.5641,0.2846,,22.9699,82.85,-0.1596,14.7168,5240.1615,32.9293,IPC,2462880.625,0
+JPN,Japan,East Asia & Pacific,High income,1,2012.0,2024.0,Zhang (2025),0,,10.3162,0.0146,17.1626,168.1699,84.3375,1.1636,18.643,30217.2445,1.4732,IPC,124895000.0,0
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,0,,,,0,,8.1667,0.0572,130.4443,64.0941,146.0962,0.1282,15.2995,3521.5528,5.8836,IPC,4410634.125,0
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,1,2015.0,2024.0,Zhang (2025),0,,8.3511,1.8366,90.7181,18.4748,23.0,-1.3828,16.6434,4234.7013,527.5296,IPC,16909168.875,0
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,1,2020.0,2024.0,Zhang (2025),0,,7.1361,0.1842,61.5986,21.308,62.6075,-0.6953,17.0539,1256.5393,20.2215,IPC,25492959.125,0
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,0,,,,0,,,,,,,-2.223,16.9147,,,,22179361.625,0
+KOR,"Korea, Rep.",East Asia & Pacific,High income,1,2001.0,2024.0,Zhang (2025),0,,9.4397,0.0595,49.5945,46.2369,7.9175,0.5272,17.6091,12577.95,6.1288,IPC,44415046.125,0
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,0,,,,0,,10.2051,0.0346,100.4736,27.906,108.8757,-0.2325,14.3168,27041.767,3.5233,IPC,1650891.625,0
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,0,,,,0,,6.7019,0.2444,78.258,8.2038,51.5667,-0.3204,15.3275,813.9612,27.6914,IPC,4535928.625,0
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,0,,,,0,,6.5667,0.1529,53.1334,6.3527,149.4575,-0.8395,15.3718,711.0208,16.516,IPC,4741012.125,0
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,0,,,,0,,8.499,0.2402,80.3933,54.9699,77.0412,-0.1743,15.1644,4909.8911,27.1465,deflator,3853228.125,0
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,0,,,,0,,6.4211,0.1165,,17.829,77.74,0.1988,14.4618,614.6588,12.3533,IPC,1908354.25,0
+LBR,Liberia,Sub-Saharan Africa,Low income,0,,,,0,,6.0399,0.0231,,1.6172,,-2.0935,14.5909,419.85,2.3377,deflator,2171517.5,0
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,0,,,,0,,9.3408,0.0731,57.1458,28.748,66.4388,-1.3622,15.3774,11393.432,7.5887,IPC,4767993.5,0
+MAC,"Macao SAR, China",East Asia & Pacific,High income,0,,,,0,,10.4063,0.0666,140.9092,73.6894,,0.1988,12.861,33068.3801,6.8853,IPC,385000.0,1
+MDG,Madagascar,Sub-Saharan Africa,Low income,0,,,,0,,6.1639,0.1794,36.9814,11.5081,123.0529,-1.0264,16.4149,475.2612,19.6453,IPC,13455239.5,0
+MWI,Malawi,Sub-Saharan Africa,Low income,0,,,,0,,5.9129,0.2582,,5.8166,110.4138,-0.9318,16.131,369.7625,29.4597,IPC,10129807.0,0
+MYS,Malaysia,East Asia & Pacific,Upper middle income,0,,,,0,,8.5722,0.0351,169.2752,110.4342,46.63,0.6814,16.7905,5282.862,3.5758,IPC,19588652.625,0
+MDV,Maldives,South Asia,Upper middle income,0,,,,0,,8.5502,0.0931,,12.3217,55.2862,0.718,12.4179,5167.7629,9.7545,IPC,247189.5,1
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.2529,0.0626,61.4567,21.0273,156.7138,-0.3204,14.6014,1412.1493,6.465,IPC,2194380.5,0
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,1,,,"Zhang (2025), economia pequena fora da base",0,,8.3903,0.0751,124.2555,40.9411,49.3975,0.3264,13.914,4404.205,7.7984,IPC,1103554.875,0
+MEX,Mexico,Latin America & Caribbean,Upper middle income,1,2001.0,2024.0,Zhang (2025),0,,9.0279,0.1943,37.8884,22.0051,42.5288,-0.205,18.2979,8332.694,21.4428,IPC,88443115.875,0
+MDA,Moldova,Europe & Central Asia,Upper middle income,1,2011.0,2024.0,Zhang (2025),0,,7.6746,1.8437,128.2714,5.9609,85.34,-0.8864,14.9024,2153.0523,532.0,IPC,2965007.5,0
+MNG,Mongolia,East Asia & Pacific,Upper middle income,1,,,"Zhang (2025), economia pequena fora da base",0,,7.3383,0.6304,93.6862,9.4022,42.1683,-0.6223,14.6018,1538.1065,87.844,IPC,2195321.125,0
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,0,,,,0,,7.477,0.05,50.2015,22.804,85.5775,-0.0432,17.066,1766.9377,5.1228,IPC,25802914.25,0
+MOZ,Mozambique,Sub-Saharan Africa,Low income,0,,,,0,,5.4068,0.3386,54.4146,9.3416,,-0.469,16.5114,222.9099,40.3051,deflator,14818497.5,0
+MMR,Myanmar,East Asia & Pacific,Lower middle income,0,,,,0,,5.28,0.2221,,7.3997,199.988,-1.4934,17.5478,196.3687,24.8637,IPC,41773539.375,0
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.9953,0.0981,93.5166,33.7216,19.19,0.584,14.2415,2967.0683,10.3044,deflator,1531105.875,0
+NPL,Nepal,South Asia,Lower middle income,0,,,,0,,6.1371,0.0926,48.5206,17.4827,62.1512,-0.8395,16.8793,462.7257,9.7068,IPC,21409397.75,0
+NCL,New Caledonia,East Asia & Pacific,High income,0,,,,0,,,0.0152,45.4138,,,,12.1712,,1.532,deflator,193151.25,1
+NZL,New Zealand,East Asia & Pacific,High income,1,1990.0,2024.0,Zhang (2025),1,,10.198,0.0247,56.2654,84.4753,54.865,1.9551,15.0942,26848.7484,2.4971,IPC,3591937.5,0
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,0,,,,0,,7.1214,2.5793,59.254,20.5439,572.975,-1.2736,15.3186,1238.1491,1218.7849,deflator,4495593.5,0
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.301,0.3091,,6.5874,126.7162,-1.304,18.4855,1481.7175,36.2239,IPC,106700079.875,0
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,0,,,,0,,8.0308,0.3125,73.5033,34.5291,26.17,-1.0067,14.5186,3074.3495,36.6795,IPC,2019960.25,0
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,0,,,,0,,,,,,,,10.7739,,,,47759.5,1
+NOR,Norway,Europe & Central Asia,High income,1,2001.0,2024.0,Zhang (2025),0,,10.9279,0.0245,69.6166,56.9829,42.8888,1.8815,15.2795,55706.8012,2.4814,IPC,4322985.875,0
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",High income,0,,,,0,,9.7903,0.0441,65.1981,21.8153,28.3188,0.088,14.5165,17859.8929,4.5093,deflator,2015668.5,0
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,0,,,,0,,6.9134,0.103,36.6276,23.9571,69.65,-0.6371,18.6765,1005.6507,10.8484,IPC,129150272.375,0
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,0,,,,0,,7.7403,0.0711,96.5233,19.2531,54.91,-0.506,15.3008,2299.2622,7.3656,IPC,4416452.375,0
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,1,2012.0,2024.0,Zhang (2025),0,,8.3537,0.1672,102.9577,22.1853,28.505,-1.1248,15.3008,4245.9779,18.2034,IPC,4416198.125,0
+PER,Peru,Latin America & Caribbean,Upper middle income,1,2002.0,2024.0,Zhang (2025),0,,7.9834,2.4056,29.7308,13.7121,43.99,-0.3041,16.9787,2931.9263,1008.5335,IPC,23646799.875,0
+PHL,Philippines,East Asia & Pacific,Upper middle income,1,2000.0,2024.0,Zhang (2025),0,,7.4315,0.092,54.1924,28.0037,63.548,-0.0936,18.0393,1688.277,9.6364,IPC,68294781.25,0
+POL,Poland,Europe & Central Asia,High income,1,2000.0,2024.0,Zhang (2025),0,,8.5903,0.7076,46.4361,18.871,58.3938,0.5557,17.4648,5379.2614,102.9202,IPC,38449216.25,0
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,0,,,,0,,9.9428,0.0376,102.0497,,,1.2371,15.1074,20802.2722,3.8292,deflator,3639526.0,0
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,0,,,,0,,10.6599,0.0291,83.5234,41.1431,33.3225,0.1721,13.1079,42613.4866,2.9528,IPC,492816.625,1
+ROU,Romania,Europe & Central Asia,High income,1,2008.0,2024.0,Zhang (2025),0,,8.4061,0.9218,53.6476,14.144,13.0375,-1.0629,16.942,4474.1611,151.3699,IPC,22793502.125,0
+RUS,Russian Federation,Europe & Central Asia,High income,1,2014.0,2024.0,Zhang (2025),0,,8.6744,1.3568,55.3694,,72.0333,-0.9038,18.8146,5850.9948,288.3792,IPC,148277473.125,0
+RWA,Rwanda,Sub-Saharan Africa,Low income,0,,,,0,,5.7296,0.1031,37.4546,7.0995,74.79,-1.3587,15.7878,307.8422,10.8608,IPC,7187142.875,0
+WSM,Samoa,East Asia & Pacific,Upper middle income,0,,,,0,,7.8499,0.0554,,19.4766,84.0629,-0.3204,12.0595,2565.4076,5.6973,IPC,172732.875,1
+STP,Sao Tome and Principe,Sub-Saharan Africa,Lower middle income,0,,,,0,,6.8555,0.3061,,3.407,219.0167,-0.8395,11.7856,949.0938,35.8172,IPC,131345.625,1
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,0,,,,0,,10.1307,0.0181,68.2827,19.6579,69.8186,-0.4219,16.3407,25101.2267,1.8286,IPC,12493651.25,0
+SRB,Serbia,Europe & Central Asia,Upper middle income,1,2008.0,2024.0,Zhang (2025),0,,8.0824,0.514,24.1905,19.5977,,-0.8265,15.8499,3236.939,67.1898,IPC,7647957.75,0
+SYC,Seychelles,Sub-Saharan Africa,High income,0,,,,0,,9.1785,0.0143,63.3863,9.0582,88.8738,0.718,11.202,9686.7909,1.4396,IPC,73275.875,1
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,0,,,,0,,6.7333,0.4043,53.0438,3.0115,180.5812,-1.8914,15.2498,839.9435,49.8258,deflator,4196475.125,0
+SGP,Singapore,East Asia & Pacific,High income,0,,,,0,,10.2368,0.0243,326.675,85.0908,71.675,2.2412,15.037,27912.9425,2.4558,IPC,3392085.0,0
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean,High income,0,,,,0,,,,,,,,10.3433,,,,31048.875,1
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,0,,,,0,,7.6407,0.1026,134.0787,10.1218,52.7588,,12.8179,2081.1507,10.8064,IPC,368763.5,1
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,0,,,,0,,5.4854,0.4715,42.2633,,,-2.0935,15.775,241.1532,60.2352,deflator,7095485.0,0
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,1,2000.0,2024.0,Zhang (2025),0,,8.3822,0.103,38.0258,51.3157,40.5788,0.4268,17.5869,4368.5149,10.8523,IPC,43438797.5,0
+SSD,South Sudan,Sub-Saharan Africa,Low income,0,,,,0,,,,,,,,15.4399,,,,5075392.75,0
+LKA,Sri Lanka,South Asia,Upper middle income,1,2019.0,2024.0,Zhang (2025),0,,7.3675,0.1161,75.7336,18.527,91.4788,-0.6113,16.6603,1583.6869,12.3055,IPC,17198259.125,0
+MAF,St. Martin (French part),Latin America & Caribbean,High income,0,,,,0,,,,,,,,10.2795,,,,29129.5,1
+SDN,Sudan,Sub-Saharan Africa,Low income,0,,,,0,,6.7687,0.6752,15.5714,3.2118,273.5233,-1.2782,16.9863,870.2222,96.4383,IPC,23826568.0,0
+SUR,Suriname,Latin America & Caribbean,Upper middle income,0,,,,0,,8.7547,0.7211,,23.1186,45.4188,-0.4928,12.9608,6340.7316,105.6707,IPC,425415.625,1
+SWE,Sweden,Europe & Central Asia,High income,1,1993.0,2024.0,Zhang (2025),1,,10.4518,0.0401,60.9117,39.5374,72.9712,1.8129,15.9825,34605.1866,4.0889,IPC,8732197.75,0
+CHE,Switzerland,Europe & Central Asia,High income,0,,,,0,,11.1247,0.0278,78.5518,142.2731,46.5037,1.8857,15.7529,67826.5332,2.8221,IPC,6940545.5,0
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Low income,0,,,,0,,7.0218,0.1022,66.1243,9.6679,165.3075,-1.3622,16.4546,1120.7581,10.7592,IPC,14000289.5,0
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,0,,,,0,,6.5748,1.5423,126.4678,,,-1.3587,15.5711,716.7731,367.5444,deflator,5786833.75,0
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,0,,,,0,,6.2625,0.2333,37.4504,6.1518,119.4088,-1.0888,17.1786,524.507,26.2782,IPC,28878828.375,0
+THA,Thailand,East Asia & Pacific,Upper middle income,1,2000.0,2024.0,Zhang (2025),0,,8.0867,0.0504,82.5357,119.5282,21.2988,0.2352,17.8723,3250.854,5.1653,IPC,57789566.125,0
+TON,Tonga,East Asia & Pacific,Upper middle income,0,,,,0,,8.1261,0.045,75.7831,34.1764,43.94,,11.5142,3381.5854,4.5995,IPC,100132.5,1
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,0,,,,0,,8.8424,0.0643,,30.4582,56.125,0.088,14.064,6921.5284,6.6438,IPC,1282099.125,0
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,0,,,,0,,7.743,0.0522,88.3748,52.5076,58.1038,0.5508,16.0024,2305.4248,5.3616,IPC,8907770.75,0
+TUR,Turkiye,Europe & Central Asia,Upper middle income,1,2002.0,2024.0,Zhang (2025),0,,8.6167,0.5758,35.7901,16.8325,31.7738,-0.1484,17.9012,5523.2184,77.8578,IPC,59484654.875,0
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,0,,,,0,,7.8337,2.2827,130.3037,,50.65,-1.3587,15.2174,2524.226,880.2851,deflator,4062745.75,0
+TCA,Turks and Caicos Islands,Latin America & Caribbean,High income,0,,,,0,,,,,,,,9.5491,,,,14031.75,1
+UGA,Uganda,Sub-Saharan Africa,Low income,1,,,"Zhang (2025), economia pequena fora da base",0,,6.0267,0.0768,30.9138,4.2842,92.8733,-0.7683,16.7975,414.3613,7.9869,IPC,19727256.875,0
+UKR,Ukraine,Europe & Central Asia,Upper middle income,1,2016.0,2021.0,Zhang (2025),0,Suspendeu metas em 2022 (guerra); classificado como adotante 2016-2021,7.6321,2.5801,69.2313,2.3254,27.725,-1.2575,17.7635,2063.3976,1219.8229,IPC,51831672.625,0
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,0,,,,0,,11.0413,0.0194,,28.3152,7.685,0.5184,14.6495,62399.2876,1.9622,deflator,2302436.625,0
+GBR,United Kingdom,Europe & Central Asia,High income,1,1992.0,2024.0,Zhang (2025),1,,10.3733,0.04,49.3872,100.8791,38.0125,1.7038,17.8724,31994.6714,4.0806,IPC,57792522.25,0
+USA,United States,North America,High income,0,,,,0,"Fed tem meta de 2% desde 2012, mas o FMI nao o classifica como metas",10.6184,0.0323,21.1526,46.8717,67.375,1.7609,19.3812,40880.2051,3.2869,IPC,261311500.0,0
+URY,Uruguay,Latin America & Caribbean,High income,1,2008.0,2024.0,Zhang (2025),0,,9.1691,0.4639,39.3028,26.0639,38.055,0.5174,14.9675,9595.5751,59.0253,IPC,3164343.375,0
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,1,2020.0,2024.0,Zhang (2025),0,,7.2548,1.7145,57.1986,,,-1.4442,16.9144,1414.8749,455.3651,deflator,22174091.5,0
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,0,,,,0,,8.021,0.0333,96.2975,32.9452,21.4225,,11.9914,3044.2472,3.3903,IPC,161364.375,1
+VEN,"Venezuela, RB",Latin America & Caribbean,Lower middle income,0,,,,0,,8.2892,0.3948,7.2134,13.4839,52.505,-0.919,16.8829,3980.5466,48.4036,deflator,21485022.625,0
+VNM,Viet Nam,East Asia & Pacific,Upper middle income,0,,,,0,,6.7481,0.0435,78.4121,17.438,137.124,-0.5468,18.065,852.447,4.4423,IPC,70066339.375,0
+VIR,Virgin Islands (U.S.),Latin America & Caribbean,High income,0,,,,0,,,,,,,,11.5767,,,,106581.0,1
+PSE,West Bank and Gaza,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,0,,,,0,,7.6926,0.0685,89.3869,13.4825,,-1.3587,14.6597,2192.1702,7.087,IPC,2326104.875,0
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Low income,0,,,,0,,7.5306,0.2933,62.7917,4.4219,135.99,-1.147,16.5798,1864.1752,34.0785,IPC,15868473.625,0
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,0,,,,0,,6.7075,0.6357,64.4929,6.58,197.0862,-1.4934,15.9544,818.5582,88.8384,IPC,8490196.0,0
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,0,,,,0,,7.4043,-0.0258,66.0179,19.6757,58.7075,-0.2181,16.196,1642.9992,-2.5462,deflator,10810127.375,0

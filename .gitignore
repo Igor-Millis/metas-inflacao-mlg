@@ -1,0 +1,15 @@
+# RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# LaTeX auxiliares
+relatorio/*.aux
+relatorio/*.log
+relatorio/*.out
+relatorio/*.toc
+
+# Configuração local
+.claude/
+__pycache__/

@@ -1,0 +1,62 @@
+iso3,pais,regiao,motivo_exclusao
+BIH,Bosnia and Herzegovina,Europe & Central Asia,conselho da moeda (currency board)
+BRN,Brunei Darussalam,East Asia & Pacific,conselho da moeda (currency board)
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",conselho da moeda (currency board)
+HKG,"Hong Kong SAR, China",East Asia & Pacific,conselho da moeda (currency board)
+AND,Andorra,Europe & Central Asia,sem moeda propria (dolarizado/euroizado)
+ECU,Ecuador,Latin America & Caribbean,sem moeda propria (dolarizado/euroizado)
+SLV,El Salvador,Latin America & Caribbean,sem moeda propria (dolarizado/euroizado)
+KIR,Kiribati,East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+XKX,Kosovo,Europe & Central Asia,sem moeda propria (dolarizado/euroizado)
+LIE,Liechtenstein,Europe & Central Asia,sem moeda propria (dolarizado/euroizado)
+MHL,Marshall Islands,East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+MCO,Monaco,Europe & Central Asia,sem moeda propria (dolarizado/euroizado)
+MNE,Montenegro,Europe & Central Asia,sem moeda propria (dolarizado/euroizado)
+NRU,Naoero,East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+PLW,Palau,East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+PAN,Panama,Latin America & Caribbean,sem moeda propria (dolarizado/euroizado)
+SMR,San Marino,Europe & Central Asia,sem moeda propria (dolarizado/euroizado)
+TLS,Timor-Leste,East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+TUV,Tuvalu,East Asia & Pacific,sem moeda propria (dolarizado/euroizado)
+ATG,Antigua and Barbuda,Latin America & Caribbean,uniao monetaria (UEMOA/CEMAC/ECCU)
+BEN,Benin,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+BFA,Burkina Faso,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+CMR,Cameroon,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+CAF,Central African Republic,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+TCD,Chad,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+COG,"Congo, Rep.",Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+CIV,Cote d'Ivoire,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+DMA,Dominica,Latin America & Caribbean,uniao monetaria (UEMOA/CEMAC/ECCU)
+GNQ,Equatorial Guinea,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+GAB,Gabon,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+GRD,Grenada,Latin America & Caribbean,uniao monetaria (UEMOA/CEMAC/ECCU)
+GNB,Guinea-Bissau,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+MLI,Mali,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+NER,Niger,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+SEN,Senegal,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+KNA,St. Kitts and Nevis,Latin America & Caribbean,uniao monetaria (UEMOA/CEMAC/ECCU)
+LCA,St. Lucia,Latin America & Caribbean,uniao monetaria (UEMOA/CEMAC/ECCU)
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,uniao monetaria (UEMOA/CEMAC/ECCU)
+TGO,Togo,Sub-Saharan Africa,uniao monetaria (UEMOA/CEMAC/ECCU)
+AUT,Austria,Europe & Central Asia,zona do euro
+BEL,Belgium,Europe & Central Asia,zona do euro
+BGR,Bulgaria,Europe & Central Asia,zona do euro
+HRV,Croatia,Europe & Central Asia,zona do euro
+CYP,Cyprus,Europe & Central Asia,zona do euro
+EST,Estonia,Europe & Central Asia,zona do euro
+FIN,Finland,Europe & Central Asia,zona do euro
+FRA,France,Europe & Central Asia,zona do euro
+DEU,Germany,Europe & Central Asia,zona do euro
+GRC,Greece,Europe & Central Asia,zona do euro
+IRL,Ireland,Europe & Central Asia,zona do euro
+ITA,Italy,Europe & Central Asia,zona do euro
+LVA,Latvia,Europe & Central Asia,zona do euro
+LTU,Lithuania,Europe & Central Asia,zona do euro
+LUX,Luxembourg,Europe & Central Asia,zona do euro
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",zona do euro
+NLD,Netherlands,Europe & Central Asia,zona do euro
+PRT,Portugal,Europe & Central Asia,zona do euro
+SVK,Slovak Republic,Europe & Central Asia,zona do euro
+SVN,Slovenia,Europe & Central Asia,zona do euro
+ESP,Spain,Europe & Central Asia,zona do euro

@@ -1,0 +1,102 @@
+pais,iso3,regiao,metas,log_pib_pc,log_inflacao,abertura,credito_privado,divida_publica,governanca,log_populacao,adotou_ate_1997
+Albania,ALB,Europe & Central Asia,1,7.262,0.498,55.8992,3.5583,79.6875,-1.0264,14.9841,0
+Algeria,DZA,"Middle East, North Africa, Afghanistan & Pakistan",0,8.1212,0.2009,50.6168,17.1563,81.9512,-0.7941,17.1308,0
+Argentina,ARG,Latin America & Caribbean,0,9.182,1.334,17.8058,17.7905,38.33,0.1677,17.3528,0
+Armenia,ARM,Europe & Central Asia,1,6.9717,2.2982,93.4466,13.1356,36.258,-0.5064,15.0462,0
+Australia,AUS,East Asia & Pacific,1,10.5535,0.028,35.3442,66.0504,27.4,1.6046,16.6913,1
+Azerbaijan,AZE,Europe & Central Asia,0,7.4776,1.8497,93.5511,4.7583,13.776,-1.5139,15.8338,0
+"Bahamas, The",BHS,Latin America & Caribbean,0,10.2599,0.0315,101.9399,43.911,24.6129,1.1078,12.5901,0
+Bahrain,BHR,"Middle East, North Africa, Afghanistan & Pakistan",0,10.0164,0.0119,149.1647,34.9858,9.86,0.3873,13.2018,0
+Bangladesh,BGD,South Asia,0,6.2491,0.0517,23.0486,17.2357,47.6237,-0.7683,18.5973,0
+Belarus,BLR,Europe & Central Asia,0,7.7617,2.2486,113.2519,9.5769,17.92,-0.9317,16.1371,0
+Belize,BLZ,Latin America & Caribbean,0,8.4806,0.025,79.739,27.0786,44.555,-0.3204,12.1979,0
+Bhutan,BTN,South Asia,0,6.8608,0.0967,79.1913,7.3963,45.9957,0.1988,13.2471,0
+Bolivia,BOL,Latin America & Caribbean,0,7.4979,0.1115,48.8314,42.9535,84.7688,-0.1953,15.8504,0
+Botswana,BWA,Sub-Saharan Africa,0,8.3735,0.1106,95.3376,11.9773,19.3888,0.1721,14.1796,0
+Brazil,BRA,Latin America & Caribbean,1,8.7568,2.445,17.3089,61.8598,57.7975,-0.1498,18.8779,0
+Cambodia,KHM,East Asia & Pacific,0,6.5195,0.0466,67.811,4.0182,30.865,-1.2541,16.0323,0
+Canada,CAN,North America,1,10.3707,0.0238,61.0321,76.123,91.8288,1.8223,17.1768,1
+Chile,CHL,Latin America & Caribbean,1,8.7998,0.1279,55.3359,45.8746,46.4562,0.9686,16.4687,0
+China,CHN,East Asia & Pacific,0,7.2018,0.095,31.7118,87.4092,11.9212,-0.3887,20.8923,0
+Colombia,COL,Latin America & Caribbean,1,8.2891,0.2151,35.1441,29.9157,30.11,-0.2231,17.3646,0
+Comoros,COM,Sub-Saharan Africa,0,7.0818,0.0339,35.7572,6.9337,85.3925,-1.8778,13.0759,0
+"Congo, Dem. Rep.",COD,Sub-Saharan Africa,0,6.3499,3.7541,47.1979,0.9843,132.6588,-1.8914,17.5439,0
+Costa Rica,CRI,Latin America & Caribbean,1,8.7983,0.1685,78.9519,13.3415,43.6312,-0.0132,15.0423,0
+Czechia,CZE,Europe & Central Asia,1,9.3221,0.1078,76.5548,63.2844,15.016,0.5702,16.1497,0
+Denmark,DNK,Europe & Central Asia,0,10.6433,0.0208,68.1662,35.9129,64.4914,1.8379,15.4652,0
+Dominican Republic,DOM,Latin America & Caribbean,1,8.0546,0.1629,76.0861,19.8899,39.145,-0.7424,15.8523,0
+"Egypt, Arab Rep.",EGY,"Middle East, North Africa, Afghanistan & Pakistan",0,7.6207,0.1155,52.8207,28.8108,105.2888,-0.0722,17.967,0
+Eritrea,ERI,Sub-Saharan Africa,0,6.6675,0.0617,101.1123,27.4886,44.41,-1.3587,14.4978,0
+Fiji,FJI,East Asia & Pacific,0,8.19,0.0418,117.1623,38.037,48.4,0.1988,13.5827,0
+"Gambia, The",GMB,Sub-Saharan Africa,0,6.4483,0.0598,67.0158,5.4538,111.6788,-0.6223,14.0,0
+Georgia,GEO,Europe & Central Asia,1,7.4248,0.529,87.9316,4.4204,48.5933,-1.3587,15.3673,0
+Ghana,GHA,Sub-Saharan Africa,1,6.818,0.2711,58.1163,5.3612,57.1786,-0.2908,16.6369,0
+Guatemala,GTM,Latin America & Caribbean,1,7.965,0.1568,42.942,15.7839,38.705,-0.8406,16.1105,0
+Guinea,GIN,Sub-Saharan Africa,0,6.3253,0.0957,35.2518,2.9087,94.8363,-1.1559,15.7926,0
+Guyana,GUY,Latin America & Caribbean,0,8.0217,0.0734,217.4492,26.6349,544.3762,-0.0888,13.5341,0
+Haiti,HTI,Latin America & Caribbean,0,7.2566,0.217,39.2014,11.6813,101.5938,-1.4304,15.8104,0
+Honduras,HND,Latin America & Caribbean,0,6.7315,0.1948,104.9987,23.0485,99.4288,-1.1422,15.5224,0
+Hungary,HUN,Europe & Central Asia,1,8.9553,0.2214,68.4434,29.0893,97.1,0.7824,16.1519,0
+Iceland,ISL,Europe & Central Asia,1,10.5073,0.0459,63.3328,45.8893,49.7463,1.4402,12.4832,0
+India,IND,South Asia,1,6.3788,0.0925,19.7591,23.798,69.3725,-0.384,20.6526,0
+Indonesia,IDN,East Asia & Pacific,1,7.4762,0.0799,53.7221,52.8028,35.745,-0.5094,19.0884,0
+"Iran, Islamic Rep.",IRN,"Middle East, North Africa, Afghanistan & Pakistan",0,8.1657,0.2223,39.0422,19.7023,32.2062,-0.506,17.9329,0
+Israel,ISR,"Middle East, North Africa, Afghanistan & Pakistan",1,10.1161,0.1199,58.337,54.2664,113.965,1.4369,15.4847,0
+Japan,JPN,East Asia & Pacific,1,10.3162,0.0146,17.1626,168.1699,84.3375,1.1636,18.643,0
+Jordan,JOR,"Middle East, North Africa, Afghanistan & Pakistan",0,8.1667,0.0572,130.4443,64.0941,146.0962,0.1282,15.2995,0
+Kazakhstan,KAZ,Europe & Central Asia,1,8.3511,1.8366,90.7181,18.4748,23.0,-1.3828,16.6434,0
+Kenya,KEN,Sub-Saharan Africa,1,7.1361,0.1842,61.5986,21.308,62.6075,-0.6953,17.0539,0
+"Korea, Rep.",KOR,East Asia & Pacific,1,9.4397,0.0595,49.5945,46.2369,7.9175,0.5272,17.6091,0
+Kuwait,KWT,"Middle East, North Africa, Afghanistan & Pakistan",0,10.2051,0.0346,100.4736,27.906,108.8757,-0.2325,14.3168,0
+Kyrgyz Republic,KGZ,Europe & Central Asia,0,6.7019,0.2444,78.258,8.2038,51.5667,-0.3204,15.3275,0
+Lao PDR,LAO,East Asia & Pacific,0,6.5667,0.1529,53.1334,6.3527,149.4575,-0.8395,15.3718,0
+Lebanon,LBN,"Middle East, North Africa, Afghanistan & Pakistan",0,8.499,0.2402,80.3933,54.9699,77.0412,-0.1743,15.1644,0
+Libya,LBY,"Middle East, North Africa, Afghanistan & Pakistan",0,9.3408,0.0731,57.1458,28.748,66.4388,-1.3622,15.3774,0
+Madagascar,MDG,Sub-Saharan Africa,0,6.1639,0.1794,36.9814,11.5081,123.0529,-1.0264,16.4149,0
+Malaysia,MYS,East Asia & Pacific,0,8.5722,0.0351,169.2752,110.4342,46.63,0.6814,16.7905,0
+Mauritania,MRT,Sub-Saharan Africa,0,7.2529,0.0626,61.4567,21.0273,156.7138,-0.3204,14.6014,0
+Mauritius,MUS,Sub-Saharan Africa,1,8.3903,0.0751,124.2555,40.9411,49.3975,0.3264,13.914,0
+Mexico,MEX,Latin America & Caribbean,1,9.0279,0.1943,37.8884,22.0051,42.5288,-0.205,18.2979,0
+Moldova,MDA,Europe & Central Asia,1,7.6746,1.8437,128.2714,5.9609,85.34,-0.8864,14.9024,0
+Mongolia,MNG,East Asia & Pacific,1,7.3383,0.6304,93.6862,9.4022,42.1683,-0.6223,14.6018,0
+Morocco,MAR,"Middle East, North Africa, Afghanistan & Pakistan",0,7.477,0.05,50.2015,22.804,85.5775,-0.0432,17.066,0
+Namibia,NAM,Sub-Saharan Africa,0,7.9953,0.0981,93.5166,33.7216,19.19,0.584,14.2415,0
+Nepal,NPL,South Asia,0,6.1371,0.0926,48.5206,17.4827,62.1512,-0.8395,16.8793,0
+New Zealand,NZL,East Asia & Pacific,1,10.198,0.0247,56.2654,84.4753,54.865,1.9551,15.0942,1
+Nicaragua,NIC,Latin America & Caribbean,0,7.1214,2.5793,59.254,20.5439,572.975,-1.2736,15.3186,0
+North Macedonia,MKD,Europe & Central Asia,0,8.0308,0.3125,73.5033,34.5291,26.17,-1.0067,14.5186,0
+Norway,NOR,Europe & Central Asia,1,10.9279,0.0245,69.6166,56.9829,42.8888,1.8815,15.2795,0
+Oman,OMN,"Middle East, North Africa, Afghanistan & Pakistan",0,9.7903,0.0441,65.1981,21.8153,28.3188,0.088,14.5165,0
+Pakistan,PAK,"Middle East, North Africa, Afghanistan & Pakistan",0,6.9134,0.103,36.6276,23.9571,69.65,-0.6371,18.6765,0
+Papua New Guinea,PNG,East Asia & Pacific,0,7.7403,0.0711,96.5233,19.2531,54.91,-0.506,15.3008,0
+Paraguay,PRY,Latin America & Caribbean,1,8.3537,0.1672,102.9577,22.1853,28.505,-1.1248,15.3008,0
+Peru,PER,Latin America & Caribbean,1,7.9834,2.4056,29.7308,13.7121,43.99,-0.3041,16.9787,0
+Philippines,PHL,East Asia & Pacific,1,7.4315,0.092,54.1924,28.0037,63.548,-0.0936,18.0393,0
+Poland,POL,Europe & Central Asia,1,8.5903,0.7076,46.4361,18.871,58.3938,0.5557,17.4648,0
+Qatar,QAT,"Middle East, North Africa, Afghanistan & Pakistan",0,10.6599,0.0291,83.5234,41.1431,33.3225,0.1721,13.1079,0
+Romania,ROU,Europe & Central Asia,1,8.4061,0.9218,53.6476,14.144,13.0375,-1.0629,16.942,0
+Rwanda,RWA,Sub-Saharan Africa,0,5.7296,0.1031,37.4546,7.0995,74.79,-1.3587,15.7878,0
+Saudi Arabia,SAU,"Middle East, North Africa, Afghanistan & Pakistan",0,10.1307,0.0181,68.2827,19.6579,69.8186,-0.4219,16.3407,0
+Seychelles,SYC,Sub-Saharan Africa,0,9.1785,0.0143,63.3863,9.0582,88.8738,0.718,11.202,0
+Sierra Leone,SLE,Sub-Saharan Africa,0,6.7333,0.4043,53.0438,3.0115,180.5812,-1.8914,15.2498,0
+Singapore,SGP,East Asia & Pacific,0,10.2368,0.0243,326.675,85.0908,71.675,2.2412,15.037,0
+South Africa,ZAF,Sub-Saharan Africa,1,8.3822,0.103,38.0258,51.3157,40.5788,0.4268,17.5869,0
+Sri Lanka,LKA,South Asia,1,7.3675,0.1161,75.7336,18.527,91.4788,-0.6113,16.6603,0
+Sudan,SDN,Sub-Saharan Africa,0,6.7687,0.6752,15.5714,3.2118,273.5233,-1.2782,16.9863,0
+Sweden,SWE,Europe & Central Asia,1,10.4518,0.0401,60.9117,39.5374,72.9712,1.8129,15.9825,1
+Switzerland,CHE,Europe & Central Asia,0,11.1247,0.0278,78.5518,142.2731,46.5037,1.8857,15.7529,0
+Syrian Arab Republic,SYR,"Middle East, North Africa, Afghanistan & Pakistan",0,7.0218,0.1022,66.1243,9.6679,165.3075,-1.3622,16.4546,0
+Tanzania,TZA,Sub-Saharan Africa,0,6.2625,0.2333,37.4504,6.1518,119.4088,-1.0888,17.1786,0
+Thailand,THA,East Asia & Pacific,1,8.0867,0.0504,82.5357,119.5282,21.2988,0.2352,17.8723,0
+Tunisia,TUN,"Middle East, North Africa, Afghanistan & Pakistan",0,7.743,0.0522,88.3748,52.5076,58.1038,0.5508,16.0024,0
+Turkiye,TUR,Europe & Central Asia,1,8.6167,0.5758,35.7901,16.8325,31.7738,-0.1484,17.9012,0
+Uganda,UGA,Sub-Saharan Africa,1,6.0267,0.0768,30.9138,4.2842,92.8733,-0.7683,16.7975,0
+Ukraine,UKR,Europe & Central Asia,1,7.6321,2.5801,69.2313,2.3254,27.725,-1.2575,17.7635,0
+United Kingdom,GBR,Europe & Central Asia,1,10.3733,0.04,49.3872,100.8791,38.0125,1.7038,17.8724,1
+United States,USA,North America,0,10.6184,0.0323,21.1526,46.8717,67.375,1.7609,19.3812,0
+Uruguay,URY,Latin America & Caribbean,1,9.1691,0.4639,39.3028,26.0639,38.055,0.5174,14.9675,0
+"Venezuela, RB",VEN,Latin America & Caribbean,0,8.2892,0.3948,7.2134,13.4839,52.505,-0.919,16.8829,0
+Viet Nam,VNM,East Asia & Pacific,0,6.7481,0.0435,78.4121,17.438,137.124,-0.5468,18.065,0
+"Yemen, Rep.",YEM,"Middle East, North Africa, Afghanistan & Pakistan",0,7.5306,0.2933,62.7917,4.4219,135.99,-1.147,16.5798,0
+Zambia,ZMB,Sub-Saharan Africa,0,6.7075,0.6357,64.4929,6.58,197.0862,-1.4934,15.9544,0
+Zimbabwe,ZWE,Sub-Saharan Africa,0,7.4043,-0.0258,66.0179,19.6757,58.7075,-0.2181,16.196,0
