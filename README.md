@@ -25,7 +25,7 @@ logit(π) = −6,457 − 3,325·MENA + 0,441·log(pop) + 0,870·(logPIB − 8,15
 | Arquivo | Conteúdo |
 |---|---|
 | `build_dataset.py` | Monta a base a partir das fontes (Zhang 2025, Banco Mundial, FMI) |
-| `metas_inflacao.csv` | Base completa (156 países) |
+| `metas_inflacao.csv` | Base com política monetária própria (156 países; os 61 sem ela estão em `paises_excluidos.csv`) |
 | `metas_inflacao_modelo.csv` / `.xlsx` | Base do modelo (101 países, sem faltantes) |
 | `paises_excluidos.csv` | Países sem política monetária própria |
 | `DICIONARIO.md` | Dicionário de variáveis |
