@@ -188,7 +188,9 @@ p_mv <- ggplot() +
   scale_x_continuous(labels = scales::percent, limits = c(0, 1)) +
   scale_y_continuous(limits = c(0, 0.27)) +
   labs(x = "Média: proporção de adotantes na região", y = "Variância de Y na região",
-       title = "A variância é função da média", subtitle = "Cada ponto é uma região (tamanho = nº de países)")
+       title = "Com Y 0/1, a variância é função da média",
+       subtitle = "Em qualquer grupo, var = p(1 \u2212 p): os pontos caem na curva por construção
+Cada ponto é uma região (tamanho = nº de países)")
 lpm <- lm(metas ~ regiao + log_populacao + log_pib_pc, dados)
 lp <- data.frame(ajuste = fitted(lpm), ordem = rank(fitted(lpm), ties.method = "first"), grupo = dados$grupo)
 fora_lpm <- sum(lp$ajuste < 0 | lp$ajuste > 1)

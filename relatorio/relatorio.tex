@@ -264,11 +264,13 @@ obtidas de 500 amostras simuladas do próprio modelo ajustado.
 
 A resposta é binária: $Y_i \sim \text{Bernoulli}(\pi_i)$, com $\mathbb E(Y_i) = \pi_i$ e
 $\operatorname{Var}(Y_i) = \pi_i(1-\pi_i)$. Na amostra, $\bar y = 0{,}416$ e $\bar y(1-\bar y) = 0{,}243$. Duas
-consequências motivam o MLG, e as duas podem ser vistas nos dados (Figura~\ref{fig:mv}):
+consequências motivam o MLG (Figura~\ref{fig:mv}):
 \begin{itemize}[leftmargin=*]
-\item \textbf{A variância depende da média.} Agrupando os países por região, a variância observada de $Y$ cai sobre
-a parábola $V(\mu) = \mu(1-\mu)$, como prevê a Bernoulli. Não há homocedasticidade, ao contrário do que supõe o
-modelo linear clássico.
+\item \textbf{A variância depende da média.} Como $y_i^2 = y_i$, a variância de $Y$ em qualquer grupo com proporção
+$\hat p$ é exatamente $\frac1n\sum(y_i-\hat p)^2 = \hat p(1-\hat p)$. Por isso as regiões caem sobre a parábola
+$V(\mu)=\mu(1-\mu)$ por construção: o gráfico ilustra uma identidade, não testa a Bernoulli. A consequência é que
+não há homocedasticidade: a variância vai de $0{,}055$ no Oriente Médio e Norte da África (6\% de adotantes) a
+$0{,}250$ no Leste Asiático (50\%), 4,5 vezes mais, ao contrário do que supõe o modelo linear clássico.
 \item \textbf{A média vive em $[0,1]$.} Um modelo linear (MQO) com região, log população e log PIB prevê 7 países
 fora do intervalo, com ``probabilidades'' de $-0{,}09$ a $1{,}10$.
 \end{itemize}

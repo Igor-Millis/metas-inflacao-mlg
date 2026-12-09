@@ -342,12 +342,13 @@ html,body{background:#0b1626}
 </div></section>
 
 <section class="slide" data-sec="Etapa 1 · AED">
-<div class="q"><span class="q-tag">Etapa 1 · a)</span><p>As duas consequências aparecem nos dados?</p></div>
-<h2 class="title">A variância segue a média, e a reta sai de [0, 1]</h2>
-<img class="chart" src="figuras/fig03_media_variancia.png" alt="Média-variância e MQO">
-<div class="notes2">
-  <div class="note acc-b">Agrupando por região, a variância observada cai sobre a parábola \(V(\mu)=\mu(1-\mu)\), exatamente como prevê a Bernoulli.</div>
-  <div class="note or-b">Um MQO com região, log população e log PIB prevê <b>7 países</b> fora de [0, 1] (de −0,09 a 1,10): “probabilidades” impossíveis.</div>
+<div class="q"><span class="q-tag">Etapa 1 · a)</span><p>O que muda quando a resposta só vale 0 ou 1?</p></div>
+<h2 class="title">Y binária: variância presa à média, reta fora de [0, 1]</h2>
+<img class="chart h4" src="figuras/fig03_media_variancia.png" alt="Média-variância e MQO">
+<div class="notes3">
+  <div class="note acc-b"><b>Identidade, não evidência.</b> Como \(y_i^2=y_i\), em qualquer grupo \(\tfrac1n\sum(y_i-\hat p)^2=\hat p(1-\hat p)\). Os pontos caem na parábola <b>por construção</b>, para qualquer agrupamento.</div>
+  <div class="note acc-b"><b>Consequência: sem homocedasticidade.</b> No MENA (6% de adotantes) a variância é 0,055; no Leste Asiático (50%), 0,250: <b>4,5 vezes</b> maior. O MLG incorpora isso com \(V(\mu)=\mu(1-\mu)\) nos pesos do IRLS.</div>
+  <div class="note or-b"><b>A média vive em [0, 1].</b> Um MQO com região, log população e log PIB prevê <b>7 países</b> fora do intervalo (de −0,09 a 1,10): “probabilidades” impossíveis.</div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 1 · AED">
