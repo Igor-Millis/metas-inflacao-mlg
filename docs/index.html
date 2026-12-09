@@ -424,7 +424,7 @@ html,body{background:#0b1626}
 <div class="q"><span class="q-tag">Etapa 1 · síntese</span><p>O que a exploração diz para a modelagem?</p></div>
 <h2 class="title">Seis decisões que saem da análise exploratória</h2>
 <div class="grid3 cards">
-  <div class="card"><div class="card-n">01</div><h4>Família</h4><p>Y binária com \(V(\mu)=\mu(1-\mu)\) confirmada: <b>binomial</b>, com \(\phi=1\).</p></div>
+  <div class="card"><div class="card-n">01</div><h4>Família</h4><p>Y só vale 0 ou 1: é <b>Bernoulli</b> por definição, com \(V(\mu)=\mu(1-\mu)\) e \(\phi=1\). Não há o que testar; verifica-se a média.</p></div>
   <div class="card"><div class="card-n">02</div><h4>Ligação</h4><p>O MQO sai de [0, 1]: uma ligação que leve (0, 1) em \(\mathbb R\): <b>logit</b>, probit ou cloglog.</p></div>
   <div class="card"><div class="card-n">03</div><h4>Candidatas</h4><p>Região, dívida, população, PIB e governança. PIB e governança são redundantes.</p></div>
   <div class="card"><div class="card-n">04</div><h4>Forma funcional</h4><p>A renda pode entrar em <b>U invertido</b>. Testar termo quadrático.</p></div>
@@ -473,7 +473,7 @@ html,body{background:#0b1626}
   <tr><td>Binomial negativa</td><td class="esq">contagens com superdispersão</td><td class="c">\(\mu+\mu^2/k\)</td><td class="c">1</td><td class="c">log</td></tr>
   </tbody>
 </table>
-<div class="note acc-b">A relação média-variância da etapa 1 é a assinatura da binomial. Com resposta 0/1 não há superdispersão possível: \(\phi=1\) é fixo.</div>
+<div class="note acc-b">Com resposta 0/1 a binomial é a <b>única família possível</b>: \(V(\mu)=\mu(1-\mu)\) e \(\phi=1\) são consequência de \(y^2=y\), não uma escolha. Não há superdispersão possível.</div>
 </section>
 
 <section class="slide" data-sec="Etapa 2 · Componentes">
@@ -841,7 +841,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
 <div class="q"><span class="q-tag">Etapa 5 · c)</span><p>Os resíduos têm padrão contra os valores ajustados?</p></div>
-<h2 class="title">Sem curvatura: a ligação e a variância estão certas</h2>
+<h2 class="title">Sem curvatura: a média está bem especificada</h2>
 <img class="chart" src="figuras/fig20_residuos_ajustados.png" alt="Resíduos contra ajustados">
 <div class="notes3">
   <div class="note">As duas faixas do resíduo deviance são esperadas com Y 0/1. Nos extremos: Israel, Uganda e EUA.</div>
@@ -985,6 +985,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
   <li><b>42 eventos:</b> poder limitado para efeitos pequenos, como os de dívida (p = 0,14) e da Europa (p = 0,055).</li>
   <li><b>MENA:</b> o coeficiente depende de um único adotante (Israel); a estimativa de Firth confirma o sinal, mas o intervalo é largo.</li>
   <li><b>Agrupamento de regiões</b> guiado pelos coeficientes: os valores-p dessa etapa são otimistas.</li>
+  <li><b>Independência entre países:</b> é suposta, não testada. Vizinhos podem adotar por imitação ou por pertencerem a blocos regionais.</li>
 </ul></section>
 
 <section class="slide" data-sec="Referências">
@@ -1009,7 +1010,7 @@ analise_mlg.R          → <b>toda a análise</b>
   └ resultados/numeros.txt
 relatorio/relatorio.pdf
 docs/index.html        → esta apresentação</pre></div>
-    <p class="foot"><a href="relatorio.pdf" style="color:var(--acc)">Relatório completo (PDF)</a> · <a href="guia.pdf" style="color:var(--acc)">Guia explicativo (PDF)</a> · <a href="https://github.com/Igor-Millis/metas-inflacao-mlg" style="color:var(--acc)">repositório no GitHub</a> · rodar com <code>source("analise_mlg.R", encoding = "UTF-8")</code></p>
+    <p class="foot"><a href="relatorio.pdf" style="color:var(--acc)">Relatório completo (PDF)</a> · <a href="guia.pdf" style="color:var(--acc)">Guia explicativo (PDF)</a> · <a href="roteiro.pdf" style="color:var(--acc)">Roteiro de fala (PDF)</a> · <a href="https://github.com/Igor-Millis/metas-inflacao-mlg" style="color:var(--acc)">repositório no GitHub</a> · rodar com <code>source("analise_mlg.R", encoding = "UTF-8")</code></p>
   </div>
 </div></section>
 
