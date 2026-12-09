@@ -269,12 +269,12 @@ html,body{background:#0b1626}
 
 <section class="slide" data-sec="Problema e dados">
 <div class="q"><span class="q-tag">Motivação</span><p>O banco central anuncia uma meta numérica para a inflação e responde publicamente por ela.</p></div>
-<h2 class="title">Da Nova Zelândia (1990) a 41 países em 2024</h2>
+<h2 class="title">Da Nova Zelândia (1990) a mais de 40 países em 2024</h2>
 <img class="chart h4" src="figuras/fig02_linha_tempo.png" alt="Linha do tempo das adoções">
 <div class="notes3">
   <div class="note acc-b"><b>Pergunta.</b> Que características de um país <em>antes</em> da adoção distinguem quem adotou metas de quem não adotou?</div>
   <div class="note"><b>Desenho.</b> Preditores medidos em 1990–1997, antes da maioria das adoções (só 5 até 1997): evita causalidade reversa.</div>
-  <div class="note or-b"><b>Contraexemplos.</b> EUA, China e Suíça são grandes e ricos e nunca adotaram metas formalmente.</div>
+  <div class="note or-b"><b>Contraexemplos.</b> EUA e Suíça são ricos, a China é enorme, e nenhum adotou metas formalmente.</div>
 </div></section>
 
 <section class="slide" data-sec="Problema e dados">
@@ -357,7 +357,7 @@ html,body{background:#0b1626}
 <img class="chart" src="figuras/fig04_diferencas.png" alt="d de Cohen">
 <div class="notes3">
   <div class="note acc-b">\(d=(\bar x_1-\bar x_0)/s_p\): diferença de médias em desvios-padrão combinados. |d| ≈ 0,2 pequeno, 0,5 médio, 0,8 grande.</div>
-  <div class="note">Efeito <b>médio</b> e IC longe de zero: dívida (−0,56), governança (0,53), população (0,52) e PIB (0,49).</div>
+  <div class="note">Efeito <b>médio</b> e IC que não cruza o zero: dívida (−0,56), governança (0,53), população (0,52) e PIB (0,49).</div>
   <div class="note or-b">Abertura, crédito e inflação: efeitos pequenos, com IC que cruza o zero.</div>
 </div></section>
 
@@ -551,7 +551,7 @@ html,body{background:#0b1626}
   </div>
   <div class="stack">
     <div class="why"><h4>Dispersão</h4><p>Na binomial \(a(\phi)=1\): não há escala a estimar. Na Normal e na Gama, estima-se \(\hat\phi=X^2/(n-p)\).</p></div>
-    <div class="why"><h4>Superdispersão?</h4><p>Com resposta 0/1 é impossível: a própria Bernoulli fixa \(\operatorname{Var}(Y)=\pi(1-\pi)\). Ainda assim, \(X^2/\text{gl}=101{,}93/96=1{,}06\).</p></div>
+    <div class="why"><h4>Superdispersão?</h4><p>Com resposta 0/1 é impossível: a própria Bernoulli fixa \(\operatorname{Var}(Y)=\pi(1-\pi)\). Ainda assim, \(X^2/\text{gl}=105{,}90/97=1{,}09\).</p></div>
     <div class="why"><h4>Atenção</h4><p>Com dados binários, \(D\) <b>não</b> segue \(\chi^2_{n-p}\): não testa o ajuste global. Usam-se diferenças de deviance e Hosmer-Lemeshow.</p></div>
   </div>
 </div></section>
@@ -886,12 +886,12 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
 <div class="q"><span class="q-tag">Etapa 5 · d)</span><p>As conclusões resistem a mudanças na amostra e no modelo?</p></div>
-<h2 class="title">Renda e tamanho são robustos; o MENA depende de Israel</h2>
+<h2 class="title">Renda e tamanho são robustos; o MENA, só no sinal</h2>
 <img class="chart h4" src="figuras/fig24_sensibilidade.png" alt="Sensibilidade">
 <div class="notes3">
   <div class="note ok-b">População e PIB mantêm sinal e significância nas 7 versões, inclusive com probit e sem os pioneiros.</div>
-  <div class="note or-b">Sem Israel, o MENA fica sem adotantes: <b>separação quase completa</b>, \(\hat\beta_{\text{MENA}}\to-19\).</div>
-  <div class="note acc-b">A regressão de <b>Firth</b> resolve a separação: \(\hat\beta_{\text{MENA}}=-2{,}76\), perto do MV (−3,20).</div>
+  <div class="note or-b">Sem Israel, o MENA fica sem adotantes: <b>separação quase completa</b>, \(\hat\beta_{\text{MENA}}\to-19\) e Wald p = 0,99. Mas o TRV <b>sobe</b> (17,2 → 22,5).</div>
+  <div class="note acc-b">A regressão de <b>Firth</b> resolve a separação: \(\hat\beta_{\text{MENA}}=-2{,}76\), perto do MV (−3,20). Sem Israel: −3,78 [−8,65; −1,68].</div>
 </div></section>
 
 <!-- ================================================= 06 INTERPRETAÇÃO -->

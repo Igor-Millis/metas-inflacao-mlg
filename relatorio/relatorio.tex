@@ -304,7 +304,7 @@ $d = (\bar x_1 - \bar x_0)/s_p$, a diferença de médias em desvios-padrão comb
 \paragraph{Leitura.} Os adotantes têm, em mediana, \textbf{renda maior} (log PIB 8,39 contra 7,53; $d=0{,}49$;
 $p=0{,}007$), \textbf{dívida pública menor} (44\% contra 70\% do PIB; $d=-0{,}56$; $p=0{,}003$),
 \textbf{população maior} ($d=0{,}52$; $p=0{,}012$) e \textbf{melhor governança} ($d=0{,}53$; $p=0{,}014$): efeitos
-médios, com intervalos longe de zero. A inflação pré-adoção é um pouco maior entre os adotantes ($p=0{,}049$),
+médios, com intervalos que não cruzam o zero. A inflação pré-adoção é um pouco maior entre os adotantes ($p=0{,}049$),
 compatível com a ideia de que o regime foi uma resposta a episódios inflacionários. Abertura comercial e crédito
 privado têm efeitos pequenos, com intervalos que cruzam o zero.
 
@@ -370,8 +370,8 @@ longe dos cortes usuais de 5 ou 10: não há colinearidade grave.
 \caption{PIB per capita contra população (escalas log). Triângulos: países do \MENA.}\label{fig:sc}
 \end{figure}
 
-Renda e tamanho juntos (Figura~\ref{fig:sc}) mostram onde estão os adotantes: no meio da distribuição de renda e
-entre os países populosos. Os muito ricos e pequenos (Suíça, Singapura, Dinamarca) e quase todo o \MENA{} ficam
+Renda e tamanho juntos (Figura~\ref{fig:sc}) mostram onde estão os adotantes: entre os países populosos de renda
+média e alta. Os muito ricos e pequenos (Suíça, Singapura, Dinamarca) e quase todo o \MENA{} ficam
 de fora.
 
 \paragraph{Implicações para a modelagem.} (i) Família binomial, com $\phi=1$. (ii) Uma ligação que leve $(0,1)$
@@ -384,7 +384,9 @@ parcimonioso, com 4 ou 5 coeficientes.
 \label{sec:percurso}
 % ===========================================================================
 
-Esta seção segue, na ordem, as análises do script \texttt{mlgtrabalho.R} e comenta cada uma. Todos os modelos
+Esta seção segue, na ordem, as análises do script \texttt{mlgtrabalho.R} e comenta cada uma. Os passos 1 a 6
+escolhem as variáveis; as três análises seguintes do script (regiões, ligação e linearidade) são retomadas em
+detalhe na Seção~\ref{sec:continuacao}, que corresponde aos passos 7 a 10 da apresentação. Todos os modelos
 são MLGs binomiais com ligação logit. O modelo nulo tem deviance $137{,}14$ (100 gl) e AIC $139{,}14$. Em cada
 tabela, $p$ é o número de parâmetros, e a linha destacada é a escolhida no passo.
 
@@ -464,7 +466,7 @@ segue então com
 \qquad (D = 98{,}84;\ \text{AIC} = 116{,}84).
 \]
 
-\subsection{Passo 7: agrupamento das regiões}
+\subsection{O agrupamento de regiões do script}
 
 O script cria a variável \texttt{regiao\_ag}, com quatro grupos (Europa + América do Norte; América Latina; Ásia;
 Oriente Médio + África), para reduzir as categorias pequenas. Comparando com as 7 regiões no mesmo modelo, o
@@ -472,7 +474,7 @@ agrupamento aumenta a deviance em $9{,}59$ com 3~gl ($p = 0{,}022$): ele junta c
 diferente, sobretudo o \MENA{} (6\% de adotantes) e a África Subsaariana (24\%). A Seção~\ref{sec:regiao}
 retoma o agrupamento com base nos coeficientes estimados.
 
-\subsection{Passo 8: função de ligação}
+\subsection{A função de ligação no script}
 
 O script compara as ligações logit, probit e complemento log-log no modelo do Passo~6:
 
@@ -493,7 +495,7 @@ complemento log-log & 101,50 & 119,50 \\
 diferem nas caudas. A complemento log-log, assimétrica, ajusta pior. Fica a logit, que é a ligação canônica e
 permite interpretar os coeficientes como razões de chances.
 
-\subsection{Passo 9: linearidade no logit}
+\subsection{A linearidade no logit no script}
 
 O passo seguinte acrescenta $(\log\text{PIB})^2$ ao modelo do Passo~6 e obtém TRV $= 6{,}03$ com 1~gl
 ($p = 0{,}014$): há indício de curvatura na renda. A Seção~\ref{sec:continuacao} examina a forma funcional em
@@ -838,7 +840,7 @@ $\pm2/\sqrt n$.}\label{fig:dfb}
 
 \textbf{Leitura.}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Alavancagem.} Oito países passam de $2p/n = 0{,}079$: Arábia Saudita ($h=0{,}15$), Islândia, Israel,
+\item \textbf{Alavancagem.} Oito países passam de $2p/n = 0{,}079$: Arábia Saudita ($h=0{,}14$), Islândia, Israel,
 Bahamas, Seicheles, Irã, China e Índia. São países com combinações extremas de renda, tamanho e região (como os
 países ricos do \MENA, ou população muito grande com renda média), mas a maioria tem resíduo pequeno.
 \item \textbf{Cook.} O maior valor é o de Israel ($0{,}28$), seguido de EUA ($0{,}17$), China ($0{,}10$) e Suíça
@@ -855,7 +857,7 @@ Israel é o único adotante da região. China (log população, $0{,}51$), Suí�
 % ===========================================================================
 
 \begin{table}[H]
-\caption{Coeficientes do modelo final sob ajustes alternativos. $^\dagger$: estimativa divergente por separação completa.}\label{tab:sens}
+\caption{Coeficientes do modelo final sob ajustes alternativos. $^\dagger$: estimativa divergente por separação quase completa.}\label{tab:sens}
 \tabela{sensibilidade.tex}
 \end{table}
 
@@ -869,9 +871,12 @@ Israel é o único adotante da região. China (log população, $0{,}51$), Suí�
 \item \textbf{Sem os pioneiros} (Austrália, Canadá, Nova Zelândia, Reino Unido e Suécia). Para esses cinco
 países os preditores são pós-adoção. Sem eles, os coeficientes mudam pouco e mantêm o sinal (PIB de $0{,}638$ para
 $0{,}544$; população de $0{,}408$ para $0{,}387$).
-\item \textbf{Sem Israel.} O \MENA{} passa a ter zero adotantes, há \textbf{separação completa}, e a estimativa
-diverge ($\hat\beta \approx -19$, com erro-padrão gigantesco). É um alerta importante: o efeito do \MENA{} é
-real na amostra (1 em 17), mas sua magnitude depende de um único país. Os demais coeficientes quase não mudam.
+\item \textbf{Sem Israel.} O \MENA{} passa a ter zero adotantes, há \textbf{separação quase completa}, e a
+estimativa de máxima verossimilhança diverge ($\hat\beta \approx -19$, com erro-padrão de cerca de 1.600). O Wald
+dá $p=0{,}99$, mas isso é uma falha do teste, que divide uma estimativa infinita por um erro-padrão infinito. O TRV,
+que não depende do erro-padrão, \emph{sobe} de $17{,}2$ para $22{,}5$ ($p<0{,}001$), e Firth dá $-3{,}78$ (IC
+$-8{,}65$ a $-1{,}68$). Ou seja, a \emph{direção} do efeito não depende de Israel; a \emph{magnitude}, sim. Os demais
+coeficientes quase não mudam.
 \item \textbf{Firth.} A verossimilhança penalizada de \citet{firth} corrige o viés de máxima verossimilhança em
 amostras pequenas e lida bem com separação. Os coeficientes encolhem um pouco, o do \MENA{} de $-3{,}20$ para
 $-2{,}76$, mas sinais e ordem de grandeza se mantêm.

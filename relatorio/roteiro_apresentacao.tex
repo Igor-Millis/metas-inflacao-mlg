@@ -99,9 +99,9 @@ A apresentação segue as seis etapas de uma análise com MLG: análise explorat
 Primeiro, o problema: o que é o regime de metas, de onde vêm os dados e como chegamos aos 101 países.
 \end{fala}
 
-\slide{04}{Da Nova Zelândia (1990) a 41 países em 2024}
+\slide{04}{Da Nova Zelândia (1990) a mais de 40 países em 2024}
 \begin{fala}
-No regime de metas, o banco central anuncia uma meta numérica para a inflação e responde publicamente por ela. A Nova Zelândia foi a primeira, em 1990, e o gráfico mostra como as adoções se espalharam depois. A pergunta é: que características de um país, observadas \emph{antes} da adoção, distinguem quem adotou de quem não adotou? Por isso os preditores são médias de 1990 a 1997, quando só 5 países tinham adotado. E há contraexemplos que tornam a pergunta interessante: Estados Unidos, China e Suíça são grandes e ricos e nunca adotaram metas formalmente.
+No regime de metas, o banco central anuncia uma meta numérica para a inflação e responde publicamente por ela. A Nova Zelândia foi a primeira, em 1990, e o gráfico mostra como as adoções se espalharam depois. A pergunta é: que características de um país, observadas \emph{antes} da adoção, distinguem quem adotou de quem não adotou? Por isso os preditores são médias de 1990 a 1997, quando só 5 países tinham adotado. E há contraexemplos que tornam a pergunta interessante: Estados Unidos e Suíça são ricos, a China é enorme, e nenhum dos três adotou metas formalmente.
 \end{fala}
 \partes
 \begin{itemize}
@@ -275,7 +275,7 @@ Reorganizando o passo de Newton, cada iteração vira uma regressão de mínimos
 
 \slide{25}{Na binomial, $\phi = 1$ é fixo}
 \begin{fala}
-A deviance compara o modelo com o saturado. Os erros-padrão vêm da inversa da informação, multiplicada por $\phi$, que na binomial é 1. Não há dispersão a estimar, ao contrário da normal e da gama. Com resposta 0/1 também não há superdispersão possível. E um ponto importante: com dados binários, a deviance \emph{não} segue $\chi^2_{n-p}$, então ela não testa o ajuste global. Usamos diferenças de deviance para comparar modelos e o Hosmer--Lemeshow para o ajuste.
+A deviance compara o modelo com o saturado. Os erros-padrão vêm da inversa da informação, multiplicada por $\phi$, que na binomial é 1. Não há dispersão a estimar, ao contrário da normal e da gama. Com resposta 0/1 também não há superdispersão possível; a razão $X^2/\text{gl}=105{,}90/97=1{,}09$ é só descritiva. E um ponto importante: com dados binários, a deviance \emph{não} segue $\chi^2_{n-p}$, então ela não testa o ajuste global. Usamos diferenças de deviance para comparar modelos e o Hosmer--Lemeshow para o ajuste.
 \end{fala}
 \decisoes
 \begin{itemize}
@@ -412,9 +412,9 @@ A distância de Cook combina resíduo e alavancagem: um país influente é mal p
 O DFBETAS mostra quanto cada país move cada coeficiente, em erros-padrão. Israel move o coeficiente do MENA em 0,68: sem ele, o MENA não teria nenhum adotante. China move a população, a Suíça o PIB e os Estados Unidos o intercepto. Nenhum valor passa de 1, ou seja, nenhum país sozinho muda um coeficiente em mais de um erro-padrão.
 \end{fala}
 
-\slide{45}{Renda e tamanho são robustos; o MENA depende de Israel}
+\slide{45}{Renda e tamanho são robustos; o MENA, só no sinal}
 \begin{fala}
-Reajustei o modelo em sete versões: sem os cinco pioneiros, cujos preditores são posteriores à adoção, com probit, com Firth, sem Israel e sem os países mais influentes. População e PIB mantêm sinal e significância em todas. O MENA é o caso delicado: sem Israel, a região fica sem adotantes, há separação quase completa e o coeficiente vai para $-19$, que é só onde o algoritmo parou. A regressão de Firth, que penaliza a verossimilhança, resolve a separação e dá $-2{,}76$, perto do $-3{,}20$ original. O efeito é real.
+Reajustei o modelo em sete versões: sem os cinco pioneiros, cujos preditores são posteriores à adoção, com probit, com Firth, sem Israel e sem os países mais influentes. População e PIB mantêm sinal e significância em todas. O MENA é o caso delicado: sem Israel, a região fica sem adotantes, há separação quase completa e o coeficiente vai para $-19$, que é só onde o algoritmo parou. A regressão de Firth, que penaliza a verossimilhança, resolve a separação e dá $-2{,}76$, perto do $-3{,}20$ original. E sem Israel o efeito não some: o Wald falha, com $p=0{,}99$, porque divide infinito por infinito, mas o TRV sobe de 17,2 para 22,5, e Firth dá $-3{,}78$. A direção do efeito não depende de Israel; a magnitude, sim.
 \end{fala}
 \decisoes
 \begin{itemize}
