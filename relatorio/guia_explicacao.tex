@@ -1,0 +1,831 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\AtBeginDocument{\renewcommand{\contentsname}{Sumário}\renewcommand{\tablename}{Tabela}\renewcommand{\figurename}{Figura}}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\graphicspath{{../figuras/}}
+
+\definecolor{ink}{HTML}{14273F}
+\definecolor{ink2}{HTML}{5B6577}
+\definecolor{acc}{HTML}{2E598F}
+\definecolor{mar}{HTML}{824717}
+\definecolor{ver}{HTML}{1C7B5A}
+\definecolor{paper}{HTML}{EEF1F5}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{acc}\thesection}{0.6em}{}[\vspace{-2pt}{\color{ink2}\titlerule[0.4pt]}]
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink2}}{}{0em}{}
+\captionsetup{font=small,labelfont={bf,color=ink}}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small\color{ink2}MLG · Adoção de metas de inflação · Guia explicativo}
+\fancyhead[R]{\small\color{ink2}\thepage}
+
+\newtcolorbox{formula}[1][]{breakable,enhanced,colback=paper,colframe=ink,boxrule=0pt,leftrule=2.5pt,arc=0pt,left=8pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{porque}[1][Por quê?]{breakable,enhanced,colback=mar!5,colframe=mar,boxrule=0pt,leftrule=2.5pt,arc=0pt,left=8pt,right=6pt,top=4pt,bottom=4pt,title={#1},fonttitle=\bfseries\small,coltitle=mar!85!black,colbacktitle=mar!5,attach boxed title to top left={yshift=-2mm},boxed title style={boxrule=0pt,colback=mar!5}}
+\newtcolorbox{resposta}{breakable,enhanced,colback=acc!6,colframe=acc,boxrule=0pt,leftrule=2.5pt,arc=0pt,left=8pt,right=6pt,top=4pt,bottom=4pt}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\Var}{\operatorname{V}}
+\newcommand{\MENA}{MENA}
+
+\begin{document}
+
+%======================================================================
+\begin{titlepage}
+\pagecolor{ink}\color{white}
+\vspace*{2.5cm}
+{\small\color{acc!40!white}\textsc{Modelos Lineares Generalizados · Guia de estudo do trabalho}}\\[18pt]
+{\fontsize{34}{40}\selectfont\bfseries O que leva um país\\[4pt] a adotar metas\\[4pt] de inflação?}\\[22pt]
+{\Large Guia explicativo: passo a passo, com fórmulas, motivos e interpretações}\\[40pt]
+{\color{white!70}\rule{\linewidth}{0.4pt}}\\[8pt]
+\begin{tabular}{@{}l l@{}}
+Resposta & $Y_i=1$ se o país adota o regime de metas (FMI, via Zhang 2025)\\
+Amostra & $n=101$ países com política monetária própria (42 adotantes)\\
+Preditores & médias de 1990--1997, antes da onda de adoções\\
+Modelo & MLG binomial, ligação logit, estimado por IRLS\\
+Ferramentas & R 4.1 (\texttt{glm}, \texttt{car}, \texttt{pROC}, \texttt{logistf}, \texttt{ggplot2}) · \LaTeX\\
+Autor & Igor Lima Millis\\
+Curso & Estatística · Universidade Federal do Espírito Santo (UFES)
+\end{tabular}
+\vfill
+{\small\color{white!70}Este guia acompanha o relatório técnico (\texttt{relatorio.pdf}) e os slides. O relatório diz \emph{o que} foi feito; este guia explica \emph{por que} cada passo foi feito e \emph{como} ler cada número. Todos os valores vêm de \texttt{analise\_mlg.R} (arquivo \texttt{resultados/numeros.txt}).}
+\end{titlepage}
+\pagecolor{white}\color{black}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Como ler este guia}
+
+O trabalho segue as seis etapas de uma análise com MLG. Cada seção deste guia corresponde a uma etapa e tem sempre a mesma estrutura: o \textbf{objetivo}, as \textbf{fórmulas} (quadros cinza), os \textbf{motivos} (quadros ``Por quê?'') e a \textbf{leitura dos resultados} (quadros azuis).
+
+\begin{table}[H]\centering
+\caption{Mapa do trabalho.}
+\begin{tabular}{@{}lll@{}}\toprule
+Etapa & Pergunta que responde & Seção\\\midrule
+0. Dados & quem entra na amostra e por quê & \ref{sec:dados}\\
+1. Análise exploratória & o que os dados já sugerem antes de modelar & \ref{sec:aed}\\
+2. Componentes & qual distribuição, qual preditor, qual ligação & \ref{sec:comp}\\
+3. Estimação & como o R encontra $\hat{\bm\beta}$ & \ref{sec:est}\\
+4. Seleção & quais variáveis e em que forma & \ref{sec:sel}\\
+5. Diagnóstico & o modelo se ajusta bem? há pontos que mandam no resultado? & \ref{sec:ajuste}--\ref{sec:sens}\\
+6. Interpretação & o que os coeficientes dizem sobre os países & \ref{sec:final}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{resposta}
+\textbf{O resultado em uma frase.} Países maiores adotam mais; a renda tem efeito em U invertido (a chance sobe até cerca de US\$~12 mil per capita e depois cai); e o Oriente Médio e Norte da África (\MENA) adota muito menos. O modelo final é
+\[
+\logit(\hat\pi)=-6{,}457-3{,}325\,\text{\MENA}+0{,}441\,\log(\text{pop})+0{,}870\,x-0{,}343\,x^2,\qquad x=\log\text{PIB}_{pc}-8{,}154 .
+\]
+\end{resposta}
+
+%======================================================================
+\section{A pergunta e os dados}\label{sec:dados}
+
+\subsection{A pergunta}
+No regime de metas de inflação o banco central anuncia uma meta numérica e se compromete a persegui-la. Depois da Nova Zelândia (1990), dezenas de países adotaram o regime; outros, inclusive Estados Unidos e Suíça, nunca o adotaram formalmente. Queremos saber \emph{quais características observáveis antes da adoção distinguem os dois grupos}.
+
+\subsection{Quem entra na amostra}
+A base completa tem 156 países (46 adotantes). Saem 61 países \textbf{sem política monetária própria} (zona do euro, economias dolarizadas, uniões monetárias como a do franco CFA) e os que não têm todos os preditores. Sobram $n=101$ países, 42 adotantes (41,6\%).
+
+\begin{porque}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Exclusão dos países sem moeda própria.} Um país da zona do euro não pode escolher metas de inflação: a decisão não existe para ele. Incluí-lo como ``não adota'' misturaria dois mecanismos diferentes e puxaria as estimativas para baixo nos países ricos europeus.
+\item \textbf{Preditores de 1990--1997.} O regime de metas reduz a inflação e muda o crédito e a dívida. Se usássemos valores atuais, estaríamos medindo o \emph{efeito} do regime, não a sua \emph{causa} (causalidade reversa). Medindo antes da onda de adoções, a ordem temporal fica correta.
+\item \textbf{Os cinco pioneiros} (Austrália, Canadá, Nova Zelândia, Reino Unido e Suécia, até 1997) têm preditores medidos já depois de adotar. Por isso há uma análise de sensibilidade sem eles (Seção~\ref{sec:sens}).
+\end{itemize}
+\end{porque}
+
+\subsection{Variáveis}
+\begin{table}[H]\centering\small
+\caption{Variáveis do trabalho (médias de 1990--1997; governança de 1996--1998).}
+\begin{tabularx}{\linewidth}{@{}lXc@{}}\toprule
+Variável & Definição & Sinal esperado\\\midrule
+\texttt{metas} & 1 se adota metas de inflação (até 2024) & resposta\\
+\texttt{log\_pib\_pc} & log do PIB per capita (US\$ de 2015) & $+$\\
+\texttt{log\_inflacao} & $\log(1+\text{inflação}/100)$ & $+$\\
+\texttt{abertura} & exportações + importações, \% PIB & $-$\\
+\texttt{credito\_privado} & crédito bancário ao setor privado, \% PIB & $+$\\
+\texttt{divida\_publica} & dívida pública bruta, \% PIB & $-$\\
+\texttt{governanca} & efetividade do governo (WGI, de $-2{,}5$ a $+2{,}5$) & $+$\\
+\texttt{log\_populacao} & log da população & $+$\\
+\texttt{regiao} & 7 regiões do Banco Mundial & ---\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{porque}[Por que usar logaritmos?]
+PIB, população e inflação são muito assimétricos: poucos países enormes ou com hiperinflação dominariam a escala. O log comprime a cauda e transforma efeitos \emph{multiplicativos} (dobrar a população) em \emph{aditivos} no preditor linear. Por isso o coeficiente de $\log(\text{pop})$ se lê como ``o que acontece ao dobrar a população''. Para a inflação, $\log(1+\text{inflação}/100)$ funciona também com inflação próxima de zero.
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig02_linha_tempo.png}
+\caption{Ano de adoção dos adotantes. A maioria adotou depois de 1997, o que justifica medir os preditores em 1990--1997.}
+\end{figure}
+
+%======================================================================
+\section{Análise exploratória}\label{sec:aed}
+
+\textbf{Objetivo.} Antes de modelar, entender a natureza da resposta, ver quais variáveis separam os grupos, descobrir a \emph{forma} das relações e checar redundâncias entre preditores.
+
+\subsection{Por que não regressão linear?}
+Um modelo linear (MQO) com região, população e PIB gera \textbf{7 probabilidades previstas fora de $[0,1]$} (de $-0{,}09$ a $1{,}10$). Além disso, se $Y\sim\text{Bernoulli}(\pi)$,
+\begin{formula}
+\[
+E(Y)=\pi,\qquad \Var(Y)=\pi(1-\pi).
+\]
+\end{formula}
+A variância depende da média: é máxima em $\pi=0{,}5$ e vai a zero nas pontas.
+
+\begin{porque}
+O MQO supõe variância constante e uma média que pode assumir qualquer valor real. Com resposta 0/1 as duas hipóteses falham por construção: a média é uma probabilidade e a variância muda com ela. O MLG resolve as duas coisas de uma vez: a ligação mantém $\pi$ em $(0,1)$, e a função de variância $V(\mu)=\mu(1-\mu)$ entra nos pesos da estimação.
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{fig03_media_variancia.png}
+\caption{Relação média--variância da Bernoulli e previsões do MQO fora de $[0,1]$.}
+\end{figure}
+
+\subsection{Diferenças entre adotantes e não adotantes}
+Para cada preditor comparamos os grupos com a mediana, o \textbf{d de Cohen} (diferença de médias em desvios-padrão) e o teste de Wilcoxon.
+
+\begin{formula}
+\[
+d=\frac{\bar x_{\text{adota}}-\bar x_{\text{não}}}{s_p},\qquad s_p^2=\frac{(n_1-1)s_1^2+(n_0-1)s_0^2}{n_1+n_0-2}
+\]
+\end{formula}
+
+\begin{table}[H]\centering\small
+\caption{Mediana (IIQ) por grupo, d de Cohen com IC 95\% e $p$ de Wilcoxon.}
+\begin{tabular}{@{}lllcc@{}}\toprule
+Variável & Não adota & Adota & $d$ [IC 95\%] & $p$\\\midrule
+Dívida pública (\% PIB) & 69,65 (65,00) & 43,81 (27,44) & $-0{,}56$ [$-0{,}96$; $-0{,}15$] & 0,003\\
+Governança & $-0{,}51$ (1,29) & $-0{,}15$ (1,41) & 0,53 [0,12; 0,93] & 0,014\\
+log população & 15,79 (2,32) & 16,65 (2,29) & 0,52 [0,12; 0,92] & 0,012\\
+log PIB per capita & 7,53 (1,75) & 8,39 (1,77) & 0,49 [0,09; 0,89] & 0,007\\
+Crédito privado (\% PIB) & 19,68 (25,49) & 24,93 (37,88) & 0,36 [$-0{,}04$; 0,76] & 0,076\\
+Abertura (\% PIB) & 66,02 (43,09) & 57,19 (35,79) & $-0{,}33$ [$-0{,}73$; 0,06] & 0,182\\
+log(1 + inflação) & 0,10 (0,18) & 0,16 (0,45) & 0,25 [$-0{,}14$; 0,65] & 0,049\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{porque}[Por que mediana, d de Cohen e Wilcoxon?]
+As variáveis são assimétricas e têm valores extremos (dívida acima de 200\% do PIB, por exemplo). A mediana e o IIQ não são arrastados por eles, e o Wilcoxon não supõe normalidade. O d de Cohen dá o \emph{tamanho} da diferença numa escala comum, o que permite comparar variáveis medidas em unidades diferentes: $|d|\approx0{,}2$ é pequeno, $0{,}5$ é médio e $0{,}8$ é grande.
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{fig04_diferencas.png}
+\caption{d de Cohen com IC 95\%. Dívida, governança, população e PIB têm efeitos de tamanho médio.}
+\end{figure}
+
+\begin{resposta}
+\textbf{Leitura.} Os adotantes são, em média, mais populosos, mais ricos, mais bem governados e menos endividados. Inflação, abertura e crédito separam pouco os grupos: os intervalos do $d$ cruzam o zero.
+\end{resposta}
+
+\subsection{A forma da relação: proporção de adotantes por quintil}
+Dividir cada preditor em cinco faixas e calcular a proporção de adotantes em cada uma mostra a forma da relação \emph{sem} impor um modelo.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig06_quintis.png}
+\caption{Proporção de adotantes por quintil de cada preditor.}
+\end{figure}
+
+\begin{resposta}
+\textbf{Leitura.} A população tem relação crescente. O PIB per capita sobe e depois cai no último quintil: os países mais ricos adotam menos. Esse é o primeiro sinal do \textbf{U invertido} que o modelo final confirma. Um termo só linear em log PIB não captaria essa queda.
+\end{resposta}
+
+\subsection{Regiões}
+A proporção de adotantes varia muito entre regiões (teste exato de Fisher, $p<0{,}001$). O caso extremo é o Oriente Médio e Norte da África: 1 adotante (Israel) em 17 países, cerca de 6\%.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{fig07_regioes.png}
+\caption{Proporção de adotantes por região; a linha vertical é a proporção geral (42\%).}
+\end{figure}
+
+\subsection{Correlação e multicolinearidade}
+\begin{formula}
+\[
+\text{VIF}_j=\frac{1}{1-R_j^2},
+\]
+onde $R_j^2$ vem da regressão do preditor $j$ sobre os demais.
+\end{formula}
+A maior correlação é entre log PIB e governança ($r=0{,}79$). Com os sete preditores, o maior VIF é 3,43 (governança), abaixo do limite usual de 5.
+
+\begin{porque}[Por que olhar a correlação agora?]
+Duas variáveis muito correlacionadas competem pela mesma informação. No modelo, uma ``rouba'' o efeito da outra, e os erros-padrão aumentam. Saber de antemão que PIB e governança andam juntos explica por que, mais adiante, as duas empatam como quarta variável e não faz sentido usar as duas.
+\end{porque}
+
+%======================================================================
+\section{Os três componentes do MLG}\label{sec:comp}
+
+\textbf{Objetivo.} Especificar o modelo: a distribuição da resposta (componente aleatório), a combinação linear dos preditores (componente sistemático) e a função que liga os dois.
+
+\subsection{Componente aleatório: Bernoulli na família exponencial}
+A densidade de um MLG tem a forma
+\begin{formula}
+\[
+f(y;\theta,\phi)=\exp\Big\{\frac{y\theta-b(\theta)}{\phi}+c(y,\phi)\Big\},\qquad E(Y)=b'(\theta),\qquad \Var(Y)=\phi\,b''(\theta).
+\]
+Para a Bernoulli:
+\[
+f(y;\pi)=\pi^y(1-\pi)^{1-y}=\exp\Big\{y\log\frac{\pi}{1-\pi}+\log(1-\pi)\Big\}
+\]
+\[
+\theta=\log\frac{\pi}{1-\pi},\qquad b(\theta)=\log(1+e^\theta),\qquad \phi=1,\qquad V(\mu)=\mu(1-\mu).
+\]
+\end{formula}
+
+\begin{porque}
+Escrever a Bernoulli na família exponencial mostra três coisas usadas no resto do trabalho: (i) $b'(\theta)=e^\theta/(1+e^\theta)=\pi$; (ii) $b''(\theta)=\pi(1-\pi)$ é a função de variância; (iii) o parâmetro de dispersão é \emph{fixo} em $\phi=1$, então não há nada a estimar além de $\bm\beta$.
+\end{porque}
+
+\subsection{Componente sistemático}
+\[
+\eta_i=\mathbf{x}_i^\top\bm\beta=\beta_0+\beta_1x_{i1}+\dots+\beta_px_{ip}.
+\]
+
+\subsection{Função de ligação}
+\begin{formula}
+\[
+g(\pi_i)=\eta_i,\qquad
+\text{logit: } \log\frac{\pi}{1-\pi};\qquad
+\text{probit: } \Phi^{-1}(\pi);
+\]
+\[
+\text{cloglog: } \log\{-\log(1-\pi)\};\qquad
+\text{Cauchy: } \tan\{\pi(\pi_i-\tfrac12)\}.
+\]
+\end{formula}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\linewidth]{fig10_ligacoes.png}
+\caption{As quatro ligações para resposta binária. Todas levam $\eta\in\mathbb{R}$ para $\pi\in(0,1)$; diferem nas caudas e na simetria.}
+\end{figure}
+
+\begin{porque}[Por que começar pelo logit?]
+\begin{itemize}[leftmargin=*,nosep]
+\item É a \textbf{ligação canônica} ($\eta=\theta$). Com ela, $\mathbf{X}^\top\mathbf{y}$ é estatística suficiente, a log-verossimilhança é côncava e o IRLS coincide com Newton--Raphson.
+\item A interpretação é direta: $e^{\beta_j}$ é uma \textbf{razão de chances}.
+\item Probit e logit quase não se distinguem com $n=101$. A cloglog é assimétrica e serve quando o evento é raro. A Cauchy tem caudas pesadas. As quatro são comparadas na seleção (Seção~\ref{sec:sel}).
+\end{itemize}
+\end{porque}
+
+%======================================================================
+\section{Estimação: máxima verossimilhança e IRLS}\label{sec:est}
+
+\textbf{Objetivo.} Entender o que o \texttt{glm()} faz por dentro. O trabalho reimplementa o algoritmo e compara o resultado com o do R.
+
+\begin{formula}
+\textbf{Log-verossimilhança, escore e informação:}
+\[
+\ell(\bm\beta)=\sum_{i=1}^n\big[y_i\log\pi_i+(1-y_i)\log(1-\pi_i)\big],\qquad
+\mathbf U(\bm\beta)=\frac{\partial\ell}{\partial\bm\beta}=\mathbf X^\top(\mathbf y-\bm\pi),\qquad
+\mathcal I(\bm\beta)=\mathbf X^\top\mathbf W\mathbf X,
+\]
+com $\mathbf W=\operatorname{diag}\{\pi_i(1-\pi_i)\}$.
+
+\textbf{IRLS (mínimos quadrados reponderados iterativamente):} a partir de $\bm\beta^{(m)}$,
+\[
+z_i^{(m)}=\eta_i^{(m)}+\frac{y_i-\pi_i^{(m)}}{\pi_i^{(m)}(1-\pi_i^{(m)})},\qquad
+\bm\beta^{(m+1)}=\big(\mathbf X^\top\mathbf W^{(m)}\mathbf X\big)^{-1}\mathbf X^\top\mathbf W^{(m)}\mathbf z^{(m)}.
+\]
+\textbf{Erros-padrão:} $\widehat{\operatorname{Cov}}(\hat{\bm\beta})=(\mathbf X^\top\hat{\mathbf W}\mathbf X)^{-1}$.
+\end{formula}
+
+\begin{porque}[De onde vem o IRLS]
+A equação $\mathbf U(\bm\beta)=\mathbf 0$ não tem solução fechada, porque $\bm\pi$ depende de $\bm\beta$ de forma não linear. O método de Newton (escore de Fisher) atualiza $\bm\beta^{(m+1)}=\bm\beta^{(m)}+\mathcal I^{-1}\mathbf U$. Reorganizando os termos, cada passo vira uma regressão de mínimos quadrados ponderados da ``resposta ajustada'' $\mathbf z$ em $\mathbf X$, com pesos $\mathbf W$. A cada passo os pesos mudam: daí o nome. Observações com $\pi_i$ perto de 0 ou 1 têm peso pequeno, porque sua variância é pequena, mas a correção $(y-\pi)/\{\pi(1-\pi)\}$ pode ser grande.
+\end{porque}
+
+\begin{table}[H]\centering
+\caption{Deviance ao longo das iterações do IRLS (modelo final), partindo de $\bm\beta=\mathbf 0$, isto é, $\pi_i=0{,}5$ e $D=101\times2\log2$.}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Iteração & 0 & 1 & 2 & 3 & 4 em diante\\\midrule
+Deviance & 140,016 & 101,114 & 98,556 & 98,406 & 98,404\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\linewidth]{fig13_irls.png}
+\caption{Convergência do IRLS: a deviance estabiliza em 4 iterações.}
+\end{figure}
+
+\begin{resposta}
+\textbf{Leitura.} O IRLS escrito à mão converge em poucas iterações, e a maior diferença entre os seus coeficientes e os do \texttt{glm()} é $2{,}2\times10^{-9}$. Ou seja, o \texttt{glm()} faz exatamente o que as fórmulas acima descrevem.
+\end{resposta}
+
+%======================================================================
+\section{Deviance, AIC, BIC e o teste da razão de verossimilhanças}
+
+\textbf{Objetivo.} Ter réguas para comparar modelos. Todo o percurso de seleção usa estas medidas.
+
+\begin{formula}
+\[
+D=2\big[\ell(\text{saturado})-\ell(\hat{\bm\beta})\big]
+\;\overset{\text{Bernoulli}}{=}\;-2\sum_{i=1}^n\big[y_i\log\hat\pi_i+(1-y_i)\log(1-\hat\pi_i)\big]=-2\ell(\hat{\bm\beta})
+\]
+\[
+\text{TRV}=D_{\text{reduzido}}-D_{\text{completo}}\;\overset{a}{\sim}\;\chi^2_{\,p_c-p_r},\qquad
+\text{AIC}=-2\ell+2p,\qquad \text{BIC}=-2\ell+p\log n .
+\]
+\end{formula}
+
+Para o modelo final: $\ell=-49{,}202$, logo $D=98{,}40$; com $p=5$, $\text{AIC}=98{,}40+10=108{,}40$ e $\text{BIC}=98{,}40+5\log101=121{,}48$.
+
+\begin{porque}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Por que $\ell(\text{saturado})=0$:} com dados 0/1, o modelo saturado põe $\hat\pi_i=y_i$, e $\log 1=0$. Assim a deviance é só $-2\ell$.
+\item \textbf{A deviance sozinha não mede o ajuste} quando a resposta é binária: com um ensaio por observação, $D$ não tem distribuição $\chi^2_{n-p}$. Por isso o ajuste é avaliado com Hosmer--Lemeshow, envelope e resíduos (Seções~\ref{sec:ajuste} e \ref{sec:diag}).
+\item \textbf{A diferença de deviances} entre modelos encaixados, por outro lado, tem distribuição $\chi^2$ aproximada: é o TRV, que usamos em toda a seleção.
+\item \textbf{AIC e BIC} penalizam parâmetros. O BIC penaliza mais ($\log 101\approx4{,}6$ por parâmetro, contra 2 do AIC) e por isso prefere modelos menores.
+\end{itemize}
+\end{porque}
+
+%======================================================================
+\section{Seleção do modelo: o percurso}\label{sec:sel}
+
+\textbf{Objetivo.} Escolher variáveis e forma funcional, partindo do modelo nulo ($D=137{,}14$, 100 gl; AIC $139{,}14$). O percurso segue o script \texttt{mlgtrabalho.R}: entrar uma variável por vez, comparar por deviance e AIC e confirmar com o TRV.
+
+\subsection{Passo 1: uma variável por vez}
+\begin{table}[H]\centering\small
+\caption{Modelos com um preditor.}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Preditor & $p$ & $D$ & gl & AIC & BIC\\\midrule
+região & 7 & 113,76 & 94 & 127,76 & 146,06\\
+dívida pública & 2 & 123,86 & 99 & 127,86 & 133,09\\
+log população & 2 & 130,58 & 99 & 134,58 & 139,81\\
+governança & 2 & 130,60 & 99 & 134,60 & 139,83\\
+log PIB pc & 2 & 131,44 & 99 & 135,44 & 140,67\\
+crédito privado & 2 & 133,95 & 99 & 137,95 & 143,18\\
+abertura & 2 & 134,05 & 99 & 138,05 & 143,28\\
+log inflação & 2 & 135,59 & 99 & 139,59 & 144,82\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{resposta}
+\textbf{Leitura.} A região derruba mais a deviance, mas gasta 6 parâmetros. A dívida chega quase ao mesmo AIC com um único parâmetro (queda de $13{,}28$ com 1 gl, $p<0{,}001$). As duas seguem como candidatas.
+\end{resposta}
+
+\subsection{Passos 2 a 5: pares, terceira e quarta variáveis}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Passo 2.} Entre os pares com a dívida, \textit{dívida + região} tem a menor deviance ($107{,}63$) e o menor AIC ($123{,}63$).
+\item \textbf{Passo 3.} TRV de \textit{região} contra \textit{dívida + região}: $113{,}76-107{,}63=6{,}12$, 1 gl, $p=0{,}013$. A dívida fica.
+\item \textbf{Passo 4.} A log população é a melhor terceira variável: $D=101{,}47$; TRV $=6{,}16$, $p=0{,}013$.
+\item \textbf{Passo 5.} Como quarta variável, log PIB ($D=96{,}31$) e governança ($D=96{,}60$) empatam. É o que a correlação de 0,79 já anunciava. Ficamos com o PIB: ele é medido na mesma janela de 1990--1997 (a governança só existe a partir de 1996) e tem leitura mais direta.
+\end{itemize}
+
+\subsection{Passo 6: a dívida perde força}
+\begin{table}[H]\centering\small
+\caption{TRV ao longo do percurso.}
+\begin{tabular}{@{}lccc@{}}\toprule
+Comparação & TRV & gl & $p$\\\midrule
+nulo $\to$ + dívida & 13,28 & 1 & $<0{,}001$\\
+região $\to$ + dívida & 6,12 & 1 & 0,013\\
+dívida + região $\to$ + log pop. & 6,16 & 1 & 0,013\\
+dív. + reg. + pop. $\to$ + log PIB & 5,16 & 1 & 0,023\\
+\textbf{dívida, dado reg. + pop. + PIB} & \textbf{2,54} & 1 & \textbf{0,111}\\
+dívida, dado reg. + pop. + gov. & 3,31 & 1 & 0,069\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{porque}[Por que uma variável significativa sozinha deixa de ser?]
+O TRV mede a contribuição de uma variável \emph{dado o que já está no modelo}. Sozinha, a dívida capta tudo o que está associado a ela, inclusive o nível de desenvolvimento. Quando o PIB entra, a parte da informação que os dois compartilham passa a ser explicada pelo PIB, e o que sobra para a dívida ($2{,}54$) não é distinguível do acaso. Isso não é contradição: é a diferença entre efeito marginal e efeito condicional.
+\end{porque}
+
+O modelo passa a ser $\texttt{metas}\sim\texttt{regiao}+\texttt{log\_populacao}+\texttt{log\_pib\_pc}$ ($D=98{,}84$; AIC $116{,}84$).
+
+\subsection{Passo 7: linearidade no logit e forma da renda}
+O MLG supõe que cada preditor contínuo entra \emph{linearmente na escala do logit}. Os quintis já sugeriam uma queda da adoção no topo da renda. Testamos três alternativas ao termo linear:
+
+\begin{table}[H]\centering\small
+\caption{Testes de forma funcional.}
+\begin{tabular}{@{}lcc@{}}\toprule
+Teste & Estatística & $p$\\\midrule
+Quadrático em log PIB contra linear (TRV) & 6,03 & 0,014\\
+Spline natural (3 gl) contra linear (TRV) & 6,02 & 0,049\\
+Box--Tidwell para log PIB ($z$) & $-2{,}28$ & 0,023\\
+Quadrático em log pop. (dado o PIB quadrático) & 1,61 & 0,205\\
+Box--Tidwell para log pop. ($z$) & $-1{,}19$ & 0,236\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{porque}[Como cada teste funciona]
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Quadrático:} acrescenta $x^2$. Se a curvatura é real, a deviance cai mais do que o acaso explicaria.
+\item \textbf{Spline natural:} deixa a curva livre, com 3 gl. Ele dá praticamente a mesma deviance que o quadrático ($92{,}83$ contra $92{,}81$) gastando um parâmetro a mais, então a parábola já captura a forma.
+\item \textbf{Box--Tidwell:} acrescenta $x\log x$. Um coeficiente significativo indica que $x$ precisaria de uma potência diferente de 1.
+\item \textbf{Resíduos parciais} (Figura~\ref{fig:parc}): $r_{ij}=\hat\beta_jx_{ij}+(y_i-\hat\pi_i)/\{\hat\pi_i(1-\hat\pi_i)\}$. Se a suavização se curva, o termo linear é insuficiente.
+\end{itemize}
+Os três testes concordam para o PIB e nenhum rejeita a linearidade da população.
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig11_residuos_parciais.png}
+\caption{Resíduos parciais: a curva do log PIB se dobra; a da população é aproximadamente reta.}\label{fig:parc}
+\end{figure}
+
+\begin{porque}[Por que centralizar o PIB antes de elevar ao quadrado]
+Sem centralizar, $\log\text{PIB}$ e $(\log\text{PIB})^2$ têm correlação de $0{,}997$: são quase a mesma coluna, e os erros-padrão incham. Usando $x=\log\text{PIB}-8{,}154$ (a média, US\$~3,5 mil), a correlação cai para $0{,}399$. O ajuste é idêntico, mas agora $\beta_1$ tem leitura própria: é a inclinação \emph{no país de renda média}.
+\end{porque}
+
+\subsection{Passo 8: agrupamento das regiões}
+Com o PIB quadrático, os coeficientes das regiões (referência: Leste Asiático) mostram que só o \MENA{} se afasta claramente ($-2{,}88$, EP $1{,}20$). As outras ficam a menos de dois erros-padrão de zero.
+
+\begin{table}[H]\centering\small
+\caption{Agrupamentos de região (todos com log pop. e PIB quadrático). TRV contra as 7 regiões.}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Regiões & $p$ & $D$ & AIC & BIC & TRV (gl) & $p$\\\midrule
+7 regiões & 10 & 92,81 & 112,81 & 138,96 & --- & ---\\
+4 grupos (script) & 7 & 104,32 & 118,32 & 136,62 & 11,51 (3) & 0,009\\
+3 grupos: \MENA{} / Europa+AmN / demais & 6 & 96,15 & 108,15 & 123,84 & 3,33 (4) & 0,504\\
+\textbf{2 grupos: \MENA{} / demais} & \textbf{5} & \textbf{98,40} & \textbf{108,40} & \textbf{121,48} & 5,59 (5) & 0,348\\
+sem região & 4 & 117,32 & 125,32 & 135,78 & 24,50 (6) & $<0{,}001$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{porque}[Por que só um indicador do \MENA]
+\begin{itemize}[leftmargin=*,nosep]
+\item O agrupamento em 4 grupos junta o \MENA{} (6\% de adotantes) com a África Subsaariana (24\%), regiões com comportamento diferente; o TRV rejeita a junção ($p=0{,}009$).
+\item Reduzir as 7 regiões a \MENA/demais não é rejeitado ($p=0{,}348$): as 5 restrições juntas custam pouca deviance.
+\item Entre 2 e 3 grupos, o TRV ($2{,}26$; $p=0{,}133$) não justifica o terceiro grupo, e o BIC prefere 2 grupos.
+\item Tirar a região inteira é rejeitado ($p<0{,}001$). O \MENA{} é um efeito real.
+\end{itemize}
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{fig12_regioes_coef.png}
+\caption{Coeficientes das regiões com IC 95\%: só o \MENA{} se destaca.}
+\end{figure}
+
+\subsection{Passo 9: termos omitidos, interações e ligação}
+Sobre o modelo final testamos, um por vez, tudo o que ficou de fora:
+
+\begin{table}[H]\centering\small
+\caption{Termos acrescentados ao modelo final (AIC $108{,}40$).}
+\begin{tabular}{@{}lccc@{}}\toprule
+Termo & queda em $D$ & AIC & $p$\\\midrule
++ dívida pública & 2,20 & 108,20 & 0,138\\
++ governança & 0,16 & 110,25 & 0,693\\
++ abertura & 1,82 & 108,59 & 0,178\\
++ crédito privado & 1,37 & 109,04 & 0,243\\
++ log inflação & 0,32 & 110,08 & 0,571\\
++ indicador Europa e Ásia Central & 3,69 & 106,71 & 0,055\\
+\MENA{} $\times$ log pop. & 0,38 & 110,03 & 0,538\\
+\MENA{} $\times$ PIB & 2,35 & 108,06 & 0,126\\
+log pop. $\times$ PIB & 0,66 & 109,75 & 0,418\\
++ (log pop.)$^2$ & 1,95 & 108,46 & 0,163\\
++ PIB$^3$ & 0,66 & 109,74 & 0,416\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{resposta}
+\textbf{Leitura.} Nenhum termo é significativo a 5\%. O caso mais próximo é o indicador da Europa e Ásia Central ($p=0{,}055$, AIC um pouco menor). Mas o BIC aumenta ($122{,}40$ contra $121{,}48$), o efeito é fraco e o modelo sem ele é mais parcimonioso. Ele fica de fora, e a escolha é registrada como uma decisão de parcimônia.
+\end{resposta}
+
+\textbf{Ligação.} No modelo final: logit $D=98{,}40$, probit $98{,}60$, cloglog $99{,}37$, Cauchy $97{,}30$. A diferença máxima de AIC é de 2 pontos, e o teste de Pregibon (que acrescenta $\hat\eta^2$) não indica erro de ligação ($p=0{,}650$). O logit fica, pela interpretação em razões de chances.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig14_percurso.png}
+\caption{O percurso em AIC e BIC: do modelo nulo ao modelo final de 5 parâmetros.}
+\end{figure}
+
+%======================================================================
+\section{O modelo final e sua interpretação}\label{sec:final}
+
+\begin{formula}
+\[
+\logit(\pi_i)=\beta_0+\beta_1\,\text{\MENA}_i+\beta_2\log(\text{pop}_i)+\beta_3x_i+\beta_4x_i^2,\qquad x_i=\log\text{PIB}_{pc,i}-8{,}154
+\]
+\end{formula}
+
+\begin{table}[H]\centering\small
+\caption{Coeficientes do modelo final. RC = razão de chances ($e^{\hat\beta}$), com IC 95\% de perfil.}
+\begin{tabular}{@{}lrrrcl@{}}\toprule
+Termo & $\hat\beta$ & EP & $z$ & $p$ (TRV) & RC [IC 95\%]\\\midrule
+Intercepto & $-6{,}457$ & 2,373 & $-2{,}72$ & --- & ---\\
+\MENA & $-3{,}325$ & 1,083 & $-3{,}07$ & $<0{,}001$ & 0,036 [0,002; 0,203]\\
+log população & 0,441 & 0,150 & 2,95 & 0,002 & 1,555 [1,177; 2,131]\\
+$x$ (log PIB centralizado) & 0,870 & 0,234 & 3,71 & $<0{,}001$ & 2,386 [1,557; 3,940]\\
+$x^2$ & $-0{,}343$ & 0,141 & $-2{,}43$ & 0,011 & 0,710 [0,530; 0,926]\\\bottomrule
+\end{tabular}
+\end{table}
+
+TRV global contra o nulo: $G=137{,}14-98{,}40=38{,}74$, 4 gl, $p=7{,}9\times10^{-8}$. GVIFs entre 1,02 e 1,51: sem colinearidade.
+
+\begin{porque}[Como ler um coeficiente do logit]
+$\beta_j$ é a variação no \emph{log da chance} quando $x_j$ aumenta uma unidade, com o resto fixo. Exponenciando, $e^{\beta_j}$ é o fator que \emph{multiplica a chance} $\pi/(1-\pi)$. Não é o fator que multiplica a probabilidade: o efeito sobre $\pi$ depende de onde o país está na curva, e é máximo perto de $\pi=0{,}5$, onde $\partial\pi/\partial x_j=\beta_j\pi(1-\pi)$.
+\end{porque}
+
+\subsection{\MENA}
+$e^{-3{,}325}=0{,}036$: com população e renda iguais, a chance de adotar no \MENA{} é cerca de \textbf{28 vezes menor} ($1/0{,}036$). O IC é largo porque há um único adotante na região (Israel).
+
+\subsection{População}
+Como a variável está em log, dobrar a população soma $\beta_2\log2$ ao logit:
+\begin{formula}
+\[
+\text{RC}_{\text{dobrar pop.}}=e^{0{,}4413\times\log 2}=2^{0{,}4413}=1{,}36 .
+\]
+\end{formula}
+Dobrar a população multiplica a chance de adotar por 1,36, com renda e região fixas.
+
+\subsection{Renda: o U invertido}
+Com o termo quadrático, o efeito da renda \emph{depende do nível de renda}:
+\begin{formula}
+\[
+\frac{\partial\,\logit(\pi)}{\partial\log\text{PIB}}=\beta_3+2\beta_4x
+\qquad\Longrightarrow\qquad
+x^\star=-\frac{\beta_3}{2\beta_4}=\frac{0{,}8696}{2\times0{,}3428}=1{,}268
+\]
+\[
+\log\text{PIB}^\star=8{,}154+1{,}268=9{,}422\quad\Longrightarrow\quad \text{PIB}^\star=e^{9{,}422}\approx\text{US\$}~12{,}4\text{ mil}.
+\]
+\end{formula}
+
+\begin{table}[H]\centering\small
+\caption{Razão de chances para um aumento de 10\% no PIB per capita, por nível de renda.}
+\begin{tabular}{@{}lccccc@{}}\toprule
+PIB per capita & US\$ 1,1 mil & US\$ 3,0 mil & US\$ 8,1 mil & US\$ 22 mil & US\$ 60 mil\\\midrule
+RC (+10\%) & 1,172 & 1,097 & 1,028 & 0,963 & 0,902\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{resposta}
+\textbf{Leitura.} Entre os países pobres e de renda média, ficar mais rico aumenta a chance de adotar metas. A partir de US\$~12,4 mil o efeito se inverte: 20 países da amostra estão acima do vértice, e metade deles não adotou: Estados Unidos, Suíça, Dinamarca, Singapura, Bahamas e cinco países do Golfo. Uma interpretação econômica plausível é que esses países já tinham credibilidade monetária ou outra âncora (a Dinamarca, por exemplo, ancora a moeda no euro) e não precisavam de um regime formal. Isso é uma hipótese, não algo que o modelo testa.
+
+O RC de $2{,}386$ para $x$ vale \emph{apenas no país de renda média} ($x=0$), e por isso é melhor ler a renda pela tabela acima ou pela Figura~\ref{fig:efeitos}.
+\end{resposta}
+
+\textbf{Intercepto.} $\beta_0$ é o logit quando $\text{\MENA}=0$, $x=0$ e $\log(\text{pop})=0$, isto é, com população de uma pessoa. Não tem interpretação substantiva; serve só para posicionar a curva.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.9\linewidth]{fig15_razoes_chances.png}
+\caption{Razões de chances com IC 95\% (escala log).}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig16_efeitos.png}
+\caption{Probabilidade prevista com faixa de confiança: o U invertido na renda e o crescimento com a população.}\label{fig:efeitos}
+\end{figure}
+
+%======================================================================
+\section{Qualidade do ajuste}\label{sec:ajuste}
+
+\textbf{Objetivo.} Verificar se as probabilidades previstas batem com as frequências observadas (\emph{calibração}) e se o modelo separa adotantes de não adotantes (\emph{discriminação}).
+
+\subsection{Calibração: Hosmer--Lemeshow}
+\begin{formula}
+Ordenam-se os países por $\hat\pi$ e formam-se $g=10$ grupos. Em cada grupo $k$, com $m_k$ países, $O_k$ adotantes observados e $E_k=\sum\hat\pi_i$ esperados:
+\[
+\text{HL}=\sum_{k=1}^{g}\frac{(O_k-E_k)^2}{E_k\,(1-E_k/m_k)}\;\overset{a}{\sim}\;\chi^2_{g-2}.
+\]
+\end{formula}
+
+\begin{table}[H]\centering\small
+\caption{Hosmer--Lemeshow: observados e esperados por decil de $\hat\pi$.}
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+Decil & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\midrule
+$O_k$ & 0 & 2 & 0 & 3 & 3 & 3 & 6 & 9 & 9 & 7\\
+$E_k$ & 0,41 & 0,80 & 1,31 & 2,40 & 3,47 & 4,54 & 5,67 & 6,93 & 7,82 & 8,66\\\bottomrule
+\end{tabular}
+\end{table}
+
+$\text{HL}=10{,}36$, 8 gl, $p=0{,}241$: não há evidência de má calibração.
+
+\begin{porque}[Por que HL e não a deviance]
+Com resposta 0/1, a deviance não tem distribuição $\chi^2_{n-p}$ (Seção 6). O HL contorna o problema agrupando países com $\hat\pi$ parecido: em cada grupo há vários ``ensaios'', e a comparação observado--esperado volta a ter distribuição aproximadamente $\chi^2$. Pela mesma razão, $X^2/\text{gl}=101{,}93/96=1{,}06$ não serve como teste de superdispersão com dados binários: com um ensaio por país, a superdispersão nem é identificável.
+\end{porque}
+
+\subsection{Medidas resumo}
+\begin{table}[H]\centering\small
+\caption{Medidas de ajuste do modelo final.}
+\begin{tabular}{@{}lll@{}}\toprule
+Medida & Valor & Leitura\\\midrule
+$R^2$ de McFadden $1-\ell/\ell_0$ & 0,282 & entre 0,2 e 0,4 já é considerado bom ajuste\\
+$R^2$ de Nagelkerke & 0,429 & versão reescalada para ir até 1\\
+Brier $\frac1n\sum(y_i-\hat\pi_i)^2$ & 0,158 & o nulo tem 0,243\\
+AUC (IC 95\%) & 0,840 [0,760; 0,920] & discriminação boa\\
+AUC \emph{leave-one-out} & 0,799 & quase não cai fora da amostra\\
+Acurácia (corte 0,5) & 0,792 & sens.\ 0,714; espec.\ 0,847\\
+Acurácia LOO (corte 0,5) & 0,762 & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{porque}[Por que a validação \emph{leave-one-out}]
+O modelo foi escolhido olhando para os mesmos 101 países, então as medidas dentro da amostra são otimistas. No LOO cada país é previsto por um modelo ajustado \emph{sem ele}. A AUC cai de 0,84 para 0,80: há algum otimismo, mas pequeno, o que indica que o modelo não está superajustado.
+\end{porque}
+
+\begin{porque}[O que é a AUC]
+A AUC é a probabilidade de que um adotante sorteado ao acaso receba $\hat\pi$ maior que um não adotante sorteado ao acaso. Vale 0,5 para um modelo inútil e 1 para separação perfeita. Ela não depende de um ponto de corte.
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig17_roc_calibracao.png}
+\caption{Curva ROC (com LOO) e calibração por decil.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig18_classificacao.png}
+\caption{Probabilidade prevista por país. Matriz de confusão no corte 0,5: VN 50, FP 9, FN 12, VP 30.}
+\end{figure}
+
+%======================================================================
+\section{Diagnóstico: resíduos e influência}\label{sec:diag}
+
+\textbf{Objetivo.} Procurar sinais de que o modelo está mal especificado e países que, sozinhos, mudam as conclusões.
+
+\subsection{Tipos de resíduo}
+\begin{formula}
+\[
+r^P_i=\frac{y_i-\hat\pi_i}{\sqrt{\hat\pi_i(1-\hat\pi_i)}},\qquad
+r^D_i=\operatorname{sinal}(y_i-\hat\pi_i)\sqrt{d_i},\qquad
+r^{D*}_i=\frac{r^D_i}{\sqrt{1-h_{ii}}}
+\]
+\[
+\text{quantílico aleatorizado: } u_i\sim\mathcal U\big(F(y_i-1;\hat\pi_i),\,F(y_i;\hat\pi_i)\big),\qquad r^Q_i=\Phi^{-1}(u_i)
+\]
+\end{formula}
+Aqui $d_i$ é a contribuição de cada país para a deviance, $h_{ii}$ é a alavancagem e $F$ é a função de distribuição da Bernoulli.
+
+\begin{porque}[Por que o resíduo quantílico]
+Com $y\in\{0,1\}$, os resíduos de Pearson e de deviance ficam em duas faixas (uma para os zeros e outra para os uns) e nunca parecem normais, mesmo com o modelo correto. O resíduo quantílico (Dunn e Smyth, 1996) sorteia um ponto uniforme dentro do ``degrau'' da distribuição acumulada e o leva para a normal. Se o modelo estiver certo, $r^Q\sim N(0,1)$ exatamente, e aí gráficos e testes de normalidade voltam a ter sentido.
+\end{porque}
+
+\begin{resposta}
+\textbf{Leitura.} Shapiro--Wilk do resíduo quantílico: $W=0{,}986$, $p=0{,}342$, compatível com normalidade. Apenas 3 países têm $|r^{D*}|>2$ (Israel, Uganda e Estados Unidos; máximo $2{,}39$), o esperado para 5\% de 101. Nos resíduos contra as covariáveis não sobra tendência.
+\end{resposta}
+
+\subsection{Envelope simulado}
+\begin{formula}
+Repetir $B=500$ vezes: gerar $y^*_i\sim\text{Bernoulli}(\hat\pi_i)$, reajustar o modelo e guardar os $|r^{D*}|$ ordenados. Para cada posição, as simulações dão uma faixa (mínimo--máximo e 2,5\%--97,5\%). Os resíduos observados devem cair dentro dela.
+\end{formula}
+
+\begin{porque}
+Para dados binários não sabemos a distribuição exata dos resíduos. O envelope a obtém por simulação \emph{a partir do próprio modelo ajustado}: se os dados tivessem sido gerados por ele, os resíduos se comportariam como nas simulações. Pontos fora da faixa indicam distribuição ou ligação inadequadas.
+\end{porque}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig19_envelope_qq.png}
+\caption{Envelope simulado (500 réplicas) e QQ-plot do resíduo quantílico. Nenhum ponto sai da faixa.}
+\end{figure}
+
+\subsection{Alavancagem e influência}
+\begin{formula}
+\[
+\mathbf H=\mathbf W^{1/2}\mathbf X(\mathbf X^\top\mathbf W\mathbf X)^{-1}\mathbf X^\top\mathbf W^{1/2},\qquad
+D_i^{\text{Cook}}=\frac{(r^P_i)^2\,h_{ii}}{p\,(1-h_{ii})^2},\qquad
+\text{DFBETAS}_{ij}=\frac{\hat\beta_j-\hat\beta_{j(i)}}{\text{EP}_{(i)}(\hat\beta_j)}
+\]
+Cortes usuais: $h_{ii}>2p/n=0{,}099$; Cook $>4/n=0{,}040$; $|\text{DFBETAS}|>2/\sqrt n=0{,}199$.
+\end{formula}
+
+\begin{porque}[Alavancagem $\times$ resíduo $\times$ influência]
+Alavancagem é ter covariáveis incomuns (Islândia, muito pequena e rica; Índia, enorme). Resíduo grande é ser mal previsto. Influência, medida pela distância de Cook, combina as duas coisas: um país influente é mal previsto \emph{e} incomum, e por isso a sua retirada move os coeficientes.
+\end{porque}
+
+\begin{table}[H]\centering\small
+\caption{Os países mais influentes.}
+\begin{tabular}{@{}lccccc@{}}\toprule
+País & metas & $\hat\pi$ & $h$ & Cook & $r^{D*}$\\\midrule
+Israel & 1 & 0,072 & 0,079 & 0,241 & 2,39\\
+Estados Unidos & 0 & 0,896 & 0,066 & 0,132 & $-2{,}20$\\
+Uganda & 1 & 0,080 & 0,048 & 0,122 & 2,30\\
+China & 0 & 0,835 & 0,080 & 0,096 & $-1{,}98$\\
+Suíça & 0 & 0,513 & 0,198 & 0,065 & $-1{,}34$\\
+Islândia & 1 & 0,310 & 0,115 & 0,065 & 1,63\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{resposta}
+\textbf{Leitura.} Os três maiores Cook são ``surpresas'' do modelo: Israel e Uganda adotaram com $\hat\pi$ baixo; os Estados Unidos não adotaram com $\hat\pi$ alto. Mesmo assim, o maior Cook ($0{,}241$) está muito abaixo da mediana da $F(5,96)$, $0{,}876$, o critério de influência forte. O maior DFBETAS é o de Israel sobre o \MENA{} ($0{,}646$). Faz sentido: Israel é o único adotante da região, e é ele que impede o coeficiente de ir a $-\infty$ (próxima seção).
+\end{resposta}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig22_influencia.png}
+\caption{Alavancagem, resíduo e distância de Cook.}
+\end{figure}
+
+%======================================================================
+\section{Análise de sensibilidade}\label{sec:sens}
+
+\textbf{Objetivo.} Verificar se as conclusões dependem de decisões específicas ou de poucos países.
+
+\begin{table}[H]\centering\small
+\caption{Coeficientes sob ajustes alternativos.}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Ajuste & $n$ & \MENA & log pop. & $x$ & $x^2$\\\midrule
+Modelo final & 101 & $-3{,}33$ & 0,44 & 0,87 & $-0{,}34$\\
+Sem os 5 pioneiros & 96 & $-3{,}16$ & 0,41 & 0,75 & $-0{,}39$\\
+Probit (coef.\ $\times$ 1,6) & 101 & $-3{,}04$ & 0,41 & 0,82 & $-0{,}32$\\
+Firth (verossimilhança penalizada) & 101 & $-2{,}88$ & 0,41 & 0,82 & $-0{,}32$\\
+Sem Israel & 100 & $-19{,}04$ & 0,46 & 0,84 & $-0{,}37$\\
+Sem os 3 maiores Cook & 98 & $-19{,}22$ & 0,57 & 1,12 & $-0{,}44$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{porque}[Por que o \MENA{} vai a $-19$ sem Israel]
+Sem Israel, \emph{nenhum} país do \MENA{} adota metas. Há \textbf{separação quase completa}: a verossimilhança continua aumentando à medida que $\beta_{\text{\MENA}}\to-\infty$, porque o modelo pode prever $\hat\pi=0$ para toda a região. O $-19$ é apenas onde o algoritmo parou (com EP enorme), não uma estimativa. A regressão de \textbf{Firth} penaliza a verossimilhança com $\tfrac12\log|\mathcal I(\bm\beta)|$, o que mantém o estimador finito mesmo com separação. Ela dá $-2{,}88$, próximo do modelo final. Ou seja, o efeito \MENA{} é forte e não é um artefato.
+\end{porque}
+
+\begin{resposta}
+\textbf{Leitura.} Sinais e ordens de grandeza de população e renda não mudam em nenhum cenário, nem sem os pioneiros (que têm preditores medidos depois da adoção). O U invertido na renda aparece em todos. As conclusões são robustas.
+\end{resposta}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig24_sensibilidade.png}
+\caption{Coeficientes de população e renda sob os ajustes alternativos.}
+\end{figure}
+
+%======================================================================
+\section{Conclusões e limitações}
+
+\begin{resposta}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Tamanho:} países maiores adotam mais (RC $1{,}36$ ao dobrar a população). Uma leitura possível: economias grandes dependem menos de âncoras externas, como câmbio fixo, e precisam de uma âncora doméstica.
+\item \textbf{Renda em U invertido:} a chance sobe com a renda até cerca de US\$~12 mil e depois cai; os países mais ricos não adotaram formalmente.
+\item \textbf{\MENA:} adoção muito menor, mesmo controlando por renda e tamanho (RC $0{,}036$).
+\item \textbf{Dívida, inflação, abertura, crédito e governança} não acrescentam informação depois de renda, tamanho e região.
+\item \textbf{Ajuste:} bem calibrado (HL $p=0{,}24$), boa discriminação (AUC $0{,}84$; $0{,}80$ fora da amostra), resíduos dentro do envelope.
+\end{itemize}
+\end{resposta}
+
+\textbf{Limitações.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Associação, não causalidade.} Medir os preditores antes reduz a causalidade reversa, mas não elimina variáveis omitidas (instituições, história política).
+\item \textbf{Corte transversal.} O modelo ignora \emph{quando} cada país adotou. Um modelo de sobrevivência (tempo até a adoção) usaria essa informação.
+\item \textbf{Amostra pequena.} Com 101 países e 42 eventos, cerca de 8 eventos por parâmetro no modelo final: suficiente, mas sem folga para modelos maiores.
+\item \textbf{Efeito \MENA{} apoiado em um país.} O sinal é robusto (Firth), mas a magnitude é imprecisa.
+\end{itemize}
+
+%======================================================================
+\section{Perguntas que podem aparecer e como responder}
+
+\begin{porque}[Por que não usar regressão linear?]
+Porque gera probabilidades fora de $[0,1]$ (7 países aqui) e supõe variância constante, quando $\Var(Y)=\pi(1-\pi)$ depende da média.
+\end{porque}
+
+\begin{porque}[Por que a dívida saiu se ela era a melhor variável sozinha?]
+Porque o TRV mede a contribuição \emph{condicional}. Dado o PIB, a dívida acrescenta $2{,}54$ de deviance ($p=0{,}11$). O efeito marginal dela refletia, em boa parte, o nível de desenvolvimento.
+\end{porque}
+
+\begin{porque}[Por que um termo quadrático?]
+Os quintis mostram queda no topo da renda, e três testes independentes (quadrático, spline e Box--Tidwell) rejeitam a linearidade do log PIB. A população passa nos mesmos testes como linear.
+\end{porque}
+
+\begin{porque}[A deviance $98{,}40$ com 96 gl indica bom ajuste?]
+Com resposta binária, não: a deviance não tem distribuição $\chi^2_{n-p}$. O ajuste é julgado pelo Hosmer--Lemeshow, pelo envelope e pelos resíduos quantílicos. A deviance serve para \emph{comparar} modelos encaixados.
+\end{porque}
+
+\begin{porque}[E a superdispersão?]
+Com um ensaio por país ela não é identificável: $\Var(Y)=\pi(1-\pi)$ é determinada pela média. Por isso $\phi=1$ e não há modelo quase-binomial para comparar.
+\end{porque}
+
+\begin{porque}[Israel não deveria ser retirado?]
+Não. Israel é um dado legítimo, e o único adotante do \MENA. Retirá-lo cria separação, e o coeficiente diverge. A forma correta de lidar com isso é a regressão de Firth, que confirma o efeito.
+\end{porque}
+
+\begin{porque}[Por que logit e não Cauchy, que teve menor AIC?]
+A diferença é de 1,1 ponto de AIC, abaixo do que se considera relevante (cerca de 2). O teste de Pregibon não indica erro de ligação, e o logit dá razões de chances interpretáveis.
+\end{porque}
+
+%======================================================================
+\appendix
+\section{Reprodutibilidade}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{build\_dataset.py}: monta a base a partir de Zhang (2025), Banco Mundial e FMI.
+\item \texttt{mlgtrabalho.R}: percurso original de seleção de variáveis.
+\item \texttt{analise\_mlg.R}: análise completa; gera as 24 figuras, as tabelas \LaTeX{} e \texttt{resultados/\allowbreak numeros.txt}. Uso:\newline \texttt{source("analise\_mlg.R", encoding = "UTF-8")}.
+\item Semente fixa (\texttt{set.seed(2026)}) para o envelope e os resíduos quantílicos.
+\end{itemize}
+
+\begin{formula}
+\textbf{O IRLS em poucas linhas (R):}
+\begin{verbatim}
+X <- model.matrix(mf); y <- dados$metas
+beta <- rep(0, ncol(X))            # começa em pi = 0,5
+for (it in 1:25) {
+  eta  <- drop(X %*% beta); mu <- plogis(eta)
+  w    <- mu * (1 - mu); z <- eta + (y - mu) / w
+  beta <- solve(crossprod(X, w * X), crossprod(X, w * z))
+}
+\end{verbatim}
+\end{formula}
+
+\end{document}

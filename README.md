@@ -5,6 +5,7 @@ por que alguns países adotaram o regime de metas de inflação e outros não.
 
 - **Slides:** https://igor-millis.github.io/metas-inflacao-mlg/
 - **Relatório (PDF):** [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf) · fonte LaTeX em [`relatorio/relatorio.tex`](relatorio/relatorio.tex)
+- **Guia explicativo (PDF):** [`relatorio/guia_explicacao.pdf`](relatorio/guia_explicacao.pdf): o porquê de cada passo, com fórmulas, interpretações e perguntas prováveis
 
 ## Resultado principal
 
@@ -30,8 +31,8 @@ logit(π) = −6,457 − 3,325·MENA + 0,441·log(pop) + 0,870·(logPIB − 8,15
 | `DICIONARIO.md` | Dicionário de variáveis |
 | `mlgtrabalho.R` | Script original: percurso de seleção de variáveis |
 | `analise_mlg.R` | Análise completa: gera `figuras/`, `tabelas/` e `resultados/numeros.txt` |
-| `relatorio/` | Relatório em LaTeX |
-| `docs/` | Slides (reveal.js), publicados no GitHub Pages |
+| `relatorio/` | Relatório técnico e guia explicativo em LaTeX |
+| `docs/` | Slides (HTML próprio, 1920×1080), publicados no GitHub Pages |
 
 ## Como reproduzir
 
