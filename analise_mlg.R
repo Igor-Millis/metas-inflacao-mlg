@@ -781,7 +781,7 @@ p_r2 <- ggplot(rd, aes(mu, rQ)) + geom_hline(yintercept = 0, colour = TINTA2, li
   geom_smooth(method = "loess", formula = y ~ x, se = TRUE, colour = TINTA, fill = CINZA2, linewidth = 1.1) +
   scale_x_continuous(labels = scales::percent) +
   labs(x = "Valor ajustado \u03bc\u0302", y = "Resíduo quantílico", title = "Resíduos quantílicos × ajustados",
-       subtitle = "Suavização em torno de zero: ligação e variância adequadas")
+       subtitle = "Suavização cai nos ajustados altos: países ricos sem metas")
 nb <- 10
 bins <- cut(mu, unique(quantile(mu, 0:nb / nb)), include.lowest = TRUE)
 bdf <- data.frame(pm = as.vector(tapply(mu, bins, mean)), r = as.vector(tapply(y - mu, bins, mean)),

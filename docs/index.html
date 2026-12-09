@@ -848,12 +848,12 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
 <div class="q"><span class="q-tag">Etapa 5 · c)</span><p>Os resíduos têm padrão contra os valores ajustados?</p></div>
-<h2 class="title">Sem curvatura: a média está bem especificada</h2>
+<h2 class="title">Resíduos sem padrão, salvo os ricos sem metas</h2>
 <img class="chart" src="figuras/fig20_residuos_ajustados.png" alt="Resíduos contra ajustados">
 <div class="notes3">
   <div class="note">As duas faixas do resíduo deviance são esperadas com Y 0/1. Nos extremos: EUA, Israel e Suíça.</div>
-  <div class="note acc-b">A suavização dos resíduos quantílicos fica em torno de zero.</div>
-  <div class="note ok-b">Agrupando por decil de \(\hat\pi\), <b>0 de 10</b> médias saem de ±2 erros-padrão.</div>
+  <div class="note acc-b">A suavização desce nos \(\hat\mu\) altos: EUA, Suíça e Dinamarca, ricos sem metas. É a curvatura da renda do passo 7.</div>
+  <div class="note ok-b">Agrupando por decil de \(\hat\pi\), <b>0 de 10</b> médias saem de ±2 erros-padrão: o desvio é pequeno e localizado.</div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
