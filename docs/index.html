@@ -388,9 +388,9 @@ html,body{background:#0b1626}
 
 <section class="slide" data-sec="Etapa 1 · AED">
 <div class="q"><span class="q-tag">Etapa 1 · c)</span><p>Como a proporção de adotantes muda ao longo de cada preditor?</p></div>
-<h2 class="title">A renda sobe e depois cai: primeiro sinal de não linearidade</h2>
+<h2 class="title">A renda sobe e cai no último quintil: possível não linearidade</h2>
 <img class="chart h6" src="figuras/fig06_quintis.png" alt="Proporção por quintil">
-<p class="foot">A população cresce de forma quase monótona; o PIB cai no quintil mais rico; a dívida cai nos quintis altos.</p>
+<p class="foot">A população cresce de forma quase monótona; o PIB cai no quintil mais rico (testado no passo 7); a dívida cai nos quintis altos.</p>
 </section>
 
 <section class="slide" data-sec="Etapa 1 · AED">
@@ -415,7 +415,7 @@ html,body{background:#0b1626}
 
 <section class="slide" data-sec="Etapa 1 · AED">
 <div class="q"><span class="q-tag">Etapa 1 · d)</span><p>Como renda e tamanho se combinam?</p></div>
-<h2 class="title">Adotantes no meio da renda e entre os populosos</h2>
+<h2 class="title">Adotantes entre os populosos de renda média e alta</h2>
 <img class="chart h6" src="figuras/fig09_renda_tamanho.png" alt="Renda contra população">
 <p class="foot">Os muito ricos e pequenos (Suíça, Singapura, Dinamarca) e quase todo o MENA (triângulos) ficam de fora.</p>
 </section>
@@ -427,7 +427,7 @@ html,body{background:#0b1626}
   <div class="card"><div class="card-n">01</div><h4>Família</h4><p>Y só vale 0 ou 1: é <b>Bernoulli</b> por definição, com \(V(\mu)=\mu(1-\mu)\) e \(\phi=1\). Não há o que testar; verifica-se a média.</p></div>
   <div class="card"><div class="card-n">02</div><h4>Ligação</h4><p>O MQO sai de [0, 1]: uma ligação que leve (0, 1) em \(\mathbb R\): <b>logit</b>, probit ou cloglog.</p></div>
   <div class="card"><div class="card-n">03</div><h4>Candidatas</h4><p>Região, dívida, população, PIB e governança. PIB e governança são redundantes.</p></div>
-  <div class="card"><div class="card-n">04</div><h4>Forma funcional</h4><p>A renda pode entrar em <b>U invertido</b>. Testar termo quadrático.</p></div>
+  <div class="card"><div class="card-n">04</div><h4>Forma funcional</h4><p>A renda pode não ser linear no logit. <b>Testar</b> um termo quadrático.</p></div>
   <div class="card"><div class="card-n">05</div><h4>Separação</h4><p>MENA com 1 adotante em 17. Verificar com regressão de Firth.</p></div>
   <div class="card"><div class="card-n">06</div><h4>Parcimônia</h4><p>42 eventos: modelo com 4 a 5 coeficientes.</p></div>
 </div></section>
@@ -537,7 +537,7 @@ html,body{background:#0b1626}
   </div>
   <div class="stack">
     <img class="chart h4" src="figuras/fig13_irls.png" alt="Deviance por iteração">
-    <div class="note ok-b">Implementação manual: <b>4 iterações</b> (140,02 → 101,11 → 98,56 → 98,41 → 98,40). Reproduz o <code>glm()</code> até \(2\times10^{-9}\).</div>
+    <div class="note ok-b">Implementação manual: <b>4 iterações</b> (140,02 → 106,94 → 104,98 → 104,85 → 104,85). Reproduz o <code>glm()</code> até \(2\times10^{-9}\).</div>
   </div>
 </div></section>
 
@@ -702,22 +702,28 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 
 <section class="slide" data-sec="Etapa 4 · Seleção">
 <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="ok">3 · TRV dívida</span><span class="ok">4–5 · 3ª e 4ª</span><span class="ok">6 · sai dívida</span><span class="on">7 · forma</span><span>8 · regiões</span><span>9 · omitidos</span><span>10 · ligação</span></div>
-<h2 class="title">Passo 7 · A renda não é linear no logit</h2>
+<h2 class="title">Passo 7 · A curvatura da renda vem de cinco países ricos</h2>
 <div class="grid2 g-7-5">
   <img class="chart h5" src="figuras/fig11_residuos_parciais.png" alt="Resíduos parciais">
   <div class="stack">
     <table class="tb tb-xs">
-      <thead><tr><th>Teste</th><th>ΔD / z</th><th>p</th></tr></thead>
+      <thead><tr><th>Teste (7 regiões)</th><th>ΔD / z</th><th>p</th></tr></thead>
       <tbody>
       <tr class="hl"><td>+ (log PIB)² vs. linear</td><td>6,03</td><td>0,014</td></tr>
       <tr><td>Spline (3 gl) vs. linear</td><td>6,02</td><td>0,049</td></tr>
       <tr><td>Box-Tidwell, PIB</td><td>−2,28</td><td>0,023</td></tr>
-      <tr><td>Box-Tidwell, pop.</td><td>−1,19</td><td>0,236</td></tr>
-      <tr><td>+ (log pop.)²</td><td>1,61</td><td>0,205</td></tr>
+      <tr><td>+ (log pop.)² · Box-Tidwell pop.</td><td>1,58 · −1,19</td><td>0,21 · 0,24</td></tr>
       </tbody>
     </table>
-    <div class="note acc-b">Os resíduos parciais do PIB se curvam nos países ricos. Com o quadrado, o AIC cai de 116,8 para <b>112,8</b> (spline: 114,8). A população é linear.</div>
-    <p class="mini">PIB centrado na média (8,15): a correlação entre \(x\) e \(x^2\) cai de 0,997 para 0,399.</p>
+    <table class="tb tb-xs">
+      <thead><tr><th>(log PIB)² no modelo final</th><th>n</th><th>p</th></tr></thead>
+      <tbody>
+      <tr><td>todos os países</td><td>101</td><td>0,011</td></tr>
+      <tr class="hl"><td>sem os 5 mais ricos</td><td>96</td><td>0,339</td></tr>
+      <tr><td>sem os 10 mais ricos</td><td>91</td><td>0,129</td></tr>
+      </tbody>
+    </table>
+    <div class="note acc-b">A dobra vem de Suíça, Dinamarca, Catar e EUA, ricos e sem metas. Decisão: <b>renda linear</b>, uma razão de chances por variável; a curvatura vira limitação.</div>
   </div>
 </div></section>
 
@@ -727,47 +733,48 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <div class="grid2" style="grid-template-columns:4fr 6fr">
   <div class="stack">
     <img class="chart h3" src="figuras/fig12_regioes_coef.png" alt="Coeficientes das regiões">
-    <p class="mini">Coeficientes das 7 regiões com IC 95% (ref.: Leste Asiático), no modelo com PIB quadrático.</p>
+    <p class="mini">Coeficientes das 7 regiões com IC 95% (ref.: Leste Asiático), no modelo com log pop. e log PIB.</p>
   </div>
   <div class="stack">
     <table class="tb tb-xs">
       <thead><tr><th>Agrupamento</th><th>p</th><th>AIC</th><th>BIC</th><th>TRV vs. 7</th></tr></thead>
       <tbody>
-      <tr><td>7 regiões</td><td>10</td><td>112,8</td><td>139,0</td><td>—</td></tr>
-      <tr><td>4 grupos geográficos</td><td>7</td><td>118,3</td><td>136,6</td><td>p = 0,009</td></tr>
-      <tr><td>3: MENA / Eur.+AmN / demais</td><td>6</td><td>108,2</td><td>123,8</td><td>p = 0,504</td></tr>
-      <tr class="fim"><td>2: MENA / demais</td><td>5</td><td>108,4</td><td>121,5</td><td>p = 0,348</td></tr>
-      <tr><td>sem região</td><td>4</td><td>125,3</td><td>135,8</td><td>p &lt; 0,001</td></tr>
+      <tr><td>7 regiões</td><td>9</td><td>116,8</td><td>140,4</td><td>—</td></tr>
+      <tr><td>4 grupos geográficos</td><td>6</td><td>120,4</td><td>136,1</td><td>p = 0,022</td></tr>
+      <tr><td>3: MENA / Eur.+AmN / demais</td><td>5</td><td>113,1</td><td>126,2</td><td>p = 0,375</td></tr>
+      <tr class="fim"><td>2: MENA / demais</td><td>4</td><td>112,9</td><td>123,3</td><td>p = 0,306</td></tr>
+      <tr><td>sem região</td><td>3</td><td>128,0</td><td>135,8</td><td>p &lt; 0,001</td></tr>
       </tbody>
     </table>
-    <div class="note acc-b">Os 4 grupos geográficos juntam MENA (6%) e África Subsaariana (24%) e são rejeitados. <b>MENA contra o resto</b> não perde nada (p = 0,35), economiza 5 parâmetros e tem o menor BIC.</div>
+    <div class="note acc-b">Os 4 grupos geográficos juntam MENA (6%) e África Subsaariana (24%) e são rejeitados. <b>MENA contra o resto</b> não perde nada (p = 0,31), economiza 5 parâmetros e tem o menor AIC e o menor BIC.</div>
     <p class="mini">Agrupar olhando os coeficientes é seleção guiada pelos dados: os valores-p ficam otimistas.</p>
   </div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 4 · Seleção">
 <div class="trilha"><span class="ok">1 · univariados</span><span class="ok">2 · pares</span><span class="ok">3 · TRV dívida</span><span class="ok">4–5 · 3ª e 4ª</span><span class="ok">6 · sai dívida</span><span class="ok">7 · forma</span><span class="ok">8 · regiões</span><span class="on">9 · omitidos</span><span>10 · ligação</span></div>
-<h2 class="title">Passo 9 · Nada mais precisa entrar</h2>
+<h2 class="title">Passo 9 · Só passam termos frágeis</h2>
 <div class="grid2 g-7-5">
   <table class="tb tb-xs">
     <thead><tr><th>Termo adicionado ao final</th><th>ΔD</th><th>AIC</th><th>p</th></tr></thead>
     <tbody>
-    <tr><td>+ dívida pública</td><td>2,20</td><td>108,20</td><td>0,138</td></tr>
-    <tr><td>+ governança</td><td>0,16</td><td>110,25</td><td>0,693</td></tr>
-    <tr><td>+ abertura</td><td>1,82</td><td>108,59</td><td>0,178</td></tr>
-    <tr><td>+ crédito privado</td><td>1,37</td><td>109,04</td><td>0,243</td></tr>
-    <tr><td>+ log inflação</td><td>0,32</td><td>110,08</td><td>0,571</td></tr>
-    <tr><td>+ dummy Europa e Ásia Central</td><td>3,69</td><td>106,71</td><td>0,055</td></tr>
-    <tr><td>MENA × log pop.</td><td>0,38</td><td>110,03</td><td>0,538</td></tr>
-    <tr><td>MENA × PIB</td><td>2,35</td><td>108,06</td><td>0,126</td></tr>
-    <tr><td>log pop. × PIB</td><td>0,66</td><td>109,75</td><td>0,418</td></tr>
-    <tr><td>+ (log pop.)²</td><td>1,95</td><td>108,46</td><td>0,163</td></tr>
-    <tr><td>+ PIB³</td><td>0,66</td><td>109,74</td><td>0,416</td></tr>
+    <tr class="hl"><td>+ dívida pública</td><td>4,32</td><td>110,53</td><td>0,038</td></tr>
+    <tr><td>+ governança</td><td>0,19</td><td>114,66</td><td>0,666</td></tr>
+    <tr><td>+ abertura</td><td>1,02</td><td>113,83</td><td>0,312</td></tr>
+    <tr><td>+ crédito privado</td><td>2,23</td><td>112,62</td><td>0,135</td></tr>
+    <tr><td>+ log inflação</td><td>0,82</td><td>114,03</td><td>0,364</td></tr>
+    <tr><td>+ dummy Europa e Ásia Central</td><td>3,30</td><td>111,55</td><td>0,069</td></tr>
+    <tr><td>MENA × log pop.</td><td>0,11</td><td>114,74</td><td>0,735</td></tr>
+    <tr><td>MENA × PIB</td><td>1,24</td><td>113,62</td><td>0,266</td></tr>
+    <tr><td>log pop. × PIB</td><td>0,00</td><td>114,85</td><td>0,956</td></tr>
+    <tr><td>+ (log pop.)²</td><td>2,25</td><td>112,60</td><td>0,133</td></tr>
+    <tr class="hl"><td>+ (log PIB)²</td><td>6,45</td><td>108,40</td><td>0,011</td></tr>
     </tbody>
   </table>
   <div class="stack">
-    <div class="why big"><h4>Nenhum termo passa</h4><p>Dívida, inflação, abertura e crédito <b>não acrescentam informação</b> depois de renda, tamanho e região. Nenhuma interação é significativa.</p></div>
-    <div class="why big"><h4>Caso de fronteira</h4><p>A dummy da Europa fica em p = 0,055 e reduz o AIC em 1,7, mas o BIC sobe. Mantém-se o modelo mais simples.</p></div>
+    <div class="why"><h4>Dívida: frágil</h4><p>TRV p = 0,038, mas Wald p = 0,104 e o BIC piora. Vem de Nicarágua (573% do PIB), Guiana (544%) e Sudão (274%): sem eles, <b>p = 0,14</b>; em log, p = 0,20.</p></div>
+    <div class="why"><h4>(log PIB)²</h4><p>É a curvatura do passo 7, que some sem os 5 países mais ricos.</p></div>
+    <div class="why"><h4>O resto</h4><p>Inflação, abertura, crédito e governança não acrescentam. Nenhuma interação é significativa.</p></div>
   </div>
 </div></section>
 
@@ -779,29 +786,29 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
     <table class="tb tb-m">
       <thead><tr><th>Ligação</th><th>Deviance</th><th>AIC</th></tr></thead>
       <tbody>
-      <tr class="hl"><td>logit</td><td>98,40</td><td>108,40</td></tr>
-      <tr><td>probit</td><td>98,60</td><td>108,60</td></tr>
-      <tr><td>complemento log-log</td><td>99,37</td><td>109,37</td></tr>
-      <tr><td>Cauchy</td><td>97,30</td><td>107,30</td></tr>
+      <tr class="hl"><td>logit</td><td>104,85</td><td>112,85</td></tr>
+      <tr><td>probit</td><td>105,18</td><td>113,18</td></tr>
+      <tr><td>complemento log-log</td><td>108,52</td><td>116,52</td></tr>
+      <tr><td>Cauchy</td><td>103,09</td><td>111,09</td></tr>
       </tbody>
     </table>
-    <div class="formula f-sm"><div class="lab">Teste de especificação de Pregibon</div>\[\operatorname{logit}(\pi_i)=\gamma_0+\gamma_1\hat\eta_i+\gamma_2\hat\eta_i^2:\quad\hat\gamma_2=-0{,}063,\ p=0{,}65\]</div>
+    <div class="formula f-sm"><div class="lab">Teste de especificação de Pregibon</div>\[\operatorname{logit}(\pi_i)=\gamma_0+\gamma_1\hat\eta_i+\gamma_2\hat\eta_i^2:\quad\hat\gamma_2=-0{,}40,\ p=0{,}029\]</div>
   </div>
   <div class="stack">
-    <div class="why big"><h4>Comparação direta</h4><p>Mesmo número de parâmetros: compara-se pela deviance. As diferenças são menores que 1,1.</p></div>
-    <div class="why big"><h4>Decisão</h4><p>Fica a <b>logit</b>: canônica, interpretável como razão de chances, e o teste de Pregibon não aponta má especificação.</p></div>
-    <div class="why big"><h4>Robustez</h4><p>A ordem é a mesma no modelo do passo 6 (logit 98,84; probit 98,89; cloglog 101,50).</p></div>
+    <div class="why big"><h4>Comparação direta</h4><p>Mesmo número de parâmetros: compara-se pela deviance. A Cauchy ganha 1,8, menos que os 2 pontos usuais; a probit empata com a logit.</p></div>
+    <div class="why big"><h4>Pregibon</h4><p>\(\hat\gamma_2&lt;0\): o modelo exagera nos \(\hat\eta\) altos, os países ricos sem metas. O teste não separa ligação de forma funcional: é a <b>curvatura da renda</b> de novo.</p></div>
+    <div class="why big"><h4>Decisão</h4><p>Fica a <b>logit</b>: canônica e interpretável como razão de chances.</p></div>
   </div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 4 · Seleção">
 <div class="q"><span class="q-tag">Etapa 4 · síntese</span><p>Como deviance, AIC e BIC evoluíram ao longo do percurso?</p></div>
-<h2 class="title">Do nulo ao final: AIC de 139,1 para 108,4</h2>
+<h2 class="title">Do nulo ao final: AIC de 139,1 para 112,9</h2>
 <img class="chart" src="figuras/fig14_percurso.png" alt="Percurso">
 <div class="notes3">
   <div class="note">A deviance sempre cai quando entra um termo. O que decide é se a queda vale os graus de liberdade.</div>
   <div class="note or-b">O BIC sobe com a região de 7 categorias e só cai de verdade ao agrupá-la em 2.</div>
-  <div class="note ok-b">Final: <b>5 parâmetros</b>, AIC 108,4 e BIC 121,5, os menores de todo o percurso.</div>
+  <div class="note ok-b">Final: <b>4 parâmetros</b>, AIC 112,9 e BIC 123,3, os menores de todo o percurso.</div>
 </div></section>
 
 <!-- ================================================= 05 DIAGNÓSTICO -->
@@ -835,8 +842,8 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <img class="chart" src="figuras/fig19_envelope_qq.png" alt="Envelope e Q-Q">
 <div class="notes3">
   <div class="note ok-b"><b>0 de 101</b> pontos fora do envelope simulado de 95%.</div>
-  <div class="note ok-b">Resíduos quantílicos sobre a reta: Shapiro-Wilk W = 0,986, <b>p = 0,342</b>.</div>
-  <div class="note">Maiores \(|r^*_D|\): Israel (2,39), Uganda (2,30) e EUA (2,20), todos dentro das bandas.</div>
+  <div class="note ok-b">Resíduos quantílicos sobre a reta: Shapiro-Wilk W = 0,983, <b>p = 0,221</b>.</div>
+  <div class="note">Maiores \(|r^*_D|\): EUA (2,50), Israel (2,24) e Suíça (2,03), todos dentro das bandas.</div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
@@ -844,7 +851,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <h2 class="title">Sem curvatura: a média está bem especificada</h2>
 <img class="chart" src="figuras/fig20_residuos_ajustados.png" alt="Resíduos contra ajustados">
 <div class="notes3">
-  <div class="note">As duas faixas do resíduo deviance são esperadas com Y 0/1. Nos extremos: Israel, Uganda e EUA.</div>
+  <div class="note">As duas faixas do resíduo deviance são esperadas com Y 0/1. Nos extremos: EUA, Israel e Suíça.</div>
   <div class="note acc-b">A suavização dos resíduos quantílicos fica em torno de zero.</div>
   <div class="note ok-b">Agrupando por decil de \(\hat\pi\), <b>0 de 10</b> médias saem de ±2 erros-padrão.</div>
 </div></section>
@@ -853,7 +860,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <div class="q"><span class="q-tag">Etapa 5 · c)</span><p>Sobrou efeito de alguma covariável, inclusive das que ficaram fora?</p></div>
 <h2 class="title">Nenhuma covariável deixa tendência nos resíduos</h2>
 <img class="chart h6" src="figuras/fig21_residuos_covariaveis.png" alt="Resíduos contra covariáveis">
-<p class="foot">As suavizações oscilam em torno de zero, com desvios só nas pontas onde há poucos países. Confirma o passo 9.</p>
+<p class="foot">As suavizações oscilam em torno de zero, com desvios só nas pontas onde há poucos países. No PIB, a ponta rica desce um pouco: é o rastro da curvatura do passo 7.</p>
 </section>
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
@@ -861,9 +868,9 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <h2 class="title">Israel é o mais influente, mas nenhum domina</h2>
 <img class="chart" src="figuras/fig22_influencia.png" alt="Alavancagem e Cook">
 <div class="notes3">
-  <div class="note">\(D_i=\dfrac{r_{P,i}^2\,h_{ii}}{p\,(1-h_{ii})^2}\). Referências: \(h_{ii}&gt;2p/n=0{,}099\) e \(D_i&gt;4/n=0{,}04\).</div>
-  <div class="note or-b">Maior Cook: <b>Israel</b> (0,24), único adotante do MENA. Depois EUA (0,13), Uganda (0,12) e China (0,10).</div>
-  <div class="note ok-b">Todos muito abaixo de 1 e da mediana da \(F_{5,96}\) (0,88).</div>
+  <div class="note">\(D_i=\dfrac{r_{P,i}^2\,h_{ii}}{p\,(1-h_{ii})^2}\). Referências: \(h_{ii}&gt;2p/n=0{,}079\) e \(D_i&gt;4/n=0{,}04\).</div>
+  <div class="note or-b">Maior Cook: <b>Israel</b> (0,28), único adotante do MENA. Depois EUA (0,17), China (0,10) e Suíça (0,09).</div>
+  <div class="note ok-b">Todos muito abaixo de 1 e da mediana da \(F_{4,97}\) (0,85).</div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
@@ -872,8 +879,8 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 
 <img class="chart h5" src="figuras/fig23_dfbetas.png" alt="DFBETAS">
 <div class="notes3">
-  <div class="note or-b">Israel move o coeficiente do <b>MENA</b> (0,65): sem ele, o MENA não teria adotantes.</div>
-  <div class="note">China move a população (−0,53), Uganda o PIB (−0,44) e Suíça o PIB² (−0,47).</div>
+  <div class="note or-b">Israel move o coeficiente do <b>MENA</b> (0,68): sem ele, o MENA não teria adotantes.</div>
+  <div class="note">Em módulo: China move a população (0,51), Suíça o PIB (0,44) e EUA o intercepto (0,41).</div>
   <div class="note ok-b">\(\text{DFBETAS}_{ij}=(\hat\beta_j-\hat\beta_{j(i)})/\widehat{\text{ep}}_{(i)}\). Linhas: \(\pm2/\sqrt n\). Nenhum valor passa de 1.</div>
 </div></section>
 
@@ -882,9 +889,9 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <h2 class="title">Renda e tamanho são robustos; o MENA depende de Israel</h2>
 <img class="chart h4" src="figuras/fig24_sensibilidade.png" alt="Sensibilidade">
 <div class="notes3">
-  <div class="note ok-b">População, PIB e PIB² mantêm sinal e significância nas 7 versões, inclusive com probit e sem os pioneiros.</div>
+  <div class="note ok-b">População e PIB mantêm sinal e significância nas 7 versões, inclusive com probit e sem os pioneiros.</div>
   <div class="note or-b">Sem Israel, o MENA fica sem adotantes: <b>separação quase completa</b>, \(\hat\beta_{\text{MENA}}\to-19\).</div>
-  <div class="note acc-b">A regressão de <b>Firth</b> resolve a separação: \(\hat\beta_{\text{MENA}}=-2{,}88\), perto do MV (−3,33).</div>
+  <div class="note acc-b">A regressão de <b>Firth</b> resolve a separação: \(\hat\beta_{\text{MENA}}=-2{,}76\), perto do MV (−3,20).</div>
 </div></section>
 
 <!-- ================================================= 06 INTERPRETAÇÃO -->
@@ -898,21 +905,20 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 
 <section class="slide" data-sec="Etapa 6 · Interpretação">
 <div class="q"><span class="q-tag">Etapa 6 · a)</span><p>Qual é o modelo final e quão significativos são os termos?</p></div>
-<h2 class="title">Quatro termos, todos significativos</h2>
-<div class="formula f-sm">\[\operatorname{logit}(\hat\pi_i)=-6{,}457-3{,}325\,\text{MENA}_i+0{,}441\,\log\text{pop}_i+0{,}870\,c_i-0{,}343\,c_i^2,\qquad c_i=\log\text{PIB}_i-8{,}154\]</div>
+<h2 class="title">Três termos, todos significativos</h2>
+<div class="formula f-sm">\[\operatorname{logit}(\hat\pi_i)=-11{,}714-3{,}195\,\text{MENA}_i+0{,}408\,\log\text{pop}_i+0{,}638\,\log\text{PIB}_i\]</div>
 <table class="tb tb-m">
   <thead><tr><th>Termo</th><th>β̂</th><th>ep</th><th>z</th><th>p (Wald)</th><th>p (TRV)</th><th>e^β̂ [IC 95% perfil]</th></tr></thead>
   <tbody>
-  <tr><td>Intercepto</td><td>−6,457</td><td>2,373</td><td>−2,72</td><td>0,007</td><td>—</td><td>—</td></tr>
-  <tr><td>MENA</td><td class="neg">−3,325</td><td>1,083</td><td>−3,07</td><td>0,002</td><td>&lt; 0,001</td><td>0,036 [0,002; 0,203]</td></tr>
-  <tr><td>log população</td><td class="pos">0,441</td><td>0,150</td><td>2,95</td><td>0,003</td><td>0,002</td><td>1,555 [1,177; 2,131]</td></tr>
-  <tr><td>log PIB pc (c)</td><td class="pos">0,870</td><td>0,234</td><td>3,71</td><td>&lt; 0,001</td><td>&lt; 0,001</td><td>2,386 [1,557; 3,940]</td></tr>
-  <tr><td>c²</td><td class="neg">−0,343</td><td>0,141</td><td>−2,43</td><td>0,015</td><td>0,011</td><td>0,710 [0,530; 0,926]</td></tr>
+  <tr><td>Intercepto</td><td>−11,714</td><td>3,134</td><td>−3,74</td><td>&lt; 0,001</td><td>—</td><td>—</td></tr>
+  <tr><td>MENA</td><td class="neg">−3,195</td><td>1,086</td><td>−2,94</td><td>0,003</td><td>&lt; 0,001</td><td>0,041 [0,002; 0,232]</td></tr>
+  <tr><td>log população</td><td class="pos">0,408</td><td>0,146</td><td>2,80</td><td>0,005</td><td>0,003</td><td>1,503 [1,146; 2,042]</td></tr>
+  <tr><td>log PIB per capita</td><td class="pos">0,638</td><td>0,197</td><td>3,24</td><td>0,001</td><td>&lt; 0,001</td><td>1,893 [1,315; 2,867]</td></tr>
   </tbody>
 </table>
 <div class="notes3">
-  <div class="note ok-b">TRV global contra o nulo: <b>G = 38,74</b>, 4 gl, p = 7,9 × 10⁻⁸.</div>
-  <div class="note">GVIF de todos os termos ≤ 1,51: sem colinearidade.</div>
+  <div class="note ok-b">TRV global contra o nulo: <b>G = 32,29</b>, 3 gl, p = 4,6 × 10⁻⁷.</div>
+  <div class="note">GVIF de todos os termos ≤ 1,10: sem colinearidade.</div>
   <div class="note acc-b">Wald e TRV concordam em todos os termos.</div>
 </div></section>
 
@@ -923,49 +929,49 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
   <img class="chart h5" src="figuras/fig15_razoes_chances.png" alt="Razões de chances">
   <div class="stack">
     <div class="formula f-sm">\[\frac{\text{chance}(x_j+1)}{\text{chance}(x_j)}=e^{\beta_j},\qquad\text{chance}=\frac{\pi}{1-\pi}\]</div>
-    <div class="why"><h4>MENA</h4><p>Com renda e tamanho iguais, a chance de adotar é <b>96% menor</b> (RC = 0,036).</p></div>
-    <div class="why"><h4>População</h4><p>+1 no log multiplica a chance por 1,56. <b>Dobrar</b> a população: × \(2^{0{,}441}=1{,}36\).</p></div>
-    <div class="why"><h4>PIB</h4><p>Com o quadrado, a RC depende do nível. +10% de renda: × 1,17 em US$ 1 mil, × 1,03 em US$ 8 mil, × 0,90 em US$ 60 mil.</p></div>
+    <div class="why"><h4>MENA</h4><p>Com renda e tamanho iguais, a chance de adotar é <b>96% menor</b> (RC = 0,041).</p></div>
+    <div class="why"><h4>População</h4><p>+1 no log multiplica a chance por 1,50. <b>Dobrar</b> a população: × \(2^{0{,}408}=1{,}33\).</p></div>
+    <div class="why"><h4>PIB</h4><p>+1 no log multiplica a chance por 1,89. <b>Dobrar</b> a renda: × \(2^{0{,}638}=1{,}56\); +10%: × 1,06, em qualquer nível de renda.</p></div>
   </div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 6 · Interpretação">
 <div class="q"><span class="q-tag">Etapa 6 · c)</span><p>O que o modelo diz na escala de probabilidade, \(\hat\pi=g^{-1}(\hat\eta)\)?</p></div>
-<h2 class="title">Renda em U invertido, com pico em US$ 12,4 mil</h2>
+<h2 class="title">Mais rico e mais populoso, maior a chance de adotar</h2>
 <img class="chart" src="figuras/fig16_efeitos.png" alt="Probabilidades previstas">
 <div class="notes3">
-  <div class="note acc-b">Vértice: \(c^*=-\hat\beta_c/(2\hat\beta_{c^2})\), em log PIB = 9,42, ou <b>US$ 12,4 mil</b> per capita. 20 países ficam acima.</div>
-  <div class="note">Fora do MENA, a probabilidade vai de ~20% com 100 mil habitantes a mais de 90% com 1 bilhão.</div>
-  <div class="note">\(\hat\pi\): Brasil 0,91 · México 0,89 · Chile 0,77 · Índia 0,51 · EUA 0,90 · China 0,84 · Arábia Saudita 0,10.</div>
+  <div class="note acc-b">Na escala do logit as retas são paralelas; em \(\hat\pi\), o efeito é maior perto de 50%, onde \(\partial\pi/\partial x=\beta\,\pi(1-\pi)\).</div>
+  <div class="note">Fora do MENA e com PIB médio, a probabilidade vai de ~14% com 100 mil habitantes a ~87% com 1 bilhão.</div>
+  <div class="note">\(\hat\pi\): Brasil 0,83 · México 0,82 · Índia 0,69 · Chile 0,65 · EUA 0,95 · China 0,80 · Arábia Saudita 0,14.</div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 6 · Interpretação">
 <div class="q"><span class="q-tag">Etapa 6 · d)</span><p>O modelo discrimina e está bem calibrado?</p></div>
-<h2 class="title">AUC de 0,84 e calibração aprovada</h2>
+<h2 class="title">AUC de 0,82 e calibração aprovada</h2>
 <div class="grid2 g-7-5">
   <img class="chart h5" src="figuras/fig17_roc_calibracao.png" alt="ROC e calibração">
   <div class="stack">
     <div class="kpis k2">
-      <div class="kpi acc"><div class="kpi-n sm">0,84</div><div class="kpi-l">AUC [0,76; 0,92] · LOO 0,80</div></div>
-      <div class="kpi"><div class="kpi-n sm">0,24</div><div class="kpi-l">p de Hosmer-Lemeshow (10,36; 8 gl)</div></div>
-      <div class="kpi"><div class="kpi-n sm">0,43</div><div class="kpi-l">R² de Nagelkerke · McFadden 0,28</div></div>
-      <div class="kpi"><div class="kpi-n sm">0,158</div><div class="kpi-l">Brier (nulo 0,243) · LOO 0,176</div></div>
+      <div class="kpi acc"><div class="kpi-n sm">0,82</div><div class="kpi-l">AUC [0,74; 0,90] · LOO 0,79</div></div>
+      <div class="kpi"><div class="kpi-n sm">0,47</div><div class="kpi-l">p de Hosmer-Lemeshow (7,65; 8 gl)</div></div>
+      <div class="kpi"><div class="kpi-n sm">0,37</div><div class="kpi-l">R² de Nagelkerke · McFadden 0,24</div></div>
+      <div class="kpi"><div class="kpi-n sm">0,171</div><div class="kpi-l">Brier (nulo 0,243) · LOO 0,185</div></div>
     </div>
-    <p class="mini">\(R^2_{\text{McF}}=1-\ell(\hat\beta)/\ell_0\); \(\text{Brier}=\frac1n\sum(y_i-\hat\pi_i)^2\). Na calibração, barras = IC 95% da proporção esperada. AUC: num par adotante/não adotante, o modelo ordena certo 84% das vezes. A validação leave-one-out perde pouco: não há sobreajuste.</p>
+    <p class="mini">\(R^2_{\text{McF}}=1-\ell(\hat\beta)/\ell_0\); \(\text{Brier}=\frac1n\sum(y_i-\hat\pi_i)^2\). Na calibração, barras = IC 95% da proporção esperada. AUC: num par adotante/não adotante, o modelo ordena certo 82% das vezes. A validação leave-one-out perde pouco: não há sobreajuste.</p>
   </div>
 </div></section>
 
 <section class="slide" data-sec="Etapa 6 · Interpretação">
 <div class="q"><span class="q-tag">Etapa 6 · d)</span><p>Quantos países o modelo classifica corretamente, e quais erra?</p></div>
-<h2 class="title">79% de acerto; os erros contam uma história</h2>
+<h2 class="title">78% de acerto; os erros contam uma história</h2>
 <img class="chart h4" src="figuras/fig18_classificacao.png" alt="Classificação">
 <div class="grid3">
   <table class="tb tb-m">
     <thead><tr><th>Corte 0,5</th><th>prev. 0</th><th>prev. 1</th></tr></thead>
-    <tbody><tr><td>obs. 0</td><td><b>50</b></td><td>9</td></tr><tr><td>obs. 1</td><td>12</td><td><b>30</b></td></tr></tbody>
+    <tbody><tr><td>obs. 0</td><td><b>51</b></td><td>8</td></tr><tr><td>obs. 1</td><td>14</td><td><b>28</b></td></tr></tbody>
   </table>
-  <div class="note acc-b">Acurácia <b>79%</b>, sensibilidade 71%, especificidade 85%. O corte de Youden (0,497) quase coincide com 0,5.</div>
-  <div class="note or-b">Israel e Uganda adotaram com \(\hat\pi\approx0{,}08\); EUA, Argentina e China não adotaram com \(\hat\pi&gt;0{,}83\).</div>
+  <div class="note acc-b">Acurácia <b>78%</b>, sensibilidade 67%, especificidade 86%. O corte de Youden (0,425) equilibra: 79% e 80%.</div>
+  <div class="note or-b">Israel adotou com \(\hat\pi=0{,}11\); EUA, Suíça e China não adotaram com \(\hat\pi\ge0{,}80\).</div>
 </div></section>
 
 <!-- ================================================= CONCLUSÃO -->
@@ -973,16 +979,17 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <div class="kicker">Conclusão</div>
 <h2 class="display" style="font-size:84px">Tamanho, renda e região explicam a adoção;<br>a macroeconomia não acrescenta</h2>
 <div class="concl grid3">
-  <div><div class="c-n">01</div><h4>Tamanho e renda</h4><p>Países populosos adotam mais. A renda age em U invertido: a probabilidade sobe até ~US$ 12 mil per capita e cai nos muito ricos.</p></div>
+  <div><div class="c-n">01</div><h4>Tamanho e renda</h4><p>Países populosos e mais ricos adotam mais: dobrar a população multiplica a chance por 1,33; dobrar a renda per capita, por 1,56.</p></div>
   <div><div class="c-n">02</div><h4>Região</h4><p>O Oriente Médio e Norte da África adota muito menos, mesmo com renda e tamanho fixos. O efeito depende de Israel; Firth confirma o sinal.</p></div>
-  <div><div class="c-n">03</div><h4>Modelagem</h4><p>Binomial com logit, 5 parâmetros, AIC 108,4. Envelope, resíduos quantílicos, HL e LOO sem problemas.</p></div>
+  <div><div class="c-n">03</div><h4>Modelagem</h4><p>Binomial com logit, 4 parâmetros, todos lineares, AIC 112,9. Envelope, resíduos quantílicos, HL e LOO sem problemas.</p></div>
 </div></section>
 
 <section class="slide" data-sec="Conclusão">
 <div class="kicker">Limitações</div><h2 class="title">O que o modelo não responde</h2>
 <ul class="bul">
   <li><b>Corte transversal:</b> mostra associação, não causalidade, nem o momento da adoção. Um modelo de sobrevivência trataria o “quando”.</li>
-  <li><b>42 eventos:</b> poder limitado para efeitos pequenos, como os de dívida (p = 0,14) e da Europa (p = 0,055).</li>
+  <li><b>42 eventos:</b> poder limitado para efeitos pequenos, como o da Europa (p = 0,069); a dívida só passa por 3 países de dívida extrema.</li>
+  <li><b>Renda linear:</b> superestima a adoção nos mais ricos (EUA, Suíça, Dinamarca). O termo quadrático tem p = 0,011, mas cai para 0,34 sem 5 países.</li>
   <li><b>MENA:</b> o coeficiente depende de um único adotante (Israel); a estimativa de Firth confirma o sinal, mas o intervalo é largo.</li>
   <li><b>Agrupamento de regiões</b> guiado pelos coeficientes: os valores-p dessa etapa são otimistas.</li>
   <li><b>Independência entre países:</b> é suposta, não testada. Vizinhos podem adotar por imitação ou por pertencerem a blocos regionais.</li>

@@ -58,11 +58,12 @@ percurso de modelagem do script original \texttt{mlgtrabalho.R}: seleção por d
 verossimilhanças; comparação de funções de ligação; e o estudo da linearidade no logit. O trabalho cobre as seis
 etapas de um MLG: análise exploratória, especificação dos três componentes, estimação, seleção (incluindo a forma
 funcional da renda, o agrupamento das regiões, testes de termos omitidos e interações), qualidade do ajuste, análise de resíduos (inclusive envelope simulado e resíduos quantílicos), influência
-e sensibilidade. O modelo final tem quatro termos: um indicador do Oriente Médio e Norte da África (\MENA), o log da
-população e o log do PIB per capita em forma quadrática. A probabilidade de adoção cresce com o tamanho do país e
-tem formato de U invertido na renda, com máximo em torno de US\$~12 mil por habitante. O ajuste é adequado
-(Hosmer--Lemeshow $p=0{,}24$; nenhum ponto fora do envelope simulado), e a discriminação é boa
-(AUC~$=0{,}84$; $0{,}80$ na validação \emph{leave-one-out}).
+e sensibilidade. O modelo final tem três termos, todos lineares no logit: um indicador do Oriente Médio e Norte da África
+(\MENA), o log da população e o log do PIB per capita. A probabilidade de adoção cresce com o tamanho e com a renda
+do país: dobrar a população multiplica a chance por $1{,}33$, e dobrar o PIB per capita, por $1{,}56$. Um termo
+quadrático na renda chega a ser significativo, mas essa curvatura depende de cinco países muito ricos e foi
+deixada de fora em favor de um modelo mais simples. O ajuste é adequado (Hosmer--Lemeshow $p=0{,}47$; nenhum ponto
+fora do envelope simulado), e a discriminação é boa (AUC~$=0{,}82$; $0{,}79$ na validação \emph{leave-one-out}).
 \end{abstract}
 
 \tableofcontents
@@ -208,7 +209,7 @@ Na ligação canônica, a informação observada coincide com a esperada, e Newt
 mesmo algoritmo.
 
 Para ilustrar, o IRLS foi implementado à mão para o modelo final, partindo de $\bm\beta^{(0)} = \bm 0$
-($\pi_i = 0{,}5$). A deviance cai de $140{,}02$ para $101{,}11$, $98{,}56$, $98{,}41$ e $98{,}40$, e estabiliza na
+($\pi_i = 0{,}5$). A deviance cai de $140{,}02$ para $106{,}94$, $104{,}98$, $104{,}85$ e $104{,}85$, e estabiliza na
 quarta iteração (Figura~\ref{fig:irls}); as estimativas coincidem com as do \texttt{glm()} até $2\times10^{-9}$.
 
 \begin{figure}[H]
@@ -326,7 +327,8 @@ que antecipa a necessidade de um modelo multivariado.
 
 As proporções por quintil (Figura~\ref{fig:le}) antecipam a forma funcional. Para a população, a relação é
 crescente e aproximadamente monótona. Para o \textbf{PIB per capita}, a proporção sobe até o quarto quintil e cai
-no último, um primeiro indício de \textbf{não linearidade}, testado formalmente na Seção~\ref{sec:forma}.
+no último, um possível indício de \textbf{não linearidade}. O último quintil, porém, reúne poucos países muito
+ricos; a Seção~\ref{sec:forma} testa a curvatura formalmente e mostra que ela depende desses casos.
 
 \subsection{Regiões}
 
@@ -375,7 +377,7 @@ de fora.
 \paragraph{Implicações para a modelagem.} (i) Família binomial, com $\phi=1$. (ii) Uma ligação que leve $(0,1)$
 em $\mathbb R$. (iii) Candidatas fortes: região, dívida, população, PIB e governança, com PIB e governança
 redundantes. (iv) Testar curvatura na renda. (v) Verificar a separação do \MENA{} com Firth. (vi) Manter o modelo
-parcimonioso, com 4 a 5 coeficientes.
+parcimonioso, com 4 ou 5 coeficientes.
 
 % ===========================================================================
 \section{O percurso de modelagem}
@@ -495,13 +497,14 @@ permite interpretar os coeficientes como razões de chances.
 
 O passo seguinte acrescenta $(\log\text{PIB})^2$ ao modelo do Passo~6 e obtém TRV $= 6{,}03$ com 1~gl
 ($p = 0{,}014$): há indício de curvatura na renda. A Seção~\ref{sec:continuacao} examina a forma funcional em
-detalhe, revê o agrupamento das regiões, testa termos omitidos e compara de novo as ligações.
+detalhe (e mostra de onde vem essa curvatura), revê o agrupamento das regiões, testa termos omitidos e compara de
+novo as ligações.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig14_percurso.png}
 \caption{Deviance, AIC e BIC ao longo do percurso, com o número de parâmetros de cada modelo. O último passo é a
-simplificação das regiões feita na Seção~\ref{sec:regiao}.}\label{fig:percurso}
+simplificação das regiões feita na Seção~\ref{sec:regiao}; a renda permanece linear (Seção~\ref{sec:forma}).}\label{fig:percurso}
 \end{figure}
 
 % ===========================================================================
@@ -512,10 +515,10 @@ simplificação das regiões feita na Seção~\ref{sec:regiao}.}\label{fig:percu
 \subsection{Forma funcional da renda e da população}
 \label{sec:forma}
 
-Antes de interpretar o termo quadrático, \textbf{centralizamos} o log do PIB na média amostral
+Para testar um termo quadrático, \textbf{centralizamos} o log do PIB na média amostral
 ($\overline{\log\text{PIB}} = 8{,}154$, cerca de US\$~3{,}5 mil). Sem centralizar, a correlação entre $x$ e
 $x^2$ é $0{,}997$, o que infla os erros-padrão dos dois coeficientes. Centralizado, ela cai para $0{,}399$. O
-ajuste é o mesmo (é apenas uma reparametrização), mas o coeficiente linear passa a ser a inclinação na média.
+ajuste é o mesmo (é apenas uma reparametrização).
 
 Usamos três abordagens complementares:
 
@@ -539,19 +542,44 @@ linear; linha grossa: suavização \emph{lowess}.}\label{fig:cr}
 \tabela{forma_funcional.tex}
 \end{table}
 
-\textbf{Conclusão.} Para o PIB, o termo quadrático é significativo ($p=0{,}014$), e o Box--Tidwell confirma a não
-linearidade ($p=0{,}023$). A spline natural com 3 gl também melhora o modelo linear ($p=0{,}049$), mas atinge a mesma
-deviance do quadrático ($92{,}83$ contra $92{,}81$) gastando um grau de liberdade a mais, e por isso tem AIC maior
-($114{,}83$ contra $112{,}81$). Ou seja, a curvatura é bem descrita por
-uma parábola no logit. Para a população, nem o termo quadrático ($p=0{,}205$) nem o Box--Tidwell ($p=0{,}236$)
-indicam desvio da linearidade.
+\textbf{Resultado dos testes.} Para o PIB, o termo quadrático é significativo ($p=0{,}014$), o Box--Tidwell
+aponta na mesma direção ($p=0{,}023$) e a spline natural com 3 gl também melhora o modelo linear ($p=0{,}049$). Para
+a população, nem o termo quadrático ($p=0{,}209$) nem o Box--Tidwell ($p=0{,}236$) indicam desvio da linearidade.
+
+\textbf{De onde vem a curvatura da renda.} A Figura~\ref{fig:cr} mostra que a curva \emph{lowess} só se afasta da
+reta no extremo direito, onde há poucos países. Para medir isso, repetimos o teste do termo quadrático sobre o
+modelo final (com o indicador do \MENA) retirando os países mais ricos:
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Amostra} & $n$ & $\Delta D$ & \textbf{valor-}$p$ \\ \midrule
+Todos os países & 101 & 6,45 & 0,011 \\
+Sem os pioneiros & 96 & 8,11 & 0,004 \\
+Sem os 5 mais ricos (Suíça, Noruega, Catar, Dinamarca, EUA) & 96 & 0,91 & 0,339 \\
+Sem os 10 mais ricos & 91 & 2,30 & 0,129 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Basta retirar cinco países para a curvatura desaparecer: ela não descreve a relação entre renda e adoção na maior
+parte da amostra, e sim o fato de que quatro dos cinco países mais ricos (todos menos a Noruega) não adotaram metas.
+Esses casos têm explicação própria (o dólar e o franco suíço como moedas de reserva, a âncora cambial da Dinamarca
+e do Catar), que um termo de segundo grau não captura de forma confiável: a parábola extrapolaria uma queda na
+probabilidade para toda a faixa de renda alta.
+
+\textbf{Decisão.} Mantemos a \textbf{renda linear no logit}. O modelo fica mais simples (um coeficiente por
+variável, interpretável como uma única razão de chances), e a perda de ajuste ($\Delta\text{AIC} = 4{,}4$) vem de
+um punhado de observações que o diagnóstico acompanha de perto (Seção~\ref{sec:inf}). A curvatura entra como
+limitação nas conclusões.
 
 \subsection{Agrupamento das regiões}
 \label{sec:regiao}
 
-No modelo com as 7 regiões e o PIB quadrático, os coeficientes regionais (referência: Leste Asiático e Pacífico)
-são: Europa e Ásia Central $1{,}38$ (EP $0{,}84$); América Latina $0{,}19$ ($0{,}84$); \MENA{} $-2{,}88$ ($1{,}20$);
-América do Norte $-1{,}43$ ($1{,}70$); Sul da Ásia $1{,}32$ ($1{,}36$); África Subsaariana $0{,}51$ ($0{,}93$). Só o
+No modelo do Passo~6 (7 regiões, log população e log PIB), os coeficientes regionais (referência: Leste
+Asiático e Pacífico) são: Europa e Ásia Central $1{,}32$ (EP $0{,}82$); América Latina $0{,}62$ ($0{,}79$); \MENA{}
+$-2{,}71$ ($1{,}20$); América do Norte $-2{,}17$ ($1{,}72$); Sul da Ásia $0{,}40$ ($1{,}24$); África Subsaariana
+$0{,}21$ ($0{,}88$). Só o
 \MENA{} se distingue claramente das demais regiões (Figura~\ref{fig:c7}). A América do Norte, com 2 países, tem
 erro-padrão enorme.
 
@@ -559,23 +587,23 @@ erro-padrão enorme.
 \centering
 \includegraphics[width=0.7\textwidth]{fig12_regioes_coef.png}
 \caption{Coeficientes das 7 regiões com IC 95\% (referência: Leste Asiático e Pacífico), no modelo com log
-população e PIB quadrático.}\label{fig:c7}
+população e log PIB.}\label{fig:c7}
 \end{figure}
 
 Testamos agrupamentos sucessivos contra as 7 regiões, sempre com TRV entre modelos encaixados:
 
 \begin{table}[H]
-\caption{Agrupamentos de regiões (modelos com log população e PIB quadrático).}\label{tab:agr}
+\caption{Agrupamentos de regiões (modelos com log população e log PIB).}\label{tab:agr}
 \tabela{agrupamento_regioes.tex}
 \end{table}
 
-\textbf{Conclusão.} O agrupamento geográfico em 4 grupos é rejeitado ($p = 0{,}009$), porque coloca o \MENA{} junto
+\textbf{Conclusão.} O agrupamento geográfico em 4 grupos é rejeitado ($p = 0{,}022$), porque coloca o \MENA{} junto
 com a África Subsaariana. O agrupamento em 3 grupos (\MENA; Europa e América do Norte; demais) não é rejeitado
-($p = 0{,}504$). Dentro dele, a diferença entre ``Europa e América do Norte'' e ``demais'' não é significativa
-($\text{TRV}=2{,}26$, 1~gl, $p = 0{,}133$). Pelo mesmo critério usado em todo o percurso (manter um termo só se o
+($p = 0{,}375$). Dentro dele, a diferença entre ``Europa e América do Norte'' e ``demais'' não é significativa
+($\text{TRV}=1{,}77$, 1~gl, $p = 0{,}184$). Pelo mesmo critério usado em todo o percurso (manter um termo só se o
 TRV for significativo a 5\%), ficamos com \textbf{dois grupos: \MENA{} contra o resto do mundo}. Esse modelo não
-é rejeitado frente às 7 regiões ($p = 0{,}348$), economiza 5 parâmetros e tem o menor BIC da tabela ($121{,}48$).
-O AIC dos modelos com 2 e com 3 grupos é praticamente igual ($108{,}40$ contra $108{,}15$).
+é rejeitado frente às 7 regiões ($p = 0{,}306$), economiza 5 parâmetros e tem o menor AIC ($112{,}85$) e o menor
+BIC ($123{,}31$) da tabela.
 
 \emph{Ressalva:} o agrupamento foi guiado pelos próprios dados, então os valores-$p$ posteriores são
 ligeiramente otimistas. A Seção~\ref{sec:sens} mostra que as conclusões sobre PIB e população não mudam com 3
@@ -587,13 +615,22 @@ Com o modelo reduzido, testamos de novo cada variável que ficou de fora, alguma
 mais alta:
 
 \begin{table}[H]
-\caption{Termos acrescentados ao modelo final, um de cada vez (TRV com 1 gl). AIC do modelo final: 108,40.}
+\caption{Termos acrescentados ao modelo final, um de cada vez (TRV com 1 gl). AIC do modelo final: 112,85.}
 \tabela{termos_adicionais.tex}
 \end{table}
 
-\textbf{Conclusão.} Nenhum termo é significativo a 5\%. O mais próximo é uma dummy separada para a Europa e Ásia
-Central ($p=0{,}055$), que equivale ao modelo com 3 grupos já discutido. Não há evidência de interação entre
-região, renda e tamanho, nem de curvatura adicional (PIB$^3$, população$^2$).
+\textbf{Conclusão.} Dois termos passam de 5\%:
+\begin{itemize}[leftmargin=*]
+\item \textbf{(log PIB)$^2$} ($p=0{,}011$): é a curvatura discutida na Seção~\ref{sec:forma}, que depende dos
+cinco países mais ricos.
+\item \textbf{Dívida pública} ($p=0{,}038$ pelo TRV). O Wald do mesmo coeficiente não é significativo
+($p=0{,}104$), e o BIC piora ($123{,}60$ contra $123{,}31$). O efeito vem de três países com dívida extrema e sem
+metas: Nicarágua (573\% do PIB), Guiana (544\%) e Sudão (274\%). Sem eles, o TRV cai para $p=0{,}142$; com a dívida
+em log, $p=0{,}200$. Como no Passo~6, a dívida fica de fora.
+\end{itemize}
+Nenhum outro termo é significativo. O mais próximo é uma dummy separada para a Europa e Ásia Central
+($p=0{,}069$), que equivale ao modelo com 3 grupos já discutido. Não há evidência de interação entre região, renda
+e tamanho, nem de curvatura na população.
 
 \subsection{Função de ligação no modelo final}
 
@@ -602,21 +639,23 @@ região, renda e tamanho, nem de curvatura adicional (PIB$^3$, população$^2$).
 \tabela{ligacoes.tex}
 \end{table}
 
-A ligação Cauchy tem o menor AIC, mas a diferença para a logit (1,1) está bem abaixo de 2, que é o limiar usual
-para considerar dois modelos distinguíveis. O \emph{link test} de Pregibon, que acrescenta $\hat\eta^2$ ao
-preditor linear, não indica má especificação da ligação (coeficiente $-0{,}063$; $p = 0{,}650$). Mantemos a logit.
+A ligação Cauchy tem o menor AIC, mas a diferença para a logit ($1{,}8$) fica abaixo de 2, o limiar usual para
+considerar dois modelos distinguíveis; a probit é praticamente igual à logit, e a complemento log-log ajusta pior.
+O \emph{link test} de Pregibon, que acrescenta $\hat\eta^2$ ao preditor linear, dá coeficiente $-0{,}40$ com
+$p = 0{,}029$. Esse teste não separa ligação de forma funcional: um $\hat\eta^2$ negativo é exatamente o sinal da
+curvatura da renda (o preditor ``exagera'' nos países com $\hat\eta$ mais alto, que são os mais ricos). É o mesmo
+achado da Seção~\ref{sec:forma}, não um problema novo da logit, e por isso mantemos a ligação canônica.
 
 % ===========================================================================
 \section{Modelo final}
 % ===========================================================================
 
 O modelo ajustado é
-\begin{align*}
-\logit(\hat\pi_i) = {}& -6{,}457 \;-\; 3{,}325\,\MENA_i \;+\; 0{,}441\,\log\text{pop}_i \\
-& +\; 0{,}870\,(\log\text{PIB}_i - 8{,}154) \;-\; 0{,}343\,(\log\text{PIB}_i - 8{,}154)^2 .
-\end{align*}
+\[
+\logit(\hat\pi_i) = -11{,}714 \;-\; 3{,}195\,\MENA_i \;+\; 0{,}408\,\log\text{pop}_i \;+\; 0{,}638\,\log\text{PIB}_i .
+\]
 O IRLS estabiliza a deviance em 4 iterações (Figura~\ref{fig:irls}). O TRV global contra o modelo nulo é
-$G = 137{,}14 - 98{,}40 = 38{,}74$ com 4~gl ($p < 10^{-7}$).
+$G = 137{,}14 - 104{,}85 = 32{,}29$ com 3~gl ($p < 10^{-6}$).
 
 \begin{table}[H]
 \caption{Estimativas do modelo final. RC: razão de chances; IC de perfil de verossimilhança. O $p$ (TRV) testa a
@@ -625,39 +664,30 @@ retirada de cada termo.}\label{tab:final}
 \end{table}
 
 Os testes de Wald e de razão de verossimilhanças concordam, e todos os termos são significativos a 5\%. Os GVIF
-ficam entre 1,02 e 1,51, sem sinal de multicolinearidade.
+ficam entre 1,03 e 1,10, sem sinal de multicolinearidade.
 
 \subsection{Interpretação}
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{Região (\MENA).} Com tamanho e renda fixos, a chance de adotar metas num país do Oriente Médio e
-Norte da África é $0{,}036$ vezes a dos demais, ou seja, cerca de \textbf{96\% menor} (IC 95\%: $0{,}002$ a
-$0{,}203$). O IC é largo porque a região tem um único adotante (Israel).
+Norte da África é $0{,}041$ vezes a dos demais, ou seja, cerca de \textbf{96\% menor} (IC 95\%: $0{,}002$ a
+$0{,}232$). O IC é largo porque a região tem um único adotante (Israel).
 \item \textbf{População.} Cada aumento de uma unidade no log da população (população multiplicada por
-$e\approx 2{,}7$) multiplica a chance de adoção por $1{,}56$ (IC: $1{,}18$ a $2{,}13$). Dobrar a população
-multiplica a chance por $2^{0{,}441} = 1{,}36$. Países maiores têm mais escala para manter um banco central
+$e\approx 2{,}7$) multiplica a chance de adoção por $1{,}50$ (IC: $1{,}15$ a $2{,}04$). Dobrar a população
+multiplica a chance por $2^{0{,}408} = 1{,}33$. Países maiores têm mais escala para manter um banco central
 técnico e mercados financeiros mais profundos.
-\item \textbf{Renda (forma quadrática).} O efeito do PIB depende do nível de renda:
-$\partial\eta/\partial\log\text{PIB} = 0{,}870 - 2\times0{,}343\,(\log\text{PIB} - 8{,}154)$. A parábola tem
-máximo em $\log\text{PIB} = 8{,}154 + 0{,}870/(2\times0{,}343) = 9{,}42$, ou seja, \textbf{cerca de US\$~12{,}4 mil}
-por habitante (20 países da amostra estão acima desse valor). O efeito de um PIB 10\% maior é:
-\begin{center}\small
-\begin{tabular}{lccccc}
-\toprule
-PIB per capita (US\$) & 1.100 & 3.000 & 8.100 & 22.000 & 60.000 \\ \midrule
-RC para PIB $+10\%$ & 1,17 & 1,10 & 1,03 & 0,96 & 0,90 \\ \bottomrule
-\end{tabular}
-\end{center}
-Entre os países pobres e de renda média, a probabilidade de adoção cresce com a renda. Entre os mais ricos, ela
-volta a cair. Isso tem leitura econômica: economias muito ricas, com bancos centrais de credibilidade já
-estabelecida (EUA, Suíça, Dinamarca, Singapura) ou com outra âncora nominal, como câmbio fixo nos países do Golfo,
-tiveram menos incentivo para adotar uma meta formal.
+\item \textbf{Renda.} Cada aumento de uma unidade no log do PIB per capita multiplica a chance por $1{,}89$
+(IC: $1{,}32$ a $2{,}87$). Em termos mais intuitivos, \textbf{dobrar o PIB per capita multiplica a chance por
+$2^{0{,}638} = 1{,}56$}, e um PIB 10\% maior, por $1{,}1^{0{,}638} = 1{,}06$. Como a renda entra em log, o efeito é
+constante em termos \emph{relativos}: passar de US\$~1 mil para 2 mil pesa o mesmo que passar de 10 mil para 20 mil.
+Países mais ricos tendem a ter bancos centrais mais técnicos, sistemas financeiros mais desenvolvidos e dados de
+inflação confiáveis, pré-requisitos usuais do regime.
 \end{itemize}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{fig15_razoes_chances.png}
-\caption{Razões de chances com IC 95\% de perfil (escala log).}
+\caption{Razões de chances com IC 95\% de perfil (escala log). População e PIB: aumento de uma unidade no log.}
 \end{figure}
 
 \begin{figure}[H]
@@ -679,13 +709,13 @@ calculados na escala do preditor linear e transformados.}\label{fig:efeitos}
 \begin{tabular}{lr@{\hspace{1.2cm}}lr}
 \toprule
 \textbf{Medida} & \textbf{Valor} & \textbf{Medida} & \textbf{Valor} \\ \midrule
-Deviance (gl) & 98,40 (96) & AUC (IC 95\%) & 0,840 (0,760--0,920) \\
-$X^2$ de Pearson / gl & 1,062 & AUC (LOO) & 0,799 \\
-AIC & 108,40 & Brier (nulo: 0,243) & 0,158 \\
-BIC & 121,48 & Brier (LOO) & 0,176 \\
-$R^2$ de McFadden & 0,282 & Acurácia, corte 0,5 & 0,792 \\
-$R^2$ de Nagelkerke & 0,429 & Acurácia, corte 0,5 (LOO) & 0,762 \\
-Hosmer--Lemeshow & $\hat C = 10{,}36$; 8 gl; $p=0{,}241$ & Sensib. / especif. (0,5) & 0,714 / 0,847 \\
+Deviance (gl) & 104,85 (97) & AUC (IC 95\%) & 0,823 (0,741--0,905) \\
+$X^2$ de Pearson / gl & 1,092 & AUC (LOO) & 0,793 \\
+AIC & 112,85 & Brier (nulo: 0,243) & 0,171 \\
+BIC & 123,31 & Brier (LOO) & 0,185 \\
+$R^2$ de McFadden & 0,235 & Acurácia, corte 0,5 & 0,782 \\
+$R^2$ de Nagelkerke & 0,368 & Acurácia, corte 0,5 (LOO) & 0,743 \\
+Hosmer--Lemeshow & $\hat C = 7{,}65$; 8 gl; $p=0{,}469$ & Sensib. / especif. (0,5) & 0,667 / 0,864 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -715,24 +745,25 @@ prevista como ``adota'' (corte 0,5); os nomes marcam os erros mais marcantes.}\l
 \begin{tabular}{lcc}
 \toprule
  & \textbf{Previsto: não adota} & \textbf{Previsto: adota} \\ \midrule
-\textbf{Observado: não adota} & 50 & 9 \\
-\textbf{Observado: adota} & 12 & 30 \\
+\textbf{Observado: não adota} & 51 & 8 \\
+\textbf{Observado: adota} & 14 & 28 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{Leitura.}
 \begin{itemize}[leftmargin=*]
-\item O teste de Hosmer--Lemeshow não rejeita a adequação ($p = 0{,}241$). Os pontos de calibração ficam em
+\item O teste de Hosmer--Lemeshow não rejeita a adequação ($p = 0{,}469$). Os pontos de calibração ficam em
 torno da diagonal, sem desvio sistemático.
-\item $X^2/\text{gl} \approx 1{,}06$ não indica sobredispersão. Para resposta binária isso é esperado: um único
+\item $X^2/\text{gl} \approx 1{,}09$ não indica sobredispersão. Para resposta binária isso é esperado: um único
 ensaio por observação não comporta sobredispersão, e a razão serve só como verificação descritiva.
-\item A AUC de $0{,}84$ indica boa discriminação. Na validação \emph{leave-one-out}, ela cai para $0{,}80$ e o
-Brier sobe de $0{,}158$ para $0{,}176$. Esse otimismo pequeno mostra que o modelo não está sobreajustado.
-\item Com corte 0,5, o modelo classifica corretamente 79\% dos países: 50 verdadeiros negativos, 30 verdadeiros
-positivos, 9 falsos positivos e 12 falsos negativos. O corte ótimo de Youden (0,497) praticamente coincide
-com 0,5 (sensibilidade 0,74; especificidade 0,85). Os erros mais marcantes (Figura~\ref{fig:cls}) são Israel e
-Uganda, que adotaram com $\hat\pi \approx 0{,}08$, e EUA, Argentina e China, que não adotaram com $\hat\pi > 0{,}83$.
+\item A AUC de $0{,}82$ indica boa discriminação. Na validação \emph{leave-one-out}, ela cai para $0{,}79$ e o
+Brier sobe de $0{,}171$ para $0{,}185$. Esse otimismo pequeno mostra que o modelo não está sobreajustado.
+\item Com corte 0,5, o modelo classifica corretamente 78\% dos países: 51 verdadeiros negativos, 28 verdadeiros
+positivos, 8 falsos positivos e 14 falsos negativos. O corte ótimo de Youden (0,425) troca um pouco de
+especificidade por sensibilidade (sensibilidade 0,79; especificidade 0,80). Os erros mais marcantes
+(Figura~\ref{fig:cls}) são Israel, que adotou com $\hat\pi = 0{,}11$, e EUA, Suíça e China, que não adotaram com
+$\hat\pi \geq 0{,}80$.
 \end{itemize}
 
 % ===========================================================================
@@ -758,16 +789,17 @@ médios agrupados por decil de $\hat\pi$ (faixa: $\pm2$ erros-padrão).}\label{f
 \begin{itemize}[leftmargin=*]
 \item \textbf{Envelope:} nenhum dos 101 pontos fica fora das bandas simuladas (Figura~\ref{fig:env}). É o principal
 indício de que a distribuição e a ligação estão adequadas.
-\item \textbf{Resíduos quantílicos:} alinhados à reta no Q-Q, com Shapiro--Wilk $W = 0{,}986$ e $p = 0{,}342$. A
+\item \textbf{Resíduos quantílicos:} alinhados à reta no Q-Q, com Shapiro--Wilk $W = 0{,}983$ e $p = 0{,}221$. A
 curva \emph{lowess} contra $\hat\mu$ fica em torno de zero, sem tendência.
 \item As duas ``faixas'' no gráfico de $r^*_D$ contra $\hat\mu$ são inerentes à resposta binária (uma para
 $y=1$, outra para $y=0$) e não indicam problema.
 \item \textbf{Resíduos agrupados:} os 10 pontos ficam dentro de $\pm2$ erros-padrão.
-\item Três países têm $|r^*_{D}| > 2$: \textbf{Israel} ($2{,}39$, adota com $\hat\pi = 0{,}07$), \textbf{Uganda}
-($2{,}30$, adota com $\hat\pi = 0{,}08$) e \textbf{Estados Unidos} ($-2{,}20$, não adota com $\hat\pi = 0{,}90$).
-São 3\% da amostra, perto dos 5\% esperados sob o modelo, e todos têm explicação conhecida: Israel é o único
-adotante do \MENA; Uganda está entre as economias pequenas citadas por Zhang; e os EUA são um caso de fronteira
-(o Fed tem meta de 2\% desde 2012, mas o FMI não o classifica como regime de metas pleno).
+\item Três países têm $|r^*_{D}| > 2$: \textbf{Estados Unidos} ($-2{,}50$, não adota com $\hat\pi = 0{,}95$),
+\textbf{Israel} ($2{,}24$, adota com $\hat\pi = 0{,}11$) e \textbf{Suíça} ($-2{,}03$, não adota com
+$\hat\pi = 0{,}86$). São 3\% da amostra, perto dos 5\% esperados sob o modelo, e todos têm explicação conhecida:
+Israel é o único adotante do \MENA; os EUA são um caso de fronteira (o Fed tem meta de 2\% desde 2012, mas o FMI
+não o classifica como regime de metas pleno); e a Suíça tem um regime próprio de estabilidade de preços. EUA e
+Suíça são dois dos países ricos que geram a curvatura da renda.
 \end{itemize}
 
 \begin{figure}[H]
@@ -776,10 +808,12 @@ adotante do \MENA; Uganda está entre as economias pequenas citadas por Zhang; e
 \caption{Resíduos quantílicos contra todas as covariáveis, inclusive as que ficaram fora do modelo.}\label{fig:rescov}
 \end{figure}
 
-Os resíduos contra as covariáveis (Figura~\ref{fig:rescov}) não mostram padrão: as variáveis excluídas não
-carregam estrutura que o modelo tenha deixado de captar, e a forma funcional de PIB e população está adequada.
+Os resíduos contra as covariáveis (Figura~\ref{fig:rescov}) não mostram padrão forte: as variáveis excluídas
+não carregam estrutura que o modelo tenha deixado de captar. No painel do PIB, a suavização desce um pouco no
+extremo de renda mais alta, reflexo dos poucos países ricos sem metas.
 
 \subsection{Alavancagem e influência}
+\label{sec:inf}
 
 \begin{figure}[H]
 \centering
@@ -802,15 +836,15 @@ $\pm2/\sqrt n$.}\label{fig:dfb}
 
 \textbf{Leitura.}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Alavancagem.} Sete países passam de $2p/n = 0{,}099$: Suíça ($h=0{,}20$), Índia, Noruega, Irã,
-Islândia, Arábia Saudita e Seicheles. São países com combinações extremas de renda e tamanho (renda muito alta
-com população pequena, ou população muito grande com renda baixa), mas a maioria tem resíduo pequeno.
-\item \textbf{Cook.} O maior valor é o de Israel ($0{,}24$), seguido de EUA ($0{,}13$) e Uganda ($0{,}12$). Todos
-estão muito abaixo de 1 (e do percentil 50 da $F_{p,n-p}$, $\approx 0{,}88$), então nenhum ponto
-isoladamente domina o ajuste.
-\item \textbf{DFBETAS.} O maior valor é o de Israel no coeficiente do \MENA{} ($0{,}65$), o que é esperado, já que
-Israel é o único adotante da região. China (log população, $0{,}53$), Uganda (PIB, $0{,}44$) e Suíça (PIB$^2$,
-$0{,}47$) também se destacam. A Seção~\ref{sec:sens} verifica se esses pontos mudam as conclusões.
+\item \textbf{Alavancagem.} Oito países passam de $2p/n = 0{,}079$: Arábia Saudita ($h=0{,}15$), Islândia, Israel,
+Bahamas, Seicheles, Irã, China e Índia. São países com combinações extremas de renda, tamanho e região (como os
+países ricos do \MENA, ou população muito grande com renda média), mas a maioria tem resíduo pequeno.
+\item \textbf{Cook.} O maior valor é o de Israel ($0{,}28$), seguido de EUA ($0{,}17$), China ($0{,}10$) e Suíça
+($0{,}09$). Todos estão muito abaixo de 1 (e do percentil 50 da $F_{p,n-p}$, $\approx 0{,}85$), então nenhum
+ponto isoladamente domina o ajuste.
+\item \textbf{DFBETAS.} O maior valor é o de Israel no coeficiente do \MENA{} ($0{,}68$), o que é esperado, já que
+Israel é o único adotante da região. China (log população, $0{,}51$), Suíça (log PIB, $0{,}44$) e EUA
+(intercepto, $0{,}41$) também se destacam. A Seção~\ref{sec:sens} verifica se esses pontos mudam as conclusões.
 \end{itemize}
 
 % ===========================================================================
@@ -826,25 +860,28 @@ $0{,}47$) também se destacam. A Seção~\ref{sec:sens} verifica se esses pontos
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig24_sensibilidade.png}
-\caption{Coeficientes de população, PIB e PIB$^2$ com IC 95\% (Wald) sob os ajustes alternativos.}\label{fig:sens}
+\caption{Coeficientes de população e PIB com IC 95\% (Wald) sob os ajustes alternativos.}\label{fig:sens}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
 \item \textbf{Sem os pioneiros} (Austrália, Canadá, Nova Zelândia, Reino Unido e Suécia). Para esses cinco
-países os preditores são pós-adoção. Sem eles, os coeficientes mudam pouco e mantêm o sinal: o PIB$^2$ fica até
-mais acentuado ($-0{,}387$).
+países os preditores são pós-adoção. Sem eles, os coeficientes mudam pouco e mantêm o sinal (PIB de $0{,}638$ para
+$0{,}544$; população de $0{,}408$ para $0{,}387$).
 \item \textbf{Sem Israel.} O \MENA{} passa a ter zero adotantes, há \textbf{separação completa}, e a estimativa
 diverge ($\hat\beta \approx -19$, com erro-padrão gigantesco). É um alerta importante: o efeito do \MENA{} é
 real na amostra (1 em 17), mas sua magnitude depende de um único país. Os demais coeficientes quase não mudam.
 \item \textbf{Firth.} A verossimilhança penalizada de \citet{firth} corrige o viés de máxima verossimilhança em
-amostras pequenas e lida bem com separação. Os coeficientes encolhem um pouco, o do \MENA{} de $-3{,}33$ para
-$-2{,}88$, mas sinais e ordem de grandeza se mantêm.
+amostras pequenas e lida bem com separação. Os coeficientes encolhem um pouco, o do \MENA{} de $-3{,}20$ para
+$-2{,}76$, mas sinais e ordem de grandeza se mantêm.
 \item \textbf{Probit.} Multiplicando os coeficientes probit por $\approx 1{,}6$ (razão entre os desvios-padrão da
 logística e da normal), eles ficam muito próximos dos da logit.
 \item \textbf{Três grupos de regiões.} Os coeficientes de população e PIB praticamente não mudam.
+\item \textbf{Sem os 3 de maior Cook} (Israel, EUA e China). O \MENA{} diverge pelo mesmo motivo do caso sem Israel;
+população e PIB ficam mais fortes ($0{,}63$ e $0{,}75$).
 \end{itemize}
 
-Em todos os cenários, \textbf{o efeito positivo da população e o formato de U invertido na renda se mantêm}.
+Em todos os cenários, \textbf{os efeitos positivos da população e da renda se mantêm}, com intervalos que nunca
+cruzam o zero.
 
 % ===========================================================================
 \section{Conclusões}
@@ -852,15 +889,16 @@ Em todos os cenários, \textbf{o efeito positivo da população e o formato de U
 
 \begin{enumerate}[leftmargin=*]
 \item Entre os países com política monetária própria, a adoção do regime de metas está associada a
-\textbf{maior população} e a uma \textbf{renda intermediária-alta}: a probabilidade cresce com o PIB per capita
-até cerca de US\$~12 mil e depois cai. Países do \textbf{Oriente Médio e Norte da África} adotaram muito menos
-que o resto do mundo, mesmo com renda e tamanho fixos.
+\textbf{maior população} e a \textbf{maior renda}: dobrar a população multiplica a chance de adoção por
+$1{,}33$, e dobrar o PIB per capita, por $1{,}56$. Países do \textbf{Oriente Médio e Norte da África} adotaram
+muito menos que o resto do mundo, mesmo com renda e tamanho fixos.
 \item A dívida pública, a governança, a inflação, a abertura comercial e o crédito privado diferem entre os
-grupos na análise marginal, mas não acrescentam informação depois de controlar por região, tamanho e renda.
+grupos na análise marginal, mas não acrescentam informação robusta depois de controlar por região, tamanho e
+renda (a dívida só é significativa por causa de três países com dívida extrema).
 \item O percurso de modelagem levou, por deviance, AIC e TRV, ao modelo com região, log população e
-log PIB per capita. O estudo da forma funcional mostrou que a renda entra de forma quadrática e
-que as 7 regiões podem ser resumidas em um indicador do \MENA, o que reduz o modelo de 9 para 5 parâmetros, o
-AIC de $116{,}84$ para $108{,}40$ e o BIC de $140{,}38$ para $121{,}48$.
+log PIB per capita. As 7 regiões podem ser resumidas em um indicador do \MENA, o que reduz o modelo de 9 para
+4 parâmetros, o AIC de $116{,}84$ para $112{,}85$ e o BIC de $140{,}38$ para $123{,}31$. A renda foi mantida
+linear no logit: a curvatura detectada depende de cinco países muito ricos.
 \item O diagnóstico não aponta problemas: envelope sem pontos fora, resíduos quantílicos aproximadamente
 normais, Hosmer--Lemeshow não significativo, boa discriminação fora da amostra e nenhuma observação
 isoladamente dominante.
@@ -869,8 +907,11 @@ isoladamente dominante.
 \paragraph{Limitações.} (i) O desenho é de corte transversal: os resultados são de \emph{associação} com
 características pré-adoção, não de causalidade, e não modelam o \emph{momento} da adoção (um modelo de duração
 seria o passo natural). (ii) Com 42 eventos, o poder para detectar efeitos moderados é limitado. (iii) O efeito
-do \MENA{} depende de Israel, e o agrupamento de regiões foi guiado pelos dados. (iv) A classificação do FMI
-envolve julgamento, como mostram os casos de fronteira dos EUA, da Argentina e da Ucrânia.
+do \MENA{} depende de Israel, e o agrupamento de regiões foi guiado pelos dados. (iv) O modelo linear
+superestima a probabilidade de adoção nos países mais ricos (EUA, Suíça, Dinamarca): um termo quadrático na renda
+reduziria a deviance em $6{,}45$ ($p=0{,}011$), mas esse ganho some sem cinco países. (v) A classificação do FMI
+envolve julgamento, como mostram os casos de fronteira dos EUA, da Argentina e da Ucrânia. (vi) A independência
+entre países é suposta, não testada: difusão regional do regime violaria essa hipótese.
 
 % ===========================================================================
 \appendix
@@ -898,25 +939,26 @@ Pacotes de R: \texttt{readxl}, \texttt{ggplot2}, \texttt{patchwork}, \texttt{car
 \begin{tabular}{lcc@{\hspace{1cm}}lcc}
 \toprule
 \textbf{País} & \textbf{Adota} & $\hat\pi$ & \textbf{País} & \textbf{Adota} & $\hat\pi$ \\ \midrule
-Israel & sim & 0,072 & Gana & sim & 0,291 \\
-Uganda & sim & 0,080 & Islândia & sim & 0,310 \\
-Estados Unidos & não & 0,896 & Singapura & não & 0,623 \\
-Argentina & não & 0,850 & Geórgia & sim & 0,380 \\
-China & não & 0,835 & Dinamarca & não & 0,601 \\
-Armênia & sim & 0,210 & Moldávia & sim & 0,407 \\
-Malásia & não & 0,778 & Belarus & não & 0,567 \\
-Venezuela & não & 0,751 & Quênia & sim & 0,457 \\
-Mongólia & sim & 0,279 & Maurício & sim & 0,467 \\
-Albânia & sim & 0,291 & Suíça & não & 0,513 \\
- & & & Sri Lanka & sim & 0,500 \\
+Estados Unidos & não & 0,951 & Albânia & sim & 0,275 \\
+Israel & sim & 0,105 & Singapura & não & 0,721 \\
+Suíça & não & 0,859 & Moldávia & sim & 0,323 \\
+China & não & 0,802 & Geórgia & sim & 0,329 \\
+Dinamarca & não & 0,799 & Maurício & sim & 0,335 \\
+Argentina & não & 0,772 & Malásia & não & 0,646 \\
+Armênia & sim & 0,244 & Gana & sim & 0,359 \\
+Mongólia & sim & 0,254 & Venezuela & não & 0,613 \\
+Uganda & sim & 0,265 & Sri Lanka & sim & 0,445 \\
+Quênia & sim & 0,448 & Paraguai & sim & 0,464 \\
+Rep. Dominicana & sim & 0,472 & Guatemala & sim & 0,484 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 Entre os falsos positivos estão economias grandes e de renda média-alta que preferiram outras âncoras ou
-regimes (EUA, China, Malásia, Singapura, Dinamarca com câmbio fixo ao euro) e países com histórico de
+regimes (EUA, Suíça, China, Malásia, Singapura, Dinamarca com câmbio fixo ao euro) e países com histórico de
 instabilidade institucional (Argentina, Venezuela). Os falsos negativos são, em geral, economias pequenas
-ou pobres que adotaram o regime com apoio técnico do FMI (Armênia, Geórgia, Moldávia, Uganda, Gana).
+ou pobres que adotaram o regime com apoio técnico do FMI (Armênia, Geórgia, Moldávia, Uganda, Gana), além de
+vários países latino-americanos de renda média com $\hat\pi$ pouco abaixo de 0,5.
 
 % ===========================================================================
 \begin{thebibliography}{9}

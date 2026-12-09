@@ -421,11 +421,11 @@ mA <- ajusta("metas ~ regiao + log_populacao + log_pib_pc")
 mQ <- ajusta("metas ~ regiao + log_populacao + pib_c + I(pib_c^2)")
 mS <- ajusta("metas ~ regiao + log_populacao + ns(log_pib_pc, df = 3)")
 mBT <- ajusta("metas ~ regiao + log_populacao + log_pib_pc + I(log_pib_pc * log(log_pib_pc)) + I(log_populacao * log(log_populacao))")
-mP2 <- ajusta("metas ~ regiao + log_populacao + I(log_populacao^2) + pib_c + I(pib_c^2)")
+mP2 <- ajusta("metas ~ regiao + log_populacao + I(log_populacao^2) + log_pib_pc")
 bt <- summary(mBT)$coefficients
 ff <- rbind(data.frame(Teste = "Quadrático em log PIB (vs. linear)", dD = deviance(mA) - deviance(mQ), gl = 1),
             data.frame(Teste = "Spline natural (3 gl) vs. linear", dD = deviance(mA) - deviance(mS), gl = 2),
-            data.frame(Teste = "Quadrático em log pop. (dado PIB quadr.)", dD = deviance(mQ) - deviance(mP2), gl = 1))
+            data.frame(Teste = "Quadrático em log pop. (vs. linear)", dD = deviance(mA) - deviance(mP2), gl = 1))
 ff$p <- pchisq(ff$dD, ff$gl, lower.tail = FALSE)
 say("\n# Forma funcional"); for (i in 1:3) say(ff$Teste[i], " | ", fmt(ff$dD[i]), " | ", fmtp(ff$p[i]))
 say("Box-Tidwell PIB: z = ", fmt(bt[nrow(bt) - 1, 3]), ", p = ", fmtp(bt[nrow(bt) - 1, 4]))
@@ -462,8 +462,8 @@ dados$regiao_ag <- relevel(factor(mapa_ag[dados$regiao]), ref = "OrMedio_Africa"
 dados$mena <- as.integer(grepl("Middle East", dados$regiao))
 dados$reg3 <- factor(ifelse(dados$mena == 1, "MENA", ifelse(dados$regiao %in% c("Europe & Central Asia", "North America"),
                      "Europa_AmNorte", "Demais")), c("MENA", "Demais", "Europa_AmNorte"))
-coef7 <- summary(mQ)$coefficients[grep("^regiao", names(coef(mQ))), ]
-say("\n# Coeficientes das 7 regioes (ref. Leste Asiatico), modelo quadratico")
+coef7 <- summary(mA)$coefficients[grep("^regiao", names(coef(mA))), ]
+say("\n# Coeficientes das 7 regioes (ref. Leste Asiatico), modelo linear")
 for (i in seq_len(nrow(coef7))) say(rownames(coef7)[i], " | ", fmt(coef7[i, 1]), " (", fmt(coef7[i, 2]), ")")
 c7 <- data.frame(reg = c("Leste Asiático e Pacífico", nomes_reg[sub("^regiao", "", rownames(coef7))]),
                  b = c(0, coef7[, 1]), se = c(0, coef7[, 2]))
@@ -477,8 +477,8 @@ p_c7 <- ggplot(c7, aes(b, reg)) + geom_vline(xintercept = 0, colour = EIXO) +
   theme(axis.text.y = element_text(colour = TINTA))
 salvar("fig12_regioes_coef", p_c7, 7.4, 4.6)
 
-base <- "log_populacao + pib_c + I(pib_c^2)"
-m7 <- mQ; mAg <- ajusta(paste("metas ~ regiao_ag +", base)); m3 <- ajusta(paste("metas ~ reg3 +", base))
+base <- "log_populacao + log_pib_pc"
+m7 <- mA; mAg <- ajusta(paste("metas ~ regiao_ag +", base)); m3 <- ajusta(paste("metas ~ reg3 +", base))
 m2 <- ajusta(paste("metas ~ mena +", base)); m0r <- ajusta(paste("metas ~", base))
 cmp <- function(ma, mb) { dd <- deviance(ma) - deviance(mb); g <- df.residual(ma) - df.residual(mb); c(dd, g, pchisq(dd, g, lower.tail = FALSE)) }
 agr <- as.data.frame(rbind(
@@ -505,11 +505,11 @@ tab_tex(data.frame(Agrupamento = agr[, 1], p = agr[, 2], Deviance = br(num(agr[,
 mf <- m2; f_final <- formula(mf)
 say("\n# MODELO FINAL: ", deparse(f_final))
 extras <- c("divida_publica", "governanca", "abertura", "credito_privado", "log_inflacao",
-            "I(regiao == 'Europe & Central Asia')", "mena:log_populacao", "mena:pib_c", "log_populacao:pib_c",
-            "I(log_populacao^2)", "I(pib_c^3)")
+            "I(regiao == 'Europe & Central Asia')", "mena:log_populacao", "mena:log_pib_pc", "log_populacao:log_pib_pc",
+            "I(log_populacao^2)", "I(pib_c^2)")
 rot_extras <- c("+ dívida pública", "+ governança", "+ abertura", "+ crédito privado", "+ log inflação",
                 "+ dummy Europa e Ásia Central", "MENA $\\times$ log pop.", "MENA $\\times$ PIB", "log pop. $\\times$ PIB",
-                "+ (log pop.)$^2$", "+ PIB$^3$")
+                "+ (log pop.)$^2$", "+ (log PIB centralizado)$^2$")
 ext <- do.call(rbind, lapply(seq_along(extras), function(i) {
   mm <- update(mf, as.formula(paste(". ~ . +", extras[i]))); dd <- deviance(mf) - deviance(mm)
   data.frame(Termo = rot_extras[i], dD = dd, AIC = AIC(mm), p = pchisq(dd, 1, lower.tail = FALSE)) }))
@@ -556,7 +556,7 @@ s <- summary(mf)$coefficients
 ci_perf <- suppressMessages(confint(mf)); ci_wald <- confint.default(mf)
 d1 <- drop1(mf, test = "Chisq")
 nomes_coef <- c("(Intercept)" = "Intercepto", mena = "MENA (Or. Médio e N. África)", log_populacao = "log população",
-                pib_c = "log PIB pc (centralizado)", "I(pib_c^2)" = "(log PIB pc centralizado)$^2$")
+                log_pib_pc = "log PIB pc")
 trv_termo <- c(NA, d1$`Pr(>Chi)`[-1])
 coefs <- data.frame(Termo = nomes_coef[rownames(s)], Est = br(s[, 1], 3), EP = br(s[, 2], 3), z = br(s[, 3]),
                     pW = fmtp(s[, 4]), pTRV = ifelse(is.na(trv_termo), "---", fmtp(trv_termo)), OR = br(exp(s[, 1]), 3),
@@ -568,21 +568,33 @@ for (i in seq_len(nrow(s))) say(rownames(s)[i], " | b=", fmt(s[i, 1], 4), " | ep
                                 " | pTRV=", ifelse(is.na(trv_termo[i]), "-", fmtp(trv_termo[i])), " | OR=", fmt(exp(s[i, 1]), 3),
                                 " [", fmt(exp(ci_perf[i, 1]), 3), "; ", fmt(exp(ci_perf[i, 2]), 3), "]")
 b <- coef(mf)
-vert_c <- -b["pib_c"] / (2 * b["I(pib_c^2)"]); vert <- vert_c + media_pib
-say("Vertice: log PIB = ", fmt(vert, 3), "; US$ ", fmt(exp(vert), 0), "; paises acima: ", sum(dados$log_pib_pc > vert))
-say("RC dobrar pop: ", fmt(exp(b["log_populacao"] * log(2)), 3))
-for (xx in c(7, 8, 9, 10, 11)) say("logPIB=", xx, " (US$ ", fmt(exp(xx), 0), "): RC +10% PIB = ",
-                                   fmt(exp((b["pib_c"] + 2 * b["I(pib_c^2)"] * (xx - media_pib)) * log(1.1)), 3))
+say("RC dobrar pop: ", fmt(2^b["log_populacao"], 3), "; RC dobrar PIB: ", fmt(2^b["log_pib_pc"], 3),
+    "; RC +10% PIB: ", fmt(1.1^b["log_pib_pc"], 3), "; RC +10% pop: ", fmt(1.1^b["log_populacao"], 3))
+# curvatura da renda: quanto depende dos países mais ricos?
+curv <- function(sub, rot) { dd <- dados[sub, ]; a <- glm(f_final, binomial, dd); q <- update(a, . ~ . + I(pib_c^2))
+  x <- deviance(a) - deviance(q); say("Curvatura (", rot, "): n = ", nrow(dd), ", dD = ", fmt(x), ", p = ", fmtp(pchisq(x, 1, lower.tail = FALSE))) }
+say("\n# Curvatura da renda sobre o modelo final")
+ricos <- dados$pais[order(-dados$log_pib_pc)][1:5]; say("5 mais ricos: ", paste(ricos, collapse = ", "))
+curv(rep(TRUE, n), "todos"); curv(dados$adotou_ate_1997 == 0, "sem pioneiros")
+curv(!(dados$pais %in% ricos), "sem os 5 mais ricos"); curv(rank(-dados$log_pib_pc) > 10, "sem os 10 mais ricos")
+# dívida: robustez do TRV
+say("\n# Divida sobre o modelo final")
+mdv <- update(mf, . ~ . + divida_publica); say("Wald p = ", fmtp(summary(mdv)$coefficients["divida_publica", 4]), "; coef = ", fmt(coef(mdv)["divida_publica"], 4))
+ext3 <- dados$pais[order(-dados$divida_publica)][1:3]; say("3 maiores dividas: ", paste(ext3, " (", round(sort(-dados$divida_publica)[1:3] * -1), "%)", sep = "", collapse = ", "))
+sub3 <- !(dados$pais %in% ext3); a3 <- glm(f_final, binomial, dados[sub3, ]); b3 <- update(a3, . ~ . + divida_publica)
+say("TRV divida sem os 3: dD = ", fmt(deviance(a3) - deviance(b3)), ", p = ", fmtp(pchisq(deviance(a3) - deviance(b3), 1, lower.tail = FALSE)))
+bl <- update(mf, . ~ . + log(divida_publica)); say("TRV log(divida): dD = ", fmt(deviance(mf) - deviance(bl)), ", p = ", fmtp(pchisq(deviance(mf) - deviance(bl), 1, lower.tail = FALSE)))
+say("BIC final = ", fmt(BIC(mf)), "; BIC + divida = ", fmt(BIC(mdv)), "; AIC + divida = ", fmt(AIC(mdv)))
 v <- vif(mf); say("\n# GVIF final"); for (i in seq_along(v)) say(names(v)[i], " = ", fmt(v[i], 3))
 G <- deviance(m_nulo) - deviance(mf); gG <- df.residual(m_nulo) - df.residual(mf)
 say("TRV global: G = ", fmt(G), ", gl = ", gG, ", p = ", format(pchisq(G, gG, lower.tail = FALSE), digits = 3))
 
 # ---- Gráfico do percurso de seleção --------------------------------------------
 caminho <- data.frame(
-  passo = c("Nulo", "+ dívida", "+ região", "+ log pop.", "+ log PIB", "\u2212 dívida", "+ log PIB²", "7 \u2192 2 regiões"))
+  passo = c("Nulo", "+ dívida", "+ região", "+ log pop.", "+ log PIB", "\u2212 dívida", "7 \u2192 2 regiões"))
 mods_cam <- list(m_nulo, ajusta("metas ~ divida_publica"), ajusta("metas ~ divida_publica + regiao"),
                  ajusta("metas ~ divida_publica + regiao + log_populacao"),
-                 ajusta("metas ~ divida_publica + regiao + log_populacao + log_pib_pc"), mA, mQ, mf)
+                 ajusta("metas ~ divida_publica + regiao + log_populacao + log_pib_pc"), mA, mf)
 caminho$p <- sapply(mods_cam, function(m) length(coef(m)))
 caminho$D <- sapply(mods_cam, deviance); caminho$AIC <- sapply(mods_cam, AIC); caminho$BIC <- sapply(mods_cam, BIC)
 caminho$passo <- factor(caminho$passo, caminho$passo)
@@ -592,7 +604,7 @@ cl <- rbind(data.frame(passo = caminho$passo, crit = "Deviance", v = caminho$D),
 cl$crit <- factor(cl$crit, c("Deviance", "AIC", "BIC"))
 p_cam <- ggplot(cl, aes(passo, v, colour = crit, group = crit)) +
   geom_line(linewidth = 1.2) + geom_point(size = 3.2) +
-  geom_text(data = cl[cl$passo == levels(cl$passo)[8], ], aes(label = br(v, 1)), hjust = -0.35, size = 3.8, show.legend = FALSE, colour = TINTA) +
+  geom_text(data = cl[cl$passo == levels(cl$passo)[nlevels(cl$passo)], ], aes(label = br(v, 1)), hjust = -0.35, size = 3.8, show.legend = FALSE, colour = TINTA) +
   geom_text(data = data.frame(passo = caminho$passo, v = 150, lab = paste0(caminho$p, " parâm.")), aes(passo, v, label = lab),
             inherit.aes = FALSE, size = 3.3, colour = TINTA2) +
   scale_colour_manual(values = c(ADOTA, NAO, TERC)) +
@@ -603,7 +615,7 @@ salvar("fig14_percurso", p_cam, 11.5, 5)
 say("\n# Caminho"); for (i in seq_len(nrow(caminho))) say(caminho$passo[i], " | p=", caminho$p[i], " | D=", fmt(caminho$D[i]), " | AIC=", fmt(caminho$AIC[i]), " | BIC=", fmt(caminho$BIC[i]))
 
 # ---- Razões de chances -------------------------------------------------------------
-orr <- data.frame(termo = c("Oriente Médio e N. África (MENA)", "log população (+1)", "log PIB pc (inclinação na média)", "(log PIB pc)²"),
+orr <- data.frame(termo = c("Oriente Médio e N. África (MENA)", "log população (+1)", "log PIB per capita (+1)"),
                   OR = exp(b[-1]), lo = exp(ci_perf[-1, 1]), hi = exp(ci_perf[-1, 2]))
 orr$termo <- factor(orr$termo, rev(orr$termo)); orr$pos <- orr$OR > 1
 p_or <- ggplot(orr, aes(OR, termo)) + geom_vline(xintercept = 1, colour = EIXO, linewidth = 0.7) +
@@ -614,7 +626,7 @@ p_or <- ggplot(orr, aes(OR, termo)) + geom_vline(xintercept = 1, colour = EIXO, 
   scale_x_log10(breaks = c(0.003, 0.01, 0.03, 0.1, 0.3, 1, 3), labels = function(x) sub("\\.", ",", x)) +
   labs(x = "Razão de chances (escala log) com IC 95% de perfil", y = NULL) +
   theme(axis.text.y = element_text(colour = TINTA, size = 12))
-salvar("fig15_razoes_chances", p_or, 8.8, 4.4)
+salvar("fig15_razoes_chances", p_or, 8.8, 3.6)
 
 # ---- Probabilidades previstas ---------------------------------------------------------
 grade <- expand.grid(log_pib_pc = seq(min(dados$log_pib_pc), max(dados$log_pib_pc), length = 200), mena = 0:1,
@@ -625,14 +637,12 @@ grade$p <- plogis(pr$fit); grade$lo <- plogis(pr$fit - 1.96 * pr$se.fit); grade$
 grade$grupo <- factor(grade$mena, 0:1, c("Demais regiões", "Oriente Médio e N. África"))
 p_ef1 <- ggplot(grade, aes(exp(log_pib_pc), p, colour = grupo, fill = grupo)) +
   geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.16, colour = NA) + geom_line(linewidth = 1.4) +
-  geom_vline(xintercept = exp(vert), colour = TINTA2, linewidth = 0.5) +
-  annotate("text", x = exp(vert) * 1.08, y = 0.97, label = "máximo: US$ 12,4 mil", hjust = 0, size = 3.7, colour = TINTA2) +
   scale_x_log10(labels = scales::dollar_format(accuracy = 1, big.mark = ".", decimal.mark = ","), breaks = c(300, 1000, 3000, 10000, 30000)) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
   scale_colour_manual(values = c(ADOTA, NAO)) + scale_fill_manual(values = c(ADOTA, NAO)) +
-  labs(x = "PIB per capita 1990–97 (escala log)", y = "P(adotar metas)", title = "Renda: U invertido",
+  labs(x = "PIB per capita 1990–97 (escala log)", y = "P(adotar metas)", title = "Renda: quanto mais rico, mais adota",
        subtitle = "População na mediana; faixa = IC 95%")
-grade2 <- expand.grid(log_populacao = seq(min(dados$log_populacao), max(dados$log_populacao), length = 200), mena = 0:1, pib_c = 0)
+grade2 <- expand.grid(log_populacao = seq(min(dados$log_populacao), max(dados$log_populacao), length = 200), mena = 0:1, log_pib_pc = media_pib)
 pr2 <- predict(mf, grade2, type = "link", se.fit = TRUE)
 grade2$p <- plogis(pr2$fit); grade2$lo <- plogis(pr2$fit - 1.96 * pr2$se.fit); grade2$hi <- plogis(pr2$fit + 1.96 * pr2$se.fit)
 grade2$grupo <- factor(grade2$mena, 0:1, c("Demais regiões", "Oriente Médio e N. África"))
@@ -831,7 +841,7 @@ p_i2 <- ggplot(ckd, aes(ck, pais)) + geom_vline(xintercept = corte_ck, colour = 
 salvar("fig22_influencia", p_i1 + p_i2 + plot_layout(widths = c(1.6, 1)), 13, 5.6)
 
 dfl <- do.call(rbind, lapply(colnames(dfb)[-1], function(k) data.frame(termo = k, i = seq_len(n), v = dfb[, k], pais = dados$nome_pt)))
-dfl$termo <- factor(dfl$termo, colnames(dfb)[-1], c("MENA", "log população", "log PIB (c)", "log PIB (c)²"))
+dfl$termo <- factor(dfl$termo, colnames(dfb)[-1], c("MENA", "log população", "log PIB"))
 p_dfb <- ggplot(dfl, aes(i, v)) + geom_hline(yintercept = c(-corte_dfb, corte_dfb), colour = VERM, linewidth = 0.4) +
   geom_hline(yintercept = 0, colour = EIXO) +
   geom_segment(aes(xend = i, yend = 0), colour = CINZA1, linewidth = 0.5) + geom_point(colour = ADOTA, size = 1.3) +
@@ -850,23 +860,21 @@ mfirth <- logistf(f_final, data = dados)
 tsens <- do.call(rbind, lapply(names(sens), function(k) { m <- sens[[k]]; cf <- coef(m); se <- sqrt(diag(vcov(m)))
   if (grepl("Probit", k)) { cf <- cf * 1.6; se <- se * 1.6 }
   data.frame(Ajuste = k, n = length(m$y), MENA = if ("mena" %in% names(cf)) cf["mena"] else NA, pop = cf["log_populacao"],
-             pib = cf["pib_c"], pib2 = cf["I(pib_c^2)"], se_pop = se["log_populacao"], se_pib = se["pib_c"], se_pib2 = se["I(pib_c^2)"]) }))
+             pib = cf["log_pib_pc"], se_pop = se["log_populacao"], se_pib = se["log_pib_pc"]) }))
 sef <- sqrt(diag(vcov(mfirth))); names(sef) <- names(coef(mfirth))
 tsens <- rbind(tsens, data.frame(Ajuste = "Firth (verossimilhança penalizada)", n = n, MENA = coef(mfirth)["mena"], pop = coef(mfirth)["log_populacao"],
-                                 pib = coef(mfirth)["pib_c"], pib2 = coef(mfirth)["I(pib_c^2)"], se_pop = sef["log_populacao"],
-                                 se_pib = sef["pib_c"], se_pib2 = sef["I(pib_c^2)"]))
+                                 pib = coef(mfirth)["log_pib_pc"], se_pop = sef["log_populacao"], se_pib = sef["log_pib_pc"]))
 say("\n# Sensibilidade")
 for (i in seq_len(nrow(tsens))) say(tsens$Ajuste[i], " | n=", tsens$n[i], " | MENA=", fmt(tsens$MENA[i], 3), " | pop=", fmt(tsens$pop[i], 3),
-                                    " | pib=", fmt(tsens$pib[i], 3), " | pib2=", fmt(tsens$pib2[i], 3))
+                                    " | pib=", fmt(tsens$pib[i], 3))
 say("Sem Israel: convergiu = ", sens[["Sem Israel"]]$converged)
 ptab <- tsens
 ptab$MENA <- ifelse(is.na(ptab$MENA), "---", ifelse(abs(ptab$MENA) > 10, paste0(br(ptab$MENA), "$^\\dagger$"), br(ptab$MENA, 3)))
-tab_tex(data.frame(Ajuste = ptab$Ajuste, n = ptab$n, MENA = ptab$MENA, `log pop.` = br(ptab$pop, 3), `log PIB (c)` = br(ptab$pib, 3),
-                   `log PIB (c)$^2$` = br(ptab$pib2, 3), check.names = FALSE), "sensibilidade.tex", "lrrrrr", 1)
+tab_tex(data.frame(Ajuste = ptab$Ajuste, n = ptab$n, MENA = ptab$MENA, `log pop.` = br(ptab$pop, 3), `log PIB` = br(ptab$pib, 3),
+                   check.names = FALSE), "sensibilidade.tex", "lrrrr", 1)
 sl <- rbind(data.frame(aj = tsens$Ajuste, termo = "log população", b = tsens$pop, se = tsens$se_pop),
-            data.frame(aj = tsens$Ajuste, termo = "log PIB (c)", b = tsens$pib, se = tsens$se_pib),
-            data.frame(aj = tsens$Ajuste, termo = "log PIB (c)²", b = tsens$pib2, se = tsens$se_pib2))
-sl$termo <- factor(sl$termo, c("log população", "log PIB (c)", "log PIB (c)²"))
+            data.frame(aj = tsens$Ajuste, termo = "log PIB per capita", b = tsens$pib, se = tsens$se_pib))
+sl$termo <- factor(sl$termo, c("log população", "log PIB per capita"))
 sl$aj <- factor(sl$aj, rev(tsens$Ajuste)); sl$final <- sl$aj == "Modelo final"
 p_sens <- ggplot(sl, aes(b, aj)) + geom_vline(xintercept = 0, colour = EIXO, linewidth = 0.7) +
   geom_errorbarh(aes(xmin = b - 1.96 * se, xmax = b + 1.96 * se), height = 0, colour = CINZA1, linewidth = 1.4) +
@@ -874,7 +882,7 @@ p_sens <- ggplot(sl, aes(b, aj)) + geom_vline(xintercept = 0, colour = EIXO, lin
   scale_fill_manual(values = c(`FALSE` = ADOTA, `TRUE` = NAO), guide = "none") +
   facet_wrap(~termo, scales = "free_x") + labs(x = "Coeficiente com IC 95% (Wald)", y = NULL) +
   theme(axis.text.y = element_text(colour = TINTA), panel.spacing.x = unit(1.5, "lines"))
-salvar("fig24_sensibilidade", p_sens, 13, 4.8)
+salvar("fig24_sensibilidade", p_sens, 10.5, 4.8)
 
 # ---- Mal classificados e previsões selecionadas ----------------------------------
 mal <- dados[(mu >= 0.5) != (y == 1), c("pais", "metas")]; mal$mu <- mu[(mu >= 0.5) != (y == 1)]

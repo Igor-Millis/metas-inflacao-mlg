@@ -86,85 +86,91 @@ cor(x, x^2) bruto = 0.997; centralizado = 0.399
 # Forma funcional
 Quadrático em log PIB (vs. linear) | 6.03 | 0,014
 Spline natural (3 gl) vs. linear | 6.02 | 0,049
-Quadrático em log pop. (dado PIB quadr.) | 1.61 | 0,205
+Quadrático em log pop. (vs. linear) | 1.58 | 0,209
 Box-Tidwell PIB: z = -2.28, p = 0,023
 Box-Tidwell pop: z = -1.19, p = 0,236
 AIC linear 116.84 quad 112.81 spline 114.83; D spline 92.83
 
-# Coeficientes das 7 regioes (ref. Leste Asiatico), modelo quadratico
-regiaoEurope & Central Asia | 1.38 (0.84)
-regiaoLatin America & Caribbean | 0.19 (0.84)
-regiaoMiddle East, North Africa, Afghanistan & Pakistan | -2.88 (1.20)
-regiaoNorth America | -1.43 (1.70)
-regiaoSouth Asia | 1.32 (1.36)
-regiaoSub-Saharan Africa | 0.51 (0.93)
+# Coeficientes das 7 regioes (ref. Leste Asiatico), modelo linear
+regiaoEurope & Central Asia | 1.32 (0.82)
+regiaoLatin America & Caribbean | 0.62 (0.79)
+regiaoMiddle East, North Africa, Afghanistan & Pakistan | -2.71 (1.20)
+regiaoNorth America | -2.17 (1.72)
+regiaoSouth Asia | 0.40 (1.24)
+regiaoSub-Saharan Africa | 0.21 (0.88)
 
 # Agrupamento das regioes (vs 7 regioes)
-7 regiões | p=10 | D=92.81 | AIC=112.81 | BIC=138.96 | dD= NA gl=NA p=-
-4 grupos (Europa+AmN / AmL / Ásia / OrM+África) | p=7 | D=104.32 | AIC=118.32 | BIC=136.62 | dD=11.51 gl=3 p=0,009
-3 grupos: MENA / Europa+AmN / demais | p=6 | D=96.15 | AIC=108.15 | BIC=123.84 | dD=3.33 gl=4 p=0,504
-2 grupos: MENA / demais | p=5 | D=98.40 | AIC=108.40 | BIC=121.48 | dD=5.59 gl=5 p=0,348
-sem região | p=4 | D=117.32 | AIC=125.32 | BIC=135.78 | dD=24.50 gl=6 p=< 0,001
-2 grupos vs 3 grupos: dD = 2.26, gl = 1, p = 0,133
+7 regiões | p=9 | D=98.84 | AIC=116.84 | BIC=140.38 | dD= NA gl=NA p=-
+4 grupos (Europa+AmN / AmL / Ásia / OrM+África) | p=6 | D=108.43 | AIC=120.43 | BIC=136.12 | dD=9.59 gl=3 p=0,022
+3 grupos: MENA / Europa+AmN / demais | p=5 | D=103.08 | AIC=113.08 | BIC=126.16 | dD=4.24 gl=4 p=0,375
+2 grupos: MENA / demais | p=4 | D=104.85 | AIC=112.85 | BIC=123.31 | dD=6.01 gl=5 p=0,306
+sem região | p=3 | D=122.01 | AIC=128.01 | BIC=135.85 | dD=23.16 gl=6 p=< 0,001
+2 grupos vs 3 grupos: dD = 1.77, gl = 1, p = 0,184
 4 grupos vs 7 (modelo linear no PIB): p = 0,022; dD = 9.59
 
-# MODELO FINAL: metas ~ mena + log_populacao + pib_c + I(pib_c^2)
+# MODELO FINAL: metas ~ mena + log_populacao + log_pib_pc
 
-# Termos adicionais sobre o modelo final (AIC final = 108.40)
-+ dívida pública | dD=2.20 | AIC=108.20 | p=0,138
-+ governança | dD=0.16 | AIC=110.25 | p=0,693
-+ abertura | dD=1.82 | AIC=108.59 | p=0,178
-+ crédito privado | dD=1.37 | AIC=109.04 | p=0,243
-+ log inflação | dD=0.32 | AIC=110.08 | p=0,571
-+ dummy Europa e Ásia Central | dD=3.69 | AIC=106.71 | p=0,055
-MENA $\times$ log pop. | dD=0.38 | AIC=110.03 | p=0,538
-MENA $\times$ PIB | dD=2.35 | AIC=108.06 | p=0,126
-log pop. $\times$ PIB | dD=0.66 | AIC=109.75 | p=0,418
-+ (log pop.)$^2$ | dD=1.95 | AIC=108.46 | p=0,163
-+ PIB$^3$ | dD=0.66 | AIC=109.74 | p=0,416
+# Termos adicionais sobre o modelo final (AIC final = 112.85)
++ dívida pública | dD=4.32 | AIC=110.53 | p=0,038
++ governança | dD=0.19 | AIC=114.66 | p=0,666
++ abertura | dD=1.02 | AIC=113.83 | p=0,312
++ crédito privado | dD=2.23 | AIC=112.62 | p=0,135
++ log inflação | dD=0.82 | AIC=114.03 | p=0,364
++ dummy Europa e Ásia Central | dD=3.30 | AIC=111.55 | p=0,069
+MENA $\times$ log pop. | dD=0.11 | AIC=114.74 | p=0,735
+MENA $\times$ PIB | dD=1.24 | AIC=113.62 | p=0,266
+log pop. $\times$ PIB | dD=0.00 | AIC=114.85 | p=0,956
++ (log pop.)$^2$ | dD=2.25 | AIC=112.60 | p=0,133
++ (log PIB centralizado)$^2$ | dD=6.45 | AIC=108.40 | p=0,011
 
 # Ligacoes
-logit | D=98.40 | AIC=108.40
-probit | D=98.60 | AIC=108.60
-complemento log-log | D=99.37 | AIC=109.37
-Cauchy | D=97.30 | AIC=107.30
+logit | D=104.85 | AIC=112.85
+probit | D=105.18 | AIC=113.18
+complemento log-log | D=108.52 | AIC=116.52
+Cauchy | D=103.09 | AIC=111.09
 Ligacao no modelo regiao+pop+pib (linear): logit D=98.84 AIC=116.84
 Ligacao no modelo regiao+pop+pib (linear): probit D=98.89 AIC=116.89
 Ligacao no modelo regiao+pop+pib (linear): cloglog D=101.50 AIC=119.50
-Pregibon link test: coef eta^2 = -0.063, p = 0,650
+Pregibon link test: coef eta^2 = -0.399, p = 0,029
 
 # IRLS
 iter 0 | D = 140.0157
-iter 1 | D = 101.1139
-iter 2 | D = 98.5556
-iter 3 | D = 98.4061
-iter 4 | D = 98.4040
-iter 5 | D = 98.4040
-iter 6 | D = 98.4040
-iter 7 | D = 98.4040
-iter 8 | D = 98.4040
-max |beta IRLS - glm| = 2.23e-09
+iter 1 | D = 106.9400
+iter 2 | D = 104.9796
+iter 3 | D = 104.8520
+iter 4 | D = 104.8501
+iter 5 | D = 104.8501
+iter 6 | D = 104.8501
+iter 7 | D = 104.8501
+iter 8 | D = 104.8501
+max |beta IRLS - glm| = 1.71e-09
 
 # Coeficientes finais
-(Intercept) | b=-6.4569 | ep=2.3730 | z=-2.72 | pW=0,007 | pTRV=- | OR=0.002 [0.000; 0.132]
-mena | b=-3.3254 | ep=1.0828 | z=-3.07 | pW=0,002 | pTRV=< 0,001 | OR=0.036 [0.002; 0.203]
-log_populacao | b=0.4413 | ep=0.1496 | z=2.95 | pW=0,003 | pTRV=0,002 | OR=1.555 [1.177; 2.131]
-pib_c | b=0.8696 | ep=0.2343 | z=3.71 | pW=< 0,001 | pTRV=< 0,001 | OR=2.386 [1.557; 3.940]
-I(pib_c^2) | b=-0.3428 | ep=0.1411 | z=-2.43 | pW=0,015 | pTRV=0,011 | OR=0.710 [0.530; 0.926]
-Vertice: log PIB = 9.422; US$ 12361; paises acima: 20
-RC dobrar pop: 1.358
-logPIB=7 (US$ 1097): RC +10% PIB = 1.172
-logPIB=8 (US$ 2981): RC +10% PIB = 1.097
-logPIB=9 (US$ 8103): RC +10% PIB = 1.028
-logPIB=10 (US$ 22026): RC +10% PIB = 0.963
-logPIB=11 (US$ 59874): RC +10% PIB = 0.902
+(Intercept) | b=-11.7138 | ep=3.1341 | z=-3.74 | pW=< 0,001 | pTRV=- | OR=0.000 [0.000; 0.003]
+mena | b=-3.1952 | ep=1.0863 | z=-2.94 | pW=0,003 | pTRV=< 0,001 | OR=0.041 [0.002; 0.232]
+log_populacao | b=0.4077 | ep=0.1457 | z=2.80 | pW=0,005 | pTRV=0,003 | OR=1.503 [1.146; 2.042]
+log_pib_pc | b=0.6381 | ep=0.1970 | z=3.24 | pW=0,001 | pTRV=< 0,001 | OR=1.893 [1.315; 2.867]
+RC dobrar pop: 1.327; RC dobrar PIB: 1.556; RC +10% PIB: 1.063; RC +10% pop: 1.040
+
+# Curvatura da renda sobre o modelo final
+5 mais ricos: Switzerland, Norway, Qatar, Denmark, United States
+Curvatura (todos): n = 101, dD = 6.45, p = 0,011
+Curvatura (sem pioneiros): n = 96, dD = 8.11, p = 0,004
+Curvatura (sem os 5 mais ricos): n = 96, dD = 0.91, p = 0,339
+Curvatura (sem os 10 mais ricos): n = 91, dD = 2.30, p = 0,129
+
+# Divida sobre o modelo final
+Wald p = 0,104; coef = -0.0115
+3 maiores dividas: Nicaragua (573%), Guyana (544%), Sudan (274%)
+TRV divida sem os 3: dD = 2.16, p = 0,142
+TRV log(divida): dD = 1.64, p = 0,200
+BIC final = 123.31; BIC + divida = 123.60; AIC + divida = 110.53
 
 # GVIF final
-mena = 1.023
-log_populacao = 1.087
-pib_c = 1.514
-I(pib_c^2) = 1.422
-TRV global: G = 38.74, gl = 4, p = 7.9e-08
+mena = 1.035
+log_populacao = 1.067
+log_pib_pc = 1.103
+TRV global: G = 32.29, gl = 3, p = 4.55e-07
 
 # Caminho
 1 | p=1 | D=137.14 | AIC=139.14 | BIC=141.76
@@ -173,95 +179,94 @@ TRV global: G = 38.74, gl = 4, p = 7.9e-08
 4 | p=9 | D=101.47 | AIC=119.47 | BIC=143.01
 5 | p=10 | D=96.31 | AIC=116.31 | BIC=142.46
 6 | p=9 | D=98.84 | AIC=116.84 | BIC=140.38
-7 | p=10 | D=92.81 | AIC=112.81 | BIC=138.96
-8 | p=5 | D=98.40 | AIC=108.40 | BIC=121.48
+7 | p=4 | D=104.85 | AIC=112.85 | BIC=123.31
 
 # Qualidade do ajuste
-D = 98.40 gl = 96; X2 Pearson = 101.93; X2/gl = 1.062
-logLik = -49.202; logLik nulo = -68.570; AIC = 108.40; BIC = 121.48
-McFadden = 0.282; Cox-Snell = 0.319; Nagelkerke = 0.429
-Brier = 0.158 (nulo: 0.243)
-HL = 10.36, gl = 8, p = 0,241
-AUC = 0.840 IC95 [0.760; 0.920]
-Youden: corte = 0.497, sens = 0.738, esp = 0.847
-Corte 0,5: VN 50 FP 9 FN 12 VP 30; acuracia = 0.792; sens = 0.714; esp = 0.847
-LOO: AUC = 0.799; Brier = 0.176; acuracia(0,5) = 0.762
+D = 104.85 gl = 97; X2 Pearson = 105.90; X2/gl = 1.092
+logLik = -52.425; logLik nulo = -68.570; AIC = 112.85; BIC = 123.31
+McFadden = 0.235; Cox-Snell = 0.274; Nagelkerke = 0.368
+Brier = 0.171 (nulo: 0.243)
+HL = 7.65, gl = 8, p = 0,469
+AUC = 0.823 IC95 [0.741; 0.905]
+Youden: corte = 0.425, sens = 0.786, esp = 0.797
+Corte 0,5: VN 51 FP 8 FN 14 VP 28; acuracia = 0.782; sens = 0.667; esp = 0.864
+LOO: AUC = 0.793; Brier = 0.185; acuracia(0,5) = 0.743
 
 # Tabela HL
-1 | 11 | 0 | 0.41
-2 | 10 | 2 | 0.80
-3 | 10 | 0 | 1.31
-4 | 10 | 3 | 2.40
-5 | 10 | 3 | 3.47
-6 | 10 | 3 | 4.54
-7 | 10 | 6 | 5.67
-8 | 10 | 9 | 6.93
-9 | 10 | 9 | 7.82
-10 | 10 | 7 | 8.66
+1 | 11 | 0 | 0.47
+2 | 10 | 1 | 1.09
+3 | 10 | 1 | 2.25
+4 | 10 | 3 | 2.70
+5 | 10 | 4 | 3.39
+6 | 10 | 3 | 4.21
+7 | 10 | 8 | 5.29
+8 | 10 | 8 | 6.49
+9 | 10 | 6 | 7.47
+10 | 10 | 8 | 8.64
 
 # Residuos
-Shapiro-Wilk residuo quantilico: W = 0.9856, p = 0,342
-|rD padronizado| > 2: Israel, Uganda, United States; max 2.39
+Shapiro-Wilk residuo quantilico: W = 0.9830, p = 0,221
+|rD padronizado| > 2: Israel, Switzerland, United States; max 2.50
 Envelope: pontos fora (min-max) = 0; fora da banda 95% = 0 de 101
 Residuos agrupados fora de +-2EP: 0 de 10
 
 # Influencia
-corte h = 2p/n = 0.099: Iceland, India, Iran, Islamic Rep., Norway, Saudi Arabia, Seychelles, Switzerland
-corte Cook = 4/n = 0.040: China, Iceland, India, Israel, Switzerland, Uganda, United States
-Israel | metas=1 | mu=0.072 | h=0.079 | Cook=0.241 | rDs=2.39
-United States | metas=0 | mu=0.896 | h=0.066 | Cook=0.132 | rDs=-2.20
-Uganda | metas=1 | mu=0.080 | h=0.048 | Cook=0.122 | rDs=2.30
-China | metas=0 | mu=0.835 | h=0.080 | Cook=0.096 | rDs=-1.98
-Switzerland | metas=0 | mu=0.513 | h=0.198 | Cook=0.065 | rDs=-1.34
-Iceland | metas=1 | mu=0.310 | h=0.115 | Cook=0.065 | rDs=1.63
-DFBETAS (Intercept): max |.| = 0.507 (China)
-DFBETAS mena: max |.| = 0.646 (Israel)
-DFBETAS log_populacao: max |.| = 0.534 (China)
-DFBETAS pib_c: max |.| = 0.440 (Uganda)
-DFBETAS I(pib_c^2): max |.| = 0.467 (Switzerland)
-Mediana F(p, n-p) = 0.876
+corte h = 2p/n = 0.079: Bahamas, The, China, Iceland, India, Iran, Islamic Rep., Israel, Saudi Arabia, Seychelles
+corte Cook = 4/n = 0.040: China, Denmark, Israel, Switzerland, United States
+Israel | metas=1 | mu=0.105 | h=0.106 | Cook=0.282 | rDs=2.24
+United States | metas=0 | mu=0.951 | h=0.033 | Cook=0.168 | rDs=-2.50
+China | metas=0 | mu=0.802 | h=0.084 | Cook=0.101 | rDs=-1.88
+Switzerland | metas=0 | mu=0.859 | h=0.053 | Cook=0.090 | rDs=-2.03
+Denmark | metas=0 | mu=0.799 | h=0.052 | Cook=0.058 | rDs=-1.84
+Singapore | metas=0 | mu=0.721 | h=0.050 | Cook=0.036 | rDs=-1.64
+DFBETAS (Intercept): max |.| = 0.413 (United States)
+DFBETAS mena: max |.| = 0.682 (Israel)
+DFBETAS log_populacao: max |.| = 0.508 (China)
+DFBETAS log_pib_pc: max |.| = 0.435 (Switzerland)
+Mediana F(p, n-p) = 0.845
 
 # Sensibilidade
-Modelo final | n=101 | MENA=-3.325 | pop=0.441 | pib=0.870 | pib2=-0.343
-Sem pioneiros (até 1997) | n=96 | MENA=-3.161 | pop=0.411 | pib=0.754 | pib2=-0.387
-Sem os 3 de maior Cook | n=98 | MENA=-19.221 | pop=0.565 | pib=1.120 | pib2=-0.444
-Sem Israel | n=100 | MENA=-19.044 | pop=0.456 | pib=0.841 | pib2=-0.369
-Probit (coef. × 1,6) | n=101 | MENA=-3.035 | pop=0.408 | pib=0.822 | pib2=-0.318
-3 grupos de região | n=101 | MENA=  NA | pop=0.442 | pib=0.797 | pib2=-0.368
-Firth (verossimilhança penalizada) | n=101 | MENA=-2.879 | pop=0.412 | pib=0.815 | pib2=-0.322
+Modelo final | n=101 | MENA=-3.195 | pop=0.408 | pib=0.638
+Sem pioneiros (até 1997) | n=96 | MENA=-3.043 | pop=0.387 | pib=0.544
+Sem os 3 de maior Cook | n=98 | MENA=-19.122 | pop=0.628 | pib=0.750
+Sem Israel | n=100 | MENA=-18.854 | pop=0.411 | pib=0.598
+Probit (coef. × 1,6) | n=101 | MENA=-2.919 | pop=0.374 | pib=0.587
+3 grupos de região | n=101 | MENA=  NA | pop=0.410 | pib=0.567
+Firth (verossimilhança penalizada) | n=101 | MENA=-2.760 | pop=0.385 | pib=0.606
 Sem Israel: convergiu = TRUE
 
-# Mal classificados (corte 0,5): 21
-Israel | metas=1 | mu=0.072
-Uganda | metas=1 | mu=0.080
-United States | metas=0 | mu=0.896
-Argentina | metas=0 | mu=0.850
-China | metas=0 | mu=0.835
-Armenia | metas=1 | mu=0.210
-Malaysia | metas=0 | mu=0.778
-Venezuela, RB | metas=0 | mu=0.751
-Mongolia | metas=1 | mu=0.279
-Albania | metas=1 | mu=0.291
-Ghana | metas=1 | mu=0.291
-Iceland | metas=1 | mu=0.310
-Singapore | metas=0 | mu=0.623
-Georgia | metas=1 | mu=0.380
-Denmark | metas=0 | mu=0.601
-Moldova | metas=1 | mu=0.407
-Belarus | metas=0 | mu=0.567
-Kenya | metas=1 | mu=0.457
-Mauritius | metas=1 | mu=0.467
-Switzerland | metas=0 | mu=0.513
-Sri Lanka | metas=1 | mu=0.500
+# Mal classificados (corte 0,5): 22
+United States | metas=0 | mu=0.951
+Israel | metas=1 | mu=0.105
+Switzerland | metas=0 | mu=0.859
+China | metas=0 | mu=0.802
+Denmark | metas=0 | mu=0.799
+Argentina | metas=0 | mu=0.772
+Armenia | metas=1 | mu=0.244
+Mongolia | metas=1 | mu=0.254
+Uganda | metas=1 | mu=0.265
+Albania | metas=1 | mu=0.275
+Singapore | metas=0 | mu=0.721
+Moldova | metas=1 | mu=0.323
+Georgia | metas=1 | mu=0.329
+Mauritius | metas=1 | mu=0.335
+Malaysia | metas=0 | mu=0.646
+Ghana | metas=1 | mu=0.359
+Venezuela, RB | metas=0 | mu=0.613
+Sri Lanka | metas=1 | mu=0.445
+Kenya | metas=1 | mu=0.448
+Paraguay | metas=1 | mu=0.464
+Dominican Republic | metas=1 | mu=0.472
+Guatemala | metas=1 | mu=0.484
 
 # Previsoes selecionadas
-Brazil | 1 | 0.907
-Chile | 1 | 0.774
-China | 0 | 0.835
-India | 1 | 0.508
-Israel | 1 | 0.072
-Mexico | 1 | 0.892
-Saudi Arabia | 0 | 0.101
-Switzerland | 0 | 0.513
-Uganda | 1 | 0.080
-United States | 0 | 0.896
+Brazil | 1 | 0.828
+Chile | 1 | 0.649
+China | 0 | 0.802
+India | 1 | 0.685
+Israel | 1 | 0.105
+Mexico | 1 | 0.819
+Saudi Arabia | 0 | 0.144
+Switzerland | 0 | 0.859
+Uganda | 1 | 0.265
+United States | 0 | 0.951

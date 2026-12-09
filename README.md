@@ -13,13 +13,15 @@ por que alguns países adotaram o regime de metas de inflação e outros não.
 Amostra de 101 países com política monetária própria (42 adotantes); preditores medidos em 1990–1997.
 
 ```
-logit(π) = −6,457 − 3,325·MENA + 0,441·log(pop) + 0,870·(logPIB − 8,154) − 0,343·(logPIB − 8,154)²
+logit(π) = −11,714 − 3,195·MENA + 0,408·log(pop) + 0,638·log(PIB per capita)
 ```
 
-- Países maiores adotam mais (dobrar a população multiplica a chance por 1,36).
-- A renda tem efeito em **U invertido**, com máximo perto de US$ 12,4 mil per capita.
-- O Oriente Médio e Norte da África (MENA) adotou muito menos (RC = 0,036).
-- Ajuste: Hosmer–Lemeshow p = 0,24; AUC = 0,84 (0,80 em validação leave-one-out); nenhum ponto fora do envelope simulado.
+- Países maiores adotam mais (dobrar a população multiplica a chance por 1,33).
+- Países mais ricos adotam mais (dobrar o PIB per capita multiplica a chance por 1,56).
+- O Oriente Médio e Norte da África (MENA) adotou muito menos (RC = 0,041).
+- Todos os termos são lineares no logit. Um termo quadrático na renda é significativo (p = 0,011), mas a curvatura
+  some sem os cinco países mais ricos (p = 0,34) e fica registrada como limitação.
+- Ajuste: Hosmer–Lemeshow p = 0,47; AUC = 0,82 (0,79 em validação leave-one-out); nenhum ponto fora do envelope simulado.
 
 ## Estrutura
 
