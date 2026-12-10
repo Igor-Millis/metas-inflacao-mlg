@@ -40,7 +40,7 @@ b.acc-t,.acc-t{color:var(--acc)}
 .stack{display:flex;flex-direction:column;gap:22px}
 /* formulas */
 .formula{background:var(--card);border-left:4px solid var(--ink);padding:22px 30px;color:var(--ink);overflow:hidden;max-width:100%}
-.formula svg{display:block;max-width:100%;height:auto}
+.formula > svg{display:block;max-width:100%;height:auto}
 .formula.sm{padding:14px 22px}
 .formula.inline{background:transparent;border:0;padding:0}
 .dark .formula{background:rgba(255,255,255,.06);border-color:var(--acc);color:var(--paper)}
@@ -831,7 +831,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
   </div>
   <div class="stack">
     <div class="why"><h4>O problema</h4><p>Com \(y\in\{0,1\}\), os resíduos deviance e Pearson formam <b>duas faixas</b>. Os gráficos mostram padrões que não indicam falha.</p></div>
-    <div class="why"><h4>A solução</h4><p>O quantílico sorteia um ponto no salto da acumulada. Se o modelo está correto, \(r_Q\sim N(0,1)\) <b>exatamente</b>.</p></div>
+    <div class="why"><h4>A solução</h4><p>O quantílico sorteia um ponto no salto da acumulada. Com o modelo correto e \(\pi\) verdadeiro, \(r_Q\sim N(0,1)\) <b>exatamente</b>; com \(\hat\pi\), aproximadamente.</p></div>
     <div class="why"><h4>Envelope</h4><p>Simulam-se 500 respostas do modelo ajustado, reajusta-se e tomam-se os quantis 2,5% e 97,5% de cada estatística de ordem de \(|r^*_D|\) (Atkinson, 1985).</p></div>
   </div>
 </div></section>

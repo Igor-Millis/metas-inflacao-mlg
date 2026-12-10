@@ -675,7 +675,7 @@ r^{D*}_i=\frac{r^D_i}{\sqrt{1-h_{ii}}}
 Aqui $d_i$ é a contribuição de cada país para a deviance, $h_{ii}$ é a alavancagem e $F$ é a função de distribuição da Bernoulli.
 
 \begin{porque}[Por que o resíduo quantílico]
-Com $y\in\{0,1\}$, os resíduos de Pearson e de deviance ficam em duas faixas (uma para os zeros e outra para os uns) e nunca parecem normais, mesmo com o modelo correto. O resíduo quantílico (Dunn e Smyth, 1996) sorteia um ponto uniforme dentro do ``degrau'' da distribuição acumulada e o leva para a normal. Se o modelo estiver certo, $r^Q\sim N(0,1)$ exatamente, e aí gráficos e testes de normalidade voltam a ter sentido.
+Com $y\in\{0,1\}$, os resíduos de Pearson e de deviance ficam em duas faixas (uma para os zeros e outra para os uns) e nunca parecem normais, mesmo com o modelo correto. O resíduo quantílico (Dunn e Smyth, 1996) sorteia um ponto uniforme dentro do ``degrau'' da distribuição acumulada e o leva para a normal. Se o modelo estiver certo e $\pi_i$ fosse conhecido, $r^Q\sim N(0,1)$ exatamente; com $\hat\pi_i$ estimado, aproximadamente, e aí gráficos e testes de normalidade voltam a ter sentido.
 \end{porque}
 
 \begin{resposta}

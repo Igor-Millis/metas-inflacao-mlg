@@ -380,7 +380,7 @@ A quinta etapa verifica se o modelo final descreve bem os dados e se algum país
 
 \slide{39}{Com Y binária, o resíduo quantílico é o mais útil}
 \begin{fala}
-Com resposta 0/1, os resíduos de Pearson e deviance formam duas faixas, uma para os zeros e outra para os uns, e os gráficos mostram padrões que não indicam falha nenhuma. O resíduo quantílico de Dunn e Smyth resolve isso: sorteia um ponto dentro do salto da distribuição acumulada e o leva para a normal. Se o modelo estiver correto, ele é exatamente $N(0,1)$. Também uso o envelope simulado: gero 500 respostas a partir do modelo ajustado, reajusto e vejo a faixa que os resíduos deveriam ocupar.
+Com resposta 0/1, os resíduos de Pearson e deviance formam duas faixas, uma para os zeros e outra para os uns, e os gráficos mostram padrões que não indicam falha nenhuma. O resíduo quantílico de Dunn e Smyth resolve isso: sorteia um ponto dentro do salto da distribuição acumulada e o leva para a normal. Se o modelo estiver correto, ele é exatamente $N(0,1)$ com o $\pi$ verdadeiro, e aproximadamente $N(0,1)$ com o $\hat\pi$ estimado. Também uso o envelope simulado: gero 500 respostas a partir do modelo ajustado, reajusto e vejo a faixa que os resíduos deveriam ocupar.
 \end{fala}
 
 \slide{40}{Nenhum ponto fora do envelope}

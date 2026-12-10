@@ -247,7 +247,8 @@ validação cruzada \emph{leave-one-out} (LOO).
 deviance $r_{D,i} = \operatorname{sinal}(y_i-\hat\pi_i)\sqrt{d_i}$; versões padronizadas
 $r^*_{D,i} = r_{D,i}/\sqrt{1-h_{ii}}$; e o \textbf{resíduo quantílico aleatorizado} de \citet{dunn},
 $r_{Q,i} = \Phi^{-1}(u_i)$ com $u_i \sim U\{F(y_i - 1;\hat\pi_i),\,F(y_i;\hat\pi_i)\}$, que tem distribuição
-exatamente $N(0,1)$ quando o modelo está correto, mesmo com resposta binária.
+exatamente $N(0,1)$ quando o modelo está correto e $\pi_i$ é conhecido, mesmo com resposta binária; com
+$\hat\pi_i$ estimado, a distribuição é aproximadamente $N(0,1)$.
 \item \textbf{Alavancagem:} $h_{ii}$ é o elemento diagonal de
 $\bm H = \hat{\bm W}^{1/2}\bm X(\bm X^\top\hat{\bm W}\bm X)^{-1}\bm X^\top\hat{\bm W}^{1/2}$. O corte usual é $2p/n$.
 \item \textbf{Influência:} distância de Cook $D_i = r_{P,i}^2 h_{ii}/\{p(1-h_{ii})^2\}$ (corte de referência $4/n$)
