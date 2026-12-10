@@ -6,7 +6,7 @@ por que alguns países adotaram o regime de metas de inflação e outros não.
 - **Slides:** https://igor-millis.github.io/metas-inflacao-mlg/
 - **Relatório (PDF):** [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf) · fonte LaTeX em [`relatorio/relatorio.tex`](relatorio/relatorio.tex)
 - **Guia explicativo (PDF):** [`relatorio/guia_explicacao.pdf`](relatorio/guia_explicacao.pdf): o porquê de cada passo, com fórmulas, interpretações e perguntas prováveis
-- **Roteiro de fala (PDF):** [`relatorio/roteiro_apresentacao.pdf`](relatorio/roteiro_apresentacao.pdf): o que falar em cada um dos 54 slides
+- **Roteiro de fala (PDF):** [`relatorio/roteiro_apresentacao.pdf`](relatorio/roteiro_apresentacao.pdf): o que falar em cada um dos 52 slides
 
 ## Resultado principal
 

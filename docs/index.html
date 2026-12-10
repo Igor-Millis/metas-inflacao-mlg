@@ -899,8 +899,8 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <div class="chap"><div class="chap-num">06</div><div class="chap-body">
   <div class="kicker">Etapa 6</div>
   <h1 class="display">Interpretação</h1>
-  <p class="lead">Voltar da escala do logit para a linguagem do problema: chances, probabilidades e acertos.</p>
-  <ul class="qs"><li><b>a)</b> O modelo ajustado</li><li><b>b)</b> \(e^{\beta}\): razões de chances</li><li><b>c)</b> \(g^{-1}(\eta)\): probabilidades previstas</li><li><b>d)</b> Qualidade do ajuste e classificação</li></ul>
+  <p class="lead">Voltar da escala do logit para a linguagem do problema: chances e acertos.</p>
+  <ul class="qs"><li><b>a)</b> O modelo ajustado</li><li><b>b)</b> \(e^{\beta}\): razões de chances</li><li><b>c)</b> Classificação</li></ul>
 </div></div></section>
 
 <section class="slide" data-sec="Etapa 6 · Interpretação">
@@ -936,33 +936,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 </div></section>
 
 <section class="slide" data-sec="Etapa 6 · Interpretação">
-<div class="q"><span class="q-tag">Etapa 6 · c)</span><p>O que o modelo diz na escala de probabilidade, \(\hat\pi=g^{-1}(\hat\eta)\)?</p></div>
-<h2 class="title">Mais rico e mais populoso, maior a chance de adotar</h2>
-<img class="chart" src="figuras/fig16_efeitos.png" alt="Probabilidades previstas">
-<div class="notes3">
-  <div class="note acc-b">Na escala do logit as retas são paralelas; em \(\hat\pi\), o efeito é maior perto de 50%, onde \(\partial\pi/\partial x=\beta\,\pi(1-\pi)\).</div>
-  <div class="note">Fora do MENA e com PIB médio, a probabilidade vai de ~14% com 100 mil habitantes a ~87% com 1 bilhão.</div>
-  <div class="note">\(\hat\pi\): Brasil 0,83 · México 0,82 · Índia 0,69 · Chile 0,65 · EUA 0,95 · China 0,80 · Arábia Saudita 0,14.</div>
-</div></section>
-
-<section class="slide" data-sec="Etapa 6 · Interpretação">
-<div class="q"><span class="q-tag">Etapa 6 · d)</span><p>O modelo discrimina e está bem calibrado?</p></div>
-<h2 class="title">AUC de 0,82 e calibração aprovada</h2>
-<div class="grid2 g-7-5">
-  <img class="chart h5" src="figuras/fig17_roc_calibracao.png" alt="ROC e calibração">
-  <div class="stack">
-    <div class="kpis k2">
-      <div class="kpi acc"><div class="kpi-n sm">0,82</div><div class="kpi-l">AUC [0,74; 0,90] · LOO 0,79</div></div>
-      <div class="kpi"><div class="kpi-n sm">0,47</div><div class="kpi-l">p de Hosmer-Lemeshow (7,65; 8 gl)</div></div>
-      <div class="kpi"><div class="kpi-n sm">0,37</div><div class="kpi-l">R² de Nagelkerke · McFadden 0,24</div></div>
-      <div class="kpi"><div class="kpi-n sm">0,171</div><div class="kpi-l">Brier (nulo 0,243) · LOO 0,185</div></div>
-    </div>
-    <p class="mini">\(R^2_{\text{McF}}=1-\ell(\hat\beta)/\ell_0\); \(\text{Brier}=\frac1n\sum(y_i-\hat\pi_i)^2\). Na calibração, barras = IC 95% da proporção esperada. AUC: num par adotante/não adotante, o modelo ordena certo 82% das vezes. A validação leave-one-out perde pouco: não há sobreajuste.</p>
-  </div>
-</div></section>
-
-<section class="slide" data-sec="Etapa 6 · Interpretação">
-<div class="q"><span class="q-tag">Etapa 6 · d)</span><p>Quantos países o modelo classifica corretamente, e quais erra?</p></div>
+<div class="q"><span class="q-tag">Etapa 6 · c)</span><p>Quantos países o modelo classifica corretamente, e quais erra?</p></div>
 <h2 class="title">78% de acerto; os erros contam uma história</h2>
 <img class="chart h4" src="figuras/fig18_classificacao.png" alt="Classificação">
 <div class="grid3">
