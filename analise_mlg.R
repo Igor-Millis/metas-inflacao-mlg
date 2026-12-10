@@ -883,6 +883,9 @@ p_sens <- ggplot(sl, aes(b, aj)) + geom_vline(xintercept = 0, colour = EIXO, lin
   facet_wrap(~termo, scales = "free_x") + labs(x = "Coeficiente com IC 95% (Wald)", y = NULL) +
   theme(axis.text.y = element_text(colour = TINTA), panel.spacing.x = unit(1.5, "lines"))
 salvar("fig24_sensibilidade", p_sens, 10.5, 4.8)
+# versão dos slides: sem a linha de Firth
+sl_sl <- droplevels(sl[sl$aj != "Firth (verossimilhança penalizada)", ])
+salvar("fig24_sensibilidade_slides", p_sens %+% sl_sl, 10.5, 4.3)
 
 # ---- Mal classificados e previsões selecionadas ----------------------------------
 mal <- dados[(mu >= 0.5) != (y == 1), c("pais", "metas")]; mal$mu <- mu[(mu >= 0.5) != (y == 1)]

@@ -217,7 +217,7 @@ Este gráfico combina renda e população. Os adotantes, em azul, concentram-se 
 
 \slide{17}{Seis decisões que saem da análise exploratória}
 \begin{fala}
-A exploração leva a seis decisões. Primeira, a família: como Y só vale 0 ou 1, ela é Bernoulli por definição, com $\phi=1$; não há o que testar na família, o que se verifica é a média. Segunda, precisamos de uma ligação que leve $(0,1)$ na reta real, como logit, probit ou cloglog. Terceira, as candidatas mais fortes são região, dívida, população, PIB e governança, sabendo que PIB e governança são redundantes. Quarta, a adoção cai no quintil mais rico, então vamos testar se a renda é linear no logit. Quinta, o MENA quase separa os dados, o que pede verificar com a regressão de Firth. E sexta, com 42 eventos, o modelo deve ter de 4 a 5 coeficientes.
+A exploração leva a seis decisões. Primeira, a família: como Y só vale 0 ou 1, ela é Bernoulli por definição, com $\phi=1$; não há o que testar na família, o que se verifica é a média. Segunda, precisamos de uma ligação que leve $(0,1)$ na reta real, como logit, probit ou cloglog. Terceira, as candidatas mais fortes são região, dívida, população, PIB e governança, sabendo que PIB e governança são redundantes. Quarta, a adoção cai no quintil mais rico, então vamos testar se a renda é linear no logit. Quinta, o MENA quase separa os dados, o que pede verificar o que acontece sem Israel. E sexta, com 42 eventos, o modelo deve ter de 4 a 5 coeficientes.
 \end{fala}
 
 %======================================================================
@@ -414,11 +414,11 @@ O DFBETAS mostra quanto cada país move cada coeficiente, em erros-padrão. Isra
 
 \slide{45}{Renda e tamanho são robustos; o MENA, só no sinal}
 \begin{fala}
-Reajustei o modelo em sete versões: sem os cinco pioneiros, cujos preditores são posteriores à adoção, com probit, com Firth, sem Israel e sem os países mais influentes. População e PIB mantêm sinal e significância em todas. O MENA é o caso delicado: sem Israel, a região fica sem adotantes, há separação quase completa e o coeficiente vai para $-19$, que é só onde o algoritmo parou. A regressão de Firth, que penaliza a verossimilhança, resolve a separação e dá $-2{,}76$, perto do $-3{,}20$ original. E sem Israel o efeito não some: o Wald falha, com $p=0{,}99$, porque divide infinito por infinito, mas o TRV sobe de 17,2 para 22,5, e Firth dá $-3{,}78$. A direção do efeito não depende de Israel; a magnitude, sim.
+Reajustei o modelo em seis versões: sem os cinco pioneiros, cujos preditores são posteriores à adoção, com probit, com três grupos de região, sem Israel e sem os países mais influentes. População e PIB mantêm sinal e significância em todas. O MENA é o caso delicado: sem Israel, a região fica sem adotantes, há separação quase completa e o coeficiente vai para $-19$, que é só onde o algoritmo parou. Mas o efeito não some: o Wald falha, com $p=0{,}99$, porque divide infinito por infinito, mas o TRV sobe de 17,2 para 22,5. A direção do efeito não depende de Israel; a magnitude, sim.
 \end{fala}
 \decisoes
 \begin{itemize}
-\item \textbf{Firth em vez de retirar Israel:} Israel é um dado legítimo. A separação é um problema do estimador de máxima verossimilhança, e a penalização de Firth mantém a estimativa finita.
+\item \textbf{Manter Israel:} Israel é um dado legítimo. Sem ele, a separação faz a estimativa divergir; por isso o efeito sem Israel é julgado pelo TRV, e não pelo Wald.
 \end{itemize}
 
 %======================================================================
@@ -475,7 +475,7 @@ Com corte em 0,5, o modelo acerta 78\% dos países: sensibilidade de 67\% e espe
 
 \slide{52}{Conclusão}
 \begin{fala}
-Para concluir: tamanho, renda e região explicam a adoção, e a macroeconomia não acrescenta. Países populosos e mais ricos adotam mais: dobrar a população multiplica a chance por 1,33, e dobrar a renda, por 1,56. O Oriente Médio e Norte da África adota muito menos, mesmo com renda e tamanho fixos; o efeito depende de Israel, mas a regressão de Firth confirma o sinal. O modelo final é uma binomial com logit e 4 parâmetros, todos lineares, e passou no envelope, nos resíduos quantílicos, no Hosmer--Lemeshow e na validação fora da amostra.
+Para concluir: tamanho, renda e região explicam a adoção, e a macroeconomia não acrescenta. Países populosos e mais ricos adotam mais: dobrar a população multiplica a chance por 1,33, e dobrar a renda, por 1,56. O Oriente Médio e Norte da África adota muito menos, mesmo com renda e tamanho fixos; o efeito depende de Israel, mas sem ele o TRV fica ainda maior. O modelo final é uma binomial com logit e 4 parâmetros, todos lineares, e passou no envelope, nos resíduos quantílicos, no Hosmer--Lemeshow e na validação fora da amostra.
 \end{fala}
 
 \slide{53}{Limitações}
@@ -497,7 +497,7 @@ Estas são as referências principais. Todo o trabalho é reproduzível: o scrip
 \item \textbf{E a superdispersão?} Com um 0/1 por país ela não existe: a variância é determinada pela média. Por isso $\phi=1$.
 \item \textbf{Por que a dívida saiu?} O TRV mede a contribuição condicional. Dado o PIB, a dívida acrescenta 2,54 de deviance ($p=0{,}11$). No modelo final ela chega a $p=0{,}038$, mas só por Nicarágua, Guiana e Sudão; sem eles, $p=0{,}14$.
 \item \textbf{Os testes rejeitaram a linearidade do PIB. Por que linear?} Porque a curvatura some sem os cinco países mais ricos ($p=0{,}34$). O modelo linear dá um efeito único e robusto, e a curvatura fica registrada como limitação.
-\item \textbf{Por que não tirar Israel?} É um dado legítimo. Retirá-lo cria separação; a forma correta de lidar com isso é Firth, que confirma o efeito.
+\item \textbf{Por que não tirar Israel?} É um dado legítimo. Retirá-lo cria separação e a estimativa diverge. Mesmo assim, o TRV do MENA sem Israel sobe para 22,5: o efeito não some.
 \item \textbf{Por que logit, se a Cauchy teve AIC menor?} A diferença é de 1,8, abaixo do que se considera relevante, e a logit dá razões de chances. O Pregibon ($p=0{,}029$) reflete a curvatura da renda, não a ligação.
 \item \textbf{Quais são os testes centrais do modelo logístico?} TRV para os termos (Wald só como apoio), Hosmer--Lemeshow para o ajuste, Pregibon para a ligação, e AUC para a discriminação.
 \end{itemize}

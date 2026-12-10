@@ -428,7 +428,7 @@ html,body{background:#0b1626}
   <div class="card"><div class="card-n">02</div><h4>Ligação</h4><p>O MQO sai de [0, 1]: uma ligação que leve (0, 1) em \(\mathbb R\): <b>logit</b>, probit ou cloglog.</p></div>
   <div class="card"><div class="card-n">03</div><h4>Candidatas</h4><p>Região, dívida, população, PIB e governança. PIB e governança são redundantes.</p></div>
   <div class="card"><div class="card-n">04</div><h4>Forma funcional</h4><p>A renda pode não ser linear no logit. <b>Testar</b> um termo quadrático.</p></div>
-  <div class="card"><div class="card-n">05</div><h4>Separação</h4><p>MENA com 1 adotante em 17. Verificar com regressão de Firth.</p></div>
+  <div class="card"><div class="card-n">05</div><h4>Separação</h4><p>MENA com 1 adotante em 17. Verificar o que acontece sem Israel.</p></div>
   <div class="card"><div class="card-n">06</div><h4>Parcimônia</h4><p>42 eventos: modelo com 4 a 5 coeficientes.</p></div>
 </div></section>
 
@@ -887,11 +887,11 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <section class="slide" data-sec="Etapa 5 · Diagnóstico">
 <div class="q"><span class="q-tag">Etapa 5 · d)</span><p>As conclusões resistem a mudanças na amostra e no modelo?</p></div>
 <h2 class="title">Renda e tamanho são robustos; o MENA, só no sinal</h2>
-<img class="chart h4" src="figuras/fig24_sensibilidade.png" alt="Sensibilidade">
+<img class="chart h4" src="figuras/fig24_sensibilidade_slides.png" alt="Sensibilidade">
 <div class="notes3">
-  <div class="note ok-b">População e PIB mantêm sinal e significância nas 7 versões, inclusive com probit e sem os pioneiros.</div>
+  <div class="note ok-b">População e PIB mantêm sinal e significância nas 6 versões, inclusive com probit e sem os pioneiros.</div>
   <div class="note or-b">Sem Israel, o MENA fica sem adotantes: <b>separação quase completa</b>, \(\hat\beta_{\text{MENA}}\to-19\) e Wald p = 0,99. Mas o TRV <b>sobe</b> (17,2 → 22,5).</div>
-  <div class="note acc-b">A regressão de <b>Firth</b> resolve a separação: \(\hat\beta_{\text{MENA}}=-2{,}76\), perto do MV (−3,20). Sem Israel: −3,78 [−8,65; −1,68].</div>
+  <div class="note acc-b">Com Israel, \(\hat\beta_{\text{MENA}}=-3{,}20\) (EP 1,09). A <b>direção</b> do efeito não depende de Israel; a <b>magnitude</b>, sim.</div>
 </div></section>
 
 <!-- ================================================= 06 INTERPRETAÇÃO -->
@@ -980,7 +980,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
 <h2 class="display" style="font-size:84px">Tamanho, renda e região explicam a adoção;<br>a macroeconomia não acrescenta</h2>
 <div class="concl grid3">
   <div><div class="c-n">01</div><h4>Tamanho e renda</h4><p>Países populosos e mais ricos adotam mais: dobrar a população multiplica a chance por 1,33; dobrar a renda per capita, por 1,56.</p></div>
-  <div><div class="c-n">02</div><h4>Região</h4><p>O Oriente Médio e Norte da África adota muito menos, mesmo com renda e tamanho fixos. O efeito depende de Israel; Firth confirma o sinal.</p></div>
+  <div><div class="c-n">02</div><h4>Região</h4><p>O Oriente Médio e Norte da África adota muito menos, mesmo com renda e tamanho fixos. O efeito depende de Israel, mas sem ele o TRV fica ainda maior.</p></div>
   <div><div class="c-n">03</div><h4>Modelagem</h4><p>Binomial com logit, 4 parâmetros, todos lineares, AIC 112,9. Envelope, resíduos quantílicos, HL e LOO sem problemas.</p></div>
 </div></section>
 
@@ -990,7 +990,7 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
   <li><b>Corte transversal:</b> mostra associação, não causalidade, nem o momento da adoção. Um modelo de sobrevivência trataria o “quando”.</li>
   <li><b>42 eventos:</b> poder limitado para efeitos pequenos, como o da Europa (p = 0,069); a dívida só passa por 3 países de dívida extrema.</li>
   <li><b>Renda linear:</b> superestima a adoção nos mais ricos (EUA, Suíça, Dinamarca). O termo quadrático tem p = 0,011, mas cai para 0,34 sem 5 países.</li>
-  <li><b>MENA:</b> o coeficiente depende de um único adotante (Israel); a estimativa de Firth confirma o sinal, mas o intervalo é largo.</li>
+  <li><b>MENA:</b> o coeficiente depende de um único adotante (Israel); sem ele a estimativa diverge, embora o TRV continue significativo.</li>
   <li><b>Agrupamento de regiões</b> guiado pelos coeficientes: os valores-p dessa etapa são otimistas.</li>
   <li><b>Independência entre países:</b> é suposta, não testada. Vizinhos podem adotar por imitação ou por pertencerem a blocos regionais.</li>
 </ul></section>
@@ -1001,7 +1001,6 @@ m_dp_r &lt;- glm(metas ~ divida_publica + regiao,
   <ul class="bul" style="font-size:21px;gap:10px">
     <li><b>Atkinson, A. C.</b> (1985). <em>Plots, Transformations and Regression</em>. Clarendon.</li>
     <li><b>Dunn, P. K.; Smyth, G. K.</b> (1996). Randomized quantile residuals. <em>JCGS</em>, 5(3).</li>
-    <li><b>Firth, D.</b> (1993). Bias reduction of maximum likelihood estimates. <em>Biometrika</em>, 80(1).</li>
     <li><b>Hosmer, D. W.; Lemeshow, S.; Sturdivant, R. X.</b> (2013). <em>Applied Logistic Regression</em>. Wiley.</li>
     <li><b>McCullagh, P.; Nelder, J. A.</b> (1989). <em>Generalized Linear Models</em>. Chapman &amp; Hall.</li>
     <li><b>Nelder, J. A.; Wedderburn, R. W. M.</b> (1972). Generalized linear models. <em>JRSS A</em>, 135(3).</li>
